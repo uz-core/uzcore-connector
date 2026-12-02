@@ -1,0 +1,118 @@
+[
+  {
+    "id": 135604,
+    "alert_creation_time": "2026-08-12T12:49:34.000Z",
+    "time_closed": null,
+    "alert_name": "Tor tarmog'iga ulanish (ma'lum portlar): 192.0.2.10 - count(source_ip)=10.0",
+    "alert_description": "Tor tarmog'iga ulanish (ma'lum portlar): 192.0.2.10 - count(source_ip)=10.0",
+    "status": "OPEN",
+    "customer_code": "ACME",
+    "source": "Firewalls",
+    "assigned_to": null,
+    "escalated": false,
+    "comments": [],
+    "assets": [
+      {
+        "asset_name": "No asset found",
+        "agent_id": null,
+        "customer_code": "ACME",
+        "index_id": "not_applicable",
+        "alert_linked": 135604,
+        "id": 137234,
+        "alert_context_id": 137234,
+        "velociraptor_id": null,
+        "index_name": "not_applicable"
+      }
+    ],
+    "tags": [],
+    "linked_cases": [],
+    "iocs": []
+  },
+  {
+    "id": 135603,
+    "alert_creation_time": "2026-08-12T12:49:34.000Z",
+    "time_closed": null,
+    "alert_name": "Ichki host zararli IP bilan bog'landi (Threat Intel): 192.0.2.16 - count(source_ip)=1.0",
+    "alert_description": "Ichki host zararli IP bilan bog'landi (Threat Intel): 192.0.2.16 - count(source_ip)=1.0",
+    "status": "OPEN",
+    "customer_code": "ACME",
+    "source": "Firewalls",
+    "assigned_to": null,
+    "escalated": false,
+    "comments": [],
+    "assets": [
+      {
+        "asset_name": "No asset found",
+        "agent_id": null,
+        "customer_code": "ACME",
+        "index_id": "not_applicable",
+        "alert_linked": 135603,
+        "id": 137233,
+        "alert_context_id": 137233,
+        "velociraptor_id": null,
+        "index_name": "not_applicable"
+      }
+    ],
+    "tags": [],
+    "linked_cases": [],
+    "iocs": []
+  },
+  {
+    "id": 135602,
+    "alert_creation_time": "2026-08-12T12:49:32.000Z",
+    "time_closed": null,
+    "alert_name": "Yuqori xavfli davlatga chiquvchi ulanish: 192.0.2.13 - count(source_ip)=7.0",
+    "alert_description": "Yuqori xavfli davlatga chiquvchi ulanish: 192.0.2.13 - count(source_ip)=7.0",
+    "status": "OPEN",
+    "customer_code": "ACME",
+    "source": "Firewalls",
+    "assigned_to": null,
+    "escalated": false,
+    "comments": [],
+    "assets": [
+      {
+        "asset_name": "No asset found",
+        "agent_id": null,
+        "customer_code": "ACME",
+        "index_id": "not_applicable",
+        "alert_linked": 135602,
+        "id": 137232,
+        "alert_context_id": 137232,
+        "velociraptor_id": null,
+        "index_name": "not_applicable"
+      }
+    ],
+    "tags": [],
+    "linked_cases": [],
+    "iocs": []
+  },
+  {
+    "id": 135601,
+    "alert_creation_time": "2026-08-12T12:49:32.000Z",
+    "time_closed": null,
+    "alert_name": "Yuqori xavfli davlatga chiquvchi ulanish: 192.0.2.12 - count(source_ip)=18.0",
+    "alert_description": "Yuqori xavfli davlatga chiquvchi ulanish: 192.0.2.12 - count(source_ip)=18.0",
+    "status": "OPEN",
+    "customer_code": "ACME",
+    "source": "Firewalls",
+    "assigned_to": null,
+    "escalated": false,
+    "comments": [],
+    "assets": [
+      {
+        "asset_name": "No asset found",
+        "agent_id": null,
+        "customer_code": "ACME",
+        "index_id": "not_applicable",
+        "alert_linked": 135601,
+        "id": 137231,
+        "alert_context_id": 137231,
+        "velociraptor_id": null,
+        "index_name": "not_applicable"
+      }
+    ],
+    "tags": [],
+    "linked_cases": [],
+    "iocs": []
+  }
+]

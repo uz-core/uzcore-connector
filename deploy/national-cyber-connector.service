@@ -1,0 +1,57 @@
+[Unit]
+Description=National Cyber Reporting Connector (collector + admin UI)
+Documentation=https://github.com/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=national-cyber-connector
+Group=national-cyber-connector
+WorkingDirectory=/var/lib/national-cyber-connector
+
+# No leading '-': CONNECTOR_UI_TOKEN lives here and `serve` refuses to start
+# without it, so a missing env file must fail loudly rather than silently.
+# CONNECTOR_UI_HOST / CONNECTOR_UI_PORT live here too -- that is where the admin
+# UI's listen address is changed, in a root-owned 0600 file dpkg never overwrites.
+EnvironmentFile=/etc/national-cyber-connector/connector.env
+
+# The venv INTERPRETER, not the `connector` console script. A venv's scripts
+# carry an absolute shebang pointing at wherever the venv was built, which is
+# not where dpkg installs it; CPython instead derives sys.prefix from the
+# interpreter's own location plus the adjacent pyvenv.cfg, so invoking the
+# interpreter directly is relocatable. Verified: after moving a built venv, the
+# console script fails with "exec: .../build/venv/bin/python3.12: not found"
+# while this form still runs.
+#
+# NO FLAGS AT ALL, deliberately. Which connectors run is configured in the admin
+# UI and stored in connector-config.db; the listen address comes from
+# CONNECTOR_UI_HOST / CONNECTOR_UI_PORT in the EnvironmentFile above, defaulting
+# to 127.0.0.1:8770. A flag here would override the env file, so an operator
+# would have to retype this whole line in a drop-in to move the port.
+ExecStart=/opt/national-cyber-connector/venv/bin/python -m connector.cli serve
+
+Restart=always
+RestartSec=5
+# Must exceed the worst-case in-flight cycle (source query + submit timeouts +
+# flush passes) AND the HTTP server's shutdown, so systemd sends SIGTERM and
+# waits for a clean exit instead of SIGKILLing mid-cycle.
+TimeoutStopSec=120
+KillSignal=SIGTERM
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+# BOTH databases live here, and their paths are set absolutely in the env file:
+# they default to the working directory, which ProtectSystem=strict makes
+# read-only.
+ReadWritePaths=/var/lib/national-cyber-connector
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+# A CONNECTOR_UI_PORT below 1024 additionally needs the capability to bind it;
+# this account is unprivileged, so uncomment BOTH lines for such a port.
+# AmbientCapabilities=CAP_NET_BIND_SERVICE
+# CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target

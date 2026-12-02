@@ -1,0 +1,807 @@
+[
+  {
+    "case": {
+      "_id": "~41200",
+      "_type": "Case",
+      "_createdBy": "analyst@example.org",
+      "_updatedBy": "analyst@example.org",
+      "_createdAt": 1788870423437,
+      "_updatedAt": 1788870426466,
+      "number": 44,
+      "title": "Duplicate report of the same intrusion (1) / Duplicate report of the same intrusion (2)",
+      "description": "# Case 42 - Duplicate report of the same intrusion (1) :\nCreated to be merged; see MERGE_TAG in seed.py.\n\n# Case 43 - Duplicate report of the same intrusion (2) :\nCreated to be merged; see MERGE_TAG in seed.py.",
+      "severity": 3,
+      "severityLabel": "HIGH",
+      "startDate": 1788265623410,
+      "tags": [
+        "example-org-merged",
+        "example-org-seed"
+      ],
+      "flag": false,
+      "tlp": 2,
+      "tlpLabel": "AMBER",
+      "pap": 2,
+      "papLabel": "AMBER",
+      "status": "New",
+      "stage": "New",
+      "assignee": "analyst@example.org",
+      "access": {
+        "_kind": "OrganisationAccessKind"
+      },
+      "customFields": [],
+      "extraData": {},
+      "newDate": 1788870423430,
+      "timeToDetect": 604800020
+    },
+    "observables": [],
+    "alerts": []
+  },
+  {
+    "case": {
+      "_id": "~32992",
+      "_type": "Case",
+      "_createdBy": "analyst@example.org",
+      "_updatedBy": "analyst@example.org",
+      "_createdAt": 1788870414283,
+      "_updatedAt": 1788870415337,
+      "number": 41,
+      "title": "  Tŏshkent: qayta ishlangan hodisa — ŏzgarish",
+      "description": "Deliberately awkward title. See nsoc-1 canonical string rules.",
+      "severity": 3,
+      "severityLabel": "HIGH",
+      "startDate": 1788524795024,
+      "tags": [
+        "example-org-seed",
+        "unicode-test"
+      ],
+      "flag": false,
+      "tlp": 2,
+      "tlpLabel": "AMBER",
+      "pap": 2,
+      "papLabel": "AMBER",
+      "status": "New",
+      "stage": "New",
+      "assignee": "analyst@example.org",
+      "access": {
+        "_kind": "OrganisationAccessKind"
+      },
+      "customFields": [],
+      "extraData": {},
+      "newDate": 1788870414276,
+      "timeToDetect": 345619252
+    },
+    "observables": [
+      {
+        "_id": "~24712",
+        "_type": "Observable",
+        "_createdBy": "analyst@example.org",
+        "_createdAt": 1788870415329,
+        "dataType": "other",
+        "data": "a:b|c",
+        "startDate": 1788870415329,
+        "tlp": 2,
+        "tlpLabel": "AMBER",
+        "pap": 2,
+        "papLabel": "AMBER",
+        "tags": [
+          "example-org-seed"
+        ],
+        "ioc": false,
+        "sighted": false,
+        "reports": {},
+        "message": "seeded by the integration lab",
+        "extraData": {},
+        "ignoreSimilarity": false,
+        "external": false
+      }
+    ],
+    "alerts": []
+  },
+  {
+    "case": {
+      "_id": "~41005080",
+      "_type": "Case",
+      "_createdBy": "analyst@example.org",
+      "_createdAt": 1788870413261,
+      "number": 40,
+      "title": "Unclassified anomaly",
+      "description": "Closed undetermined.",
+      "severity": 1,
+      "severityLabel": "LOW",
+      "startDate": 1788611195024,
+      "endDate": 1788870413256,
+      "tags": [
+        "example-org-seed"
+      ],
+      "flag": false,
+      "tlp": 2,
+      "tlpLabel": "AMBER",
+      "pap": 2,
+      "papLabel": "AMBER",
+      "status": "Indeterminate",
+      "stage": "Closed",
+      "assignee": "analyst@example.org",
+      "access": {
+        "_kind": "OrganisationAccessKind"
+      },
+      "customFields": [],
+      "extraData": {},
+      "newDate": 1788870413256,
+      "inProgressDate": 1788870413256,
+      "closedDate": 1788870413256,
+      "timeToDetect": 259218232,
+      "timeToTriage": 0,
+      "timeToAcknowledge": 259218232,
+      "timeToResolve": 0,
+      "handlingDuration": 0
+    },
+    "observables": [],
+    "alerts": []
+  },
+  {
+    "case": {
+      "_id": "~41000984",
+      "_type": "Case",
+      "_createdBy": "analyst@example.org",
+      "_updatedBy": "analyst@example.org",
+      "_createdAt": 1788870411235,
+      "_updatedAt": 1788870412254,
+      "number": 39,
+      "title": "Resolved: credential stuffing against VPN",
+      "description": "Blocked at the edge after rate limiting.",
+      "severity": 3,
+      "severityLabel": "HIGH",
+      "startDate": 1786278395024,
+      "endDate": 1788870411221,
+      "tags": [
+        "bruteforce",
+        "example-org-seed",
+        "t1110"
+      ],
+      "flag": false,
+      "tlp": 2,
+      "tlpLabel": "AMBER",
+      "pap": 2,
+      "papLabel": "AMBER",
+      "status": "TruePositive",
+      "stage": "Closed",
+      "summary": "Contained. Passwords rotated.",
+      "assignee": "analyst@example.org",
+      "access": {
+        "_kind": "OrganisationAccessKind"
+      },
+      "customFields": [],
+      "extraData": {},
+      "newDate": 1788870411221,
+      "inProgressDate": 1788870411221,
+      "closedDate": 1788870411221,
+      "timeToDetect": 2592016197,
+      "timeToTriage": 0,
+      "timeToAcknowledge": 2592016197,
+      "timeToResolve": 0,
+      "handlingDuration": 0
+    },
+    "observables": [
+      {
+        "_id": "~32832",
+        "_type": "Observable",
+        "_createdBy": "analyst@example.org",
+        "_createdAt": 1788870412246,
+        "dataType": "ip",
+        "data": "192.0.2.99",
+        "startDate": 1788870412246,
+        "tlp": 2,
+        "tlpLabel": "AMBER",
+        "pap": 2,
+        "papLabel": "AMBER",
+        "tags": [
+          "example-org-seed"
+        ],
+        "ioc": true,
+        "sighted": true,
+        "reports": {},
+        "message": "seeded by the integration lab",
+        "extraData": {},
+        "ignoreSimilarity": false,
+        "external": false
+      }
+    ],
+    "alerts": []
+  },
+  {
+    "case": {
+      "_id": "~41037840",
+      "_type": "Case",
+      "_createdBy": "analyst@example.org",
+      "_createdAt": 1788870410218,
+      "number": 38,
+      "title": "False alarm: backup agent flagged as exfiltration",
+      "description": "Backup traffic, confirmed benign.",
+      "severity": 2,
+      "severityLabel": "MEDIUM",
+      "startDate": 1787142395024,
+      "endDate": 1788870410210,
+      "tags": [
+        "falsepositive",
+        "example-org-seed"
+      ],
+      "flag": false,
+      "tlp": 2,
+      "tlpLabel": "AMBER",
+      "pap": 2,
+      "papLabel": "AMBER",
+      "status": "FalsePositive",
+      "stage": "Closed",
+      "summary": "Benign backup job. No action.",
+      "assignee": "analyst@example.org",
+      "access": {
+        "_kind": "OrganisationAccessKind"
+      },
+      "customFields": [],
+      "extraData": {},
+      "newDate": 1788870410210,
+      "inProgressDate": 1788870410210,
+      "closedDate": 1788870410210,
+      "timeToDetect": 1728015186,
+      "timeToTriage": 0,
+      "timeToAcknowledge": 1728015186,
+      "timeToResolve": 0,
+      "handlingDuration": 0
+    },
+    "observables": [],
+    "alerts": []
+  },
+  {
+    "case": {
+      "_id": "~40984600",
+      "_type": "Case",
+      "_createdBy": "analyst@example.org",
+      "_updatedBy": "analyst@example.org",
+      "_createdAt": 1788870408189,
+      "_updatedAt": 1788870409211,
+      "number": 37,
+      "title": "Policy violation: unapproved cloud storage",
+      "description": "Upload to a consumer file-sharing service.",
+      "severity": 2,
+      "severityLabel": "MEDIUM",
+      "startDate": 1787833595024,
+      "endDate": 1788870408180,
+      "tags": [
+        "example-org-seed",
+        "policy"
+      ],
+      "flag": false,
+      "tlp": 1,
+      "tlpLabel": "GREEN",
+      "pap": 1,
+      "papLabel": "GREEN",
+      "status": "Duplicated",
+      "stage": "Closed",
+      "assignee": "analyst@example.org",
+      "access": {
+        "_kind": "OrganisationAccessKind"
+      },
+      "customFields": [],
+      "extraData": {},
+      "newDate": 1788870408179,
+      "inProgressDate": 1788870408180,
+      "closedDate": 1788870408180,
+      "timeToDetect": 1036813155,
+      "timeToTriage": 1,
+      "timeToAcknowledge": 1036813156,
+      "timeToResolve": 0,
+      "handlingDuration": 0
+    },
+    "observables": [
+      {
+        "_id": "~12424",
+        "_type": "Observable",
+        "_createdBy": "analyst@example.org",
+        "_createdAt": 1788870409204,
+        "dataType": "domain",
+        "data": "share.example.invalid",
+        "startDate": 1788870409204,
+        "tlp": 1,
+        "tlpLabel": "GREEN",
+        "pap": 2,
+        "papLabel": "AMBER",
+        "tags": [
+          "example-org-seed"
+        ],
+        "ioc": false,
+        "sighted": false,
+        "reports": {},
+        "message": "seeded by the integration lab",
+        "extraData": {},
+        "ignoreSimilarity": false,
+        "external": false
+      }
+    ],
+    "alerts": []
+  },
+  {
+    "case": {
+      "_id": "~41025552",
+      "_type": "Case",
+      "_createdBy": "analyst@example.org",
+      "_updatedBy": "analyst@example.org",
+      "_createdAt": 1788870406165,
+      "_updatedAt": 1788870407187,
+      "number": 36,
+      "title": "Port scan from internal host",
+      "description": "Low-severity internal scan, likely inventory tooling.",
+      "severity": 1,
+      "severityLabel": "LOW",
+      "startDate": 1788092795024,
+      "tags": [
+        "example-org-seed",
+        "recon"
+      ],
+      "flag": false,
+      "tlp": 0,
+      "tlpLabel": "CLEAR",
+      "pap": 0,
+      "papLabel": "CLEAR",
+      "status": "New",
+      "stage": "New",
+      "assignee": "analyst@example.org",
+      "access": {
+        "_kind": "OrganisationAccessKind"
+      },
+      "customFields": [],
+      "extraData": {},
+      "newDate": 1788870406159,
+      "timeToDetect": 777611135
+    },
+    "observables": [
+      {
+        "_id": "~12368",
+        "_type": "Observable",
+        "_createdBy": "analyst@example.org",
+        "_createdAt": 1788870407179,
+        "dataType": "ip",
+        "data": "198.51.100.12",
+        "startDate": 1788870407179,
+        "tlp": 0,
+        "tlpLabel": "CLEAR",
+        "pap": 2,
+        "papLabel": "AMBER",
+        "tags": [
+          "example-org-seed"
+        ],
+        "ioc": false,
+        "sighted": true,
+        "reports": {},
+        "message": "seeded by the integration lab",
+        "extraData": {},
+        "ignoreSimilarity": false,
+        "external": false
+      }
+    ],
+    "alerts": []
+  },
+  {
+    "case": {
+      "_id": "~12352",
+      "_type": "Case",
+      "_createdBy": "analyst@example.org",
+      "_updatedBy": "analyst@example.org",
+      "_createdAt": 1788870404132,
+      "_updatedAt": 1788870405154,
+      "number": 35,
+      "title": "Suspicious outbound to known C2",
+      "description": "Beaconing on a fixed interval.",
+      "severity": 4,
+      "severityLabel": "CRITICAL",
+      "startDate": 1788783995024,
+      "tags": [
+        "c2",
+        "example-org-seed",
+        "t1071"
+      ],
+      "flag": false,
+      "tlp": 4,
+      "tlpLabel": "RED",
+      "pap": 3,
+      "papLabel": "RED",
+      "status": "New",
+      "stage": "New",
+      "assignee": "analyst@example.org",
+      "access": {
+        "_kind": "OrganisationAccessKind"
+      },
+      "customFields": [],
+      "extraData": {},
+      "newDate": 1788870404121,
+      "timeToDetect": 86409097
+    },
+    "observables": [
+      {
+        "_id": "~41021456",
+        "_type": "Observable",
+        "_createdBy": "analyst@example.org",
+        "_createdAt": 1788870405146,
+        "dataType": "ip",
+        "data": "198.51.100.7",
+        "startDate": 1788870405146,
+        "tlp": 4,
+        "tlpLabel": "RED",
+        "pap": 2,
+        "papLabel": "AMBER",
+        "tags": [
+          "example-org-seed"
+        ],
+        "ioc": true,
+        "sighted": true,
+        "reports": {},
+        "message": "seeded by the integration lab",
+        "extraData": {},
+        "ignoreSimilarity": false,
+        "external": false
+      }
+    ],
+    "alerts": []
+  },
+  {
+    "case": {
+      "_id": "~24584",
+      "_type": "Case",
+      "_createdBy": "analyst@example.org",
+      "_updatedBy": "analyst@example.org",
+      "_createdAt": 1788870401109,
+      "_updatedAt": 1788870403126,
+      "number": 34,
+      "title": "Phishing campaign targeting HR",
+      "description": "Credential harvesting mails referencing payroll.",
+      "severity": 3,
+      "severityLabel": "HIGH",
+      "startDate": 1788438395024,
+      "tags": [
+        "example-org-seed",
+        "phishing",
+        "t1566"
+      ],
+      "flag": false,
+      "tlp": 2,
+      "tlpLabel": "AMBER",
+      "pap": 2,
+      "papLabel": "AMBER",
+      "status": "New",
+      "stage": "New",
+      "assignee": "analyst@example.org",
+      "access": {
+        "_kind": "OrganisationAccessKind"
+      },
+      "customFields": [],
+      "extraData": {},
+      "newDate": 1788870401093,
+      "timeToDetect": 432006069
+    },
+    "observables": [
+      {
+        "_id": "~8432",
+        "_type": "Observable",
+        "_createdBy": "analyst@example.org",
+        "_createdAt": 1788870402115,
+        "dataType": "mail",
+        "data": "hr-payroll@example.invalid",
+        "startDate": 1788870402115,
+        "tlp": 2,
+        "tlpLabel": "AMBER",
+        "pap": 2,
+        "papLabel": "AMBER",
+        "tags": [
+          "example-org-seed"
+        ],
+        "ioc": true,
+        "sighted": true,
+        "reports": {},
+        "message": "seeded by the integration lab",
+        "extraData": {},
+        "ignoreSimilarity": false,
+        "external": false
+      },
+      {
+        "_id": "~8256",
+        "_type": "Observable",
+        "_createdBy": "analyst@example.org",
+        "_createdAt": 1788870403119,
+        "dataType": "url",
+        "data": "https://login.example.invalid/sso",
+        "startDate": 1788870403119,
+        "tlp": 2,
+        "tlpLabel": "AMBER",
+        "pap": 2,
+        "papLabel": "AMBER",
+        "tags": [
+          "example-org-seed"
+        ],
+        "ioc": true,
+        "sighted": false,
+        "reports": {},
+        "message": "seeded by the integration lab",
+        "extraData": {},
+        "ignoreSimilarity": false,
+        "external": false
+      }
+    ],
+    "alerts": []
+  },
+  {
+    "case": {
+      "_id": "~4336",
+      "_type": "Case",
+      "_createdBy": "analyst@example.org",
+      "_updatedBy": "analyst@example.org",
+      "_createdAt": 1788870395774,
+      "_updatedAt": 1788870422388,
+      "number": 33,
+      "title": "Ransomware on finance file server",
+      "description": "Encryption of shared drives detected by EDR.",
+      "severity": 4,
+      "severityLabel": "CRITICAL",
+      "startDate": 1788697595024,
+      "tags": [
+        "example-org-seed",
+        "ransomware",
+        "t1003",
+        "t1110",
+        "t1486"
+      ],
+      "flag": false,
+      "tlp": 3,
+      "tlpLabel": "AMBER+STRICT",
+      "pap": 2,
+      "papLabel": "AMBER",
+      "status": "InProgress",
+      "stage": "InProgress",
+      "assignee": "analyst@example.org",
+      "access": {
+        "_kind": "OrganisationAccessKind"
+      },
+      "customFields": [],
+      "extraData": {},
+      "newDate": 1788870395061,
+      "inProgressDate": 1788870395062,
+      "alertDate": 1788848816315,
+      "alertNewDate": 1788870416340,
+      "alertInProgressDate": 1788870421387,
+      "alertImportedDate": 1788870421387,
+      "timeToDetect": 21600025,
+      "timeToTriage": 5047,
+      "timeToQualify": 5047,
+      "timeToAcknowledge": 21605072
+    },
+    "observables": [
+      {
+        "_id": "~40988688",
+        "_type": "Observable",
+        "_createdBy": "analyst@example.org",
+        "_createdAt": 1788870397093,
+        "dataType": "ip",
+        "data": "203.0.113.44",
+        "startDate": 1788870397093,
+        "tlp": 3,
+        "tlpLabel": "AMBER+STRICT",
+        "pap": 2,
+        "papLabel": "AMBER",
+        "tags": [
+          "example-org-seed"
+        ],
+        "ioc": true,
+        "sighted": true,
+        "reports": {},
+        "message": "seeded by the integration lab",
+        "extraData": {},
+        "ignoreSimilarity": false,
+        "external": false
+      },
+      {
+        "_id": "~41005072",
+        "_type": "Observable",
+        "_createdBy": "analyst@example.org",
+        "_createdAt": 1788870399089,
+        "dataType": "hash",
+        "data": "9f2b8c1d4e6a7b3c5d8e0f1a2b3c4d5e6f7a8b9c",
+        "startDate": 1788870399089,
+        "tlp": 3,
+        "tlpLabel": "AMBER+STRICT",
+        "pap": 2,
+        "papLabel": "AMBER",
+        "tags": [
+          "example-org-seed"
+        ],
+        "ioc": true,
+        "sighted": false,
+        "reports": {},
+        "message": "seeded by the integration lab",
+        "extraData": {},
+        "ignoreSimilarity": false,
+        "external": false
+      },
+      {
+        "_id": "~40996880",
+        "_type": "Observable",
+        "_createdBy": "analyst@example.org",
+        "_createdAt": 1788870398072,
+        "dataType": "domain",
+        "data": "pay-decrypt.example",
+        "startDate": 1788870398072,
+        "tlp": 3,
+        "tlpLabel": "AMBER+STRICT",
+        "pap": 2,
+        "papLabel": "AMBER",
+        "tags": [
+          "example-org-seed"
+        ],
+        "ioc": true,
+        "sighted": false,
+        "reports": {},
+        "message": "seeded by the integration lab",
+        "extraData": {},
+        "ignoreSimilarity": false,
+        "external": false
+      },
+      {
+        "_id": "~20704",
+        "_type": "Observable",
+        "_createdBy": "analyst@example.org",
+        "_createdAt": 1788870400093,
+        "dataType": "filename",
+        "data": "readme_decrypt.txt",
+        "startDate": 1788870400093,
+        "tlp": 3,
+        "tlpLabel": "AMBER+STRICT",
+        "pap": 2,
+        "papLabel": "AMBER",
+        "tags": [
+          "example-org-seed"
+        ],
+        "ioc": false,
+        "sighted": false,
+        "reports": {},
+        "message": "seeded by the integration lab",
+        "extraData": {},
+        "ignoreSimilarity": false,
+        "external": false
+      }
+    ],
+    "alerts": [
+      {
+        "_id": "~41062416",
+        "_type": "Alert",
+        "_createdBy": "analyst@example.org",
+        "_updatedBy": "analyst@example.org",
+        "_createdAt": 1788870417329,
+        "_updatedAt": 1788870422397,
+        "type": "edr",
+        "source": "lab-edr",
+        "sourceRef": "LAB-0002",
+        "title": "LSASS memory access",
+        "description": "Credential dumping behaviour.",
+        "severity": 4,
+        "severityLabel": "CRITICAL",
+        "date": 1788852416315,
+        "tags": [
+          "example-org-seed",
+          "t1003"
+        ],
+        "tlp": 3,
+        "tlpLabel": "AMBER+STRICT",
+        "pap": 2,
+        "papLabel": "AMBER",
+        "follow": true,
+        "customFields": [],
+        "observableCount": 0,
+        "caseId": "~4336",
+        "status": "Imported",
+        "stage": "Imported",
+        "extraData": {},
+        "newDate": 1788870417319,
+        "inProgressDate": 1788870422392,
+        "importedDate": 1788870422392,
+        "timeToDetect": 18001004,
+        "timeToTriage": 5073,
+        "timeToQualify": 5073,
+        "timeToAcknowledge": 18006077
+      },
+      {
+        "_id": "~32776",
+        "_type": "Alert",
+        "_createdBy": "analyst@example.org",
+        "_updatedBy": "analyst@example.org",
+        "_createdAt": 1788870416356,
+        "_updatedAt": 1788870421409,
+        "type": "siem",
+        "source": "lab-siem",
+        "sourceRef": "LAB-0001",
+        "title": "Multiple failed logons then success",
+        "description": "Brute force followed by a successful authentication.",
+        "severity": 3,
+        "severityLabel": "HIGH",
+        "date": 1788848816315,
+        "tags": [
+          "example-org-seed",
+          "t1110"
+        ],
+        "tlp": 2,
+        "tlpLabel": "AMBER",
+        "pap": 2,
+        "papLabel": "AMBER",
+        "follow": true,
+        "customFields": [],
+        "observableCount": 0,
+        "caseId": "~4336",
+        "status": "Imported",
+        "stage": "Imported",
+        "extraData": {},
+        "newDate": 1788870416340,
+        "inProgressDate": 1788870421403,
+        "importedDate": 1788870421403,
+        "timeToDetect": 21600025,
+        "timeToTriage": 5063,
+        "timeToQualify": 5063,
+        "timeToAcknowledge": 21605088
+      }
+    ]
+  },
+  {
+    "case": {
+      "_id": "~41025576",
+      "_type": "Case",
+      "_createdBy": "analyst@example.org",
+      "_createdAt": 1788865560810,
+      "number": 24,
+      "title": "  Tŏshkent: qayta ishlangan hodisa — ŏzgarish / Unclassified anomaly",
+      "description": "# Case 23 -   Tŏshkent: qayta ishlangan hodisa — ŏzgarish :\nDeliberately awkward title. See nsoc-1 canonical string rules.\n\n# Case 22 - Unclassified anomaly :\nClosed undetermined.",
+      "severity": 3,
+      "severityLabel": "HIGH",
+      "startDate": 1788519949716,
+      "tags": [
+        "example-org-seed",
+        "unicode-test"
+      ],
+      "flag": false,
+      "tlp": 2,
+      "tlpLabel": "AMBER",
+      "pap": 2,
+      "papLabel": "AMBER",
+      "status": "New",
+      "stage": "New",
+      "assignee": "analyst@example.org",
+      "access": {
+        "_kind": "OrganisationAccessKind"
+      },
+      "customFields": [],
+      "extraData": {},
+      "newDate": 1788865560806,
+      "timeToDetect": 345611090
+    },
+    "observables": [
+      {
+        "_id": "~57512",
+        "_type": "Observable",
+        "_createdBy": "analyst@example.org",
+        "_createdAt": 1788865562853,
+        "dataType": "other",
+        "data": "a:b|c",
+        "startDate": 1788865562853,
+        "tlp": 2,
+        "tlpLabel": "AMBER",
+        "pap": 2,
+        "papLabel": "AMBER",
+        "tags": [
+          "example-org-seed"
+        ],
+        "ioc": false,
+        "sighted": false,
+        "reports": {},
+        "message": "seeded by the integration lab",
+        "extraData": {},
+        "ignoreSimilarity": false,
+        "external": false
+      }
+    ],
+    "alerts": []
+  }
+]

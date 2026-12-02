@@ -1,0 +1,59 @@
+{
+  "_note": "SHAPE FROM FORTINET'S PUBLISHED pub/incident API, NOT A LIVE CAPTURE. The lab appliance held no incidents on 2026-10-27. Replace with scrubbed live records before enabling fortisiem/alerts in production.",
+  "total": 3,
+  "start": 0,
+  "data": [
+    {
+      "incidentId": 41203,
+      "incidentTitle": "Windows: Brute Force Logon Success",
+      "eventName": "Windows: Brute Force Logon Success",
+      "eventType": "PH_RULE_BRUTE_FORCE_LOGON_SUCCESS",
+      "eventSeverity": 9,
+      "eventSeverityCat": "HIGH",
+      "incidentFirstSeen": 1793050000000,
+      "incidentLastSeen": 1793050600000,
+      "count": 14,
+      "incidentStatus": 0,
+      "incidentReso": 1,
+      "incidentSrc": "srcIpAddr:203.0.113.45,",
+      "incidentTarget": "hostName:WIN-DC01.corp.example,hostIpAddr:198.51.100.3,user:administrator,",
+      "incidentRptIp": "198.51.100.3",
+      "incidentRptDevName": "WIN-DC01",
+      "attackTactic": "Credential Access",
+      "attackTechnique": "[{\"name\":\"Brute Force\",\"techniqueid\":\"T1110\"}]",
+      "phIncidentCategory": "Security",
+      "customer": "super"
+    },
+    {
+      "incidentId": 41210,
+      "incidentTitle": "FortiGate: Outbound Connection to Malware IP",
+      "eventType": "PH_RULE_OUTBOUND_MALWARE_IP",
+      "eventSeverity": 7,
+      "incidentFirstSeen": 1793051200000,
+      "incidentLastSeen": 1793051200000,
+      "count": 1,
+      "incidentStatus": 2,
+      "incidentReso": 2,
+      "incidentSrc": "srcIpAddr:198.51.100.4,srcName:ws-acct-07,",
+      "incidentTarget": "destIpAddr:198.51.100.9,",
+      "incidentRptIp": "198.51.100.5",
+      "incidentRptDevName": "fgt-edge01",
+      "attackTactic": "Command and Control",
+      "attackTechnique": "[{\"name\":\"Application Layer Protocol\",\"techniqueid\":\"T1071.001\"}]",
+      "customer": "super"
+    },
+    {
+      "incidentId": 41222,
+      "incidentTitle": "Linux: Suspicious Sudo Usage",
+      "eventType": "PH_RULE_LINUX_SUDO",
+      "eventSeverityCat": "LOW",
+      "incidentFirstSeen": 1793052000000,
+      "incidentLastSeen": 1793052300000,
+      "incidentStatus": 1,
+      "incidentReso": 3,
+      "incidentTarget": "hostName:app-srv-02,hostIpAddr:198.51.100.6,",
+      "incidentRptDevName": "app-srv-02",
+      "customer": "super"
+    }
+  ]
+}

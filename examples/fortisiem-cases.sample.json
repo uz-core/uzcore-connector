@@ -1,0 +1,35 @@
+{
+  "_note": "SYNTHETIC. Column names are the ones FortiSIEM 7.6's h5/case/lightValues reported live on 2026-10-27 (headerData.methodNames), but the lab held no cases, so the values are invented. Replace with scrubbed live cases before enabling fortisiem/cases in production.",
+  "data": [
+    {
+      "case": {"id": 1001, "priority": "High", "riskScore": 72, "organization": "Super",
+               "remark": "SSH brute force against domain controller", "caseEntity": "WIN-DC01",
+               "state": "InProgress", "caseStage": "Analysis", "assigneeName": "analyst1",
+               "creationTime": 1793050700000, "dueDate": 1793309900000,
+               "ticketIncidentId": "41203", "creator": "admin"},
+      "incidents": [
+        {"incidentId": 41203, "incidentTitle": "Windows: Brute Force Logon Success",
+         "incidentFirstSeen": 1793050000000, "incidentLastSeen": 1793050600000,
+         "incidentStatus": 0, "incidentReso": 2,
+         "incidentSrc": "srcIpAddr:185.220.101.4,",
+         "incidentTarget": "hostName:WIN-DC01.corp.example,hostIpAddr:198.51.100.3,",
+         "attackTactic": "Credential Access",
+         "attackTechnique": "[{\"name\":\"Brute Force\",\"techniqueid\":\"T1110\"}]"}
+      ]
+    },
+    {
+      "case": {"id": 1002, "priority": "Low", "organization": "Super",
+               "remark": "Suspicious sudo usage on app server", "caseEntity": "app-srv-02",
+               "state": "Closed", "caseStage": "Lesson Learned", "creationTime": 1793052400000,
+               "resolveTime": 3600000, "closeCode": "Solved (Permanent)",
+               "closeNote": "Admin on app-srv-02 (198.51.100.6) confirmed maintenance; benign.",
+               "ticketIncidentId": "41222"},
+      "incidents": [
+        {"incidentId": 41222, "incidentTitle": "Linux: Suspicious Sudo Usage",
+         "incidentFirstSeen": 1793052000000, "incidentLastSeen": 1793052300000,
+         "incidentStatus": 2, "incidentReso": 3,
+         "incidentTarget": "hostName:app-srv-02,hostIpAddr:198.51.100.6,"}
+      ]
+    }
+  ]
+}

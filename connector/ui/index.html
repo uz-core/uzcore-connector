@@ -1,0 +1,1003 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>UzCORE Connector — Connectors</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg:#0f1419; --panel:#171d24; --line:#252d36; --ink:#e6edf3; --dim:#8b98a5;
+    --accent:#3b82f6; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f6f8fa; --panel:#fff; --line:#d8dee4; --ink:#1f2328; --dim:#636c76; }
+  }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 system-ui,
+         -apple-system, "Segoe UI", sans-serif; }
+  header { padding:16px 24px; border-bottom:1px solid var(--line);
+           display:flex; align-items:center; gap:16px; flex-wrap:wrap }
+  h1 { font-size:16px; margin:0; font-weight:600 }
+  .sp { flex:1 }
+  main { padding:24px; max-width:1100px; margin:0 auto }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px;
+          margin-bottom:16px; overflow:hidden }
+  .card > summary { padding:14px 18px; cursor:pointer; display:flex; align-items:center;
+                    gap:12px; list-style:none }
+  .card > summary::-webkit-details-marker { display:none }
+  .tool { font-weight:600 }
+  .desc { color:var(--dim); font-size:13px }
+  .body { padding:0 18px 18px; border-top:1px solid var(--line) }
+  .pill { font-size:11px; padding:2px 9px; border-radius:99px; border:1px solid var(--line);
+          color:var(--dim); white-space:nowrap }
+  .pill.on  { color:var(--ok);   border-color:var(--ok) }
+  .pill.off { color:var(--dim) }
+  .pill.bad { color:var(--bad);  border-color:var(--bad) }
+  /* The connector id. Monospace because it is a literal an operator retypes
+     into `--instance` and reads back in watermark keys. */
+  .pill.id { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px;
+          margin-top:16px }
+  label { display:block; font-size:12px; color:var(--dim); margin-bottom:4px }
+  input[type=text], input[type=password], input[type=number], select {
+    width:100%; padding:7px 9px; background:var(--bg); color:var(--ink);
+    border:1px solid var(--line); border-radius:6px; font:inherit }
+  .req label::after { content:" *"; color:var(--bad) }
+  .help { font-size:11px; color:var(--dim); margin-top:4px }
+  .row { display:flex; align-items:center; gap:8px }
+  .row label { margin:0 }
+  button { font:inherit; padding:7px 14px; border-radius:6px; border:1px solid var(--line);
+           background:var(--panel); color:var(--ink); cursor:pointer }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff }
+  button:disabled { opacity:.5; cursor:default }
+  .actions { display:flex; gap:8px; margin-top:18px; align-items:center; flex-wrap:wrap }
+  .tele { border:1px solid var(--line); border-radius:8px; padding:12px; margin-top:6px }
+  .tele .row { margin-bottom:6px }
+  h3 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--dim);
+       margin:20px 0 8px }
+  .msg { padding:8px 12px; border-radius:6px; font-size:13px; white-space:pre-wrap;
+         word-break:break-word }
+  .msg.ok  { background:rgba(34,197,94,.12);  color:var(--ok) }
+  .msg.bad { background:rgba(239,68,68,.12);  color:var(--bad) }
+  table { border-collapse:collapse; width:100%; font-size:13px }
+  td, th { text-align:left; padding:5px 10px 5px 0; color:var(--dim) }
+  td.v { color:var(--ink); font-variant-numeric:tabular-nums }
+
+  /* --- shell: fixed sidebar + scrolling content --- */
+  .shell { display:flex; min-height:100vh; align-items:stretch }
+  aside { width:230px; flex:0 0 230px; background:var(--panel);
+          border-right:1px solid var(--line); display:flex; flex-direction:column }
+  .brand { padding:18px 20px 14px; font-weight:600; font-size:15px;
+           border-bottom:1px solid var(--line) }
+  .brand small { display:block; font-weight:400; font-size:11px; color:var(--dim);
+                 margin-top:2px }
+  textarea#spec-text { width:100%; min-height:260px; font:12px/1.5 ui-monospace,
+    SFMono-Regular, Menlo, monospace; padding:10px; border-radius:6px;
+    border:1px solid var(--line); background:var(--bg); color:var(--ink);
+    resize:vertical }
+  pre#spec-out { max-height:340px; overflow:auto; padding:10px; border-radius:6px;
+    background:var(--bg); border:1px solid var(--line); font-size:12px }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 }
+  nav { padding:10px 0; flex:1 }
+  nav .group { padding:14px 20px 6px; font-size:11px; text-transform:uppercase;
+               letter-spacing:.06em; color:var(--dim) }
+  nav a { display:block; padding:8px 20px; color:var(--ink); text-decoration:none;
+          cursor:pointer; border-left:2px solid transparent; font-size:14px }
+  nav a.sub { padding-left:34px; font-size:13px; color:var(--dim) }
+  nav a:hover { background:rgba(127,127,127,.08) }
+  nav a.active { border-left-color:var(--accent); color:var(--accent);
+                 background:rgba(59,130,246,.08) }
+  .sidefoot { padding:14px 16px; border-top:1px solid var(--line);
+              display:flex; flex-direction:column; gap:8px }
+  .sidefoot input { width:100% }
+  main { flex:1; padding:0; max-width:none; margin:0; min-width:0 }
+  .topbar { display:flex; align-items:center; gap:12px; padding:14px 24px;
+            border-bottom:1px solid var(--line); flex-wrap:wrap }
+  .page { padding:22px 24px; max-width:1000px }
+  .page > h2 { font-size:17px; margin:0 0 4px }
+  .page > .desc { display:block; margin-bottom:18px }
+  section[hidden] { display:none }
+  .empty { padding:40px 0; color:var(--dim); text-align:center }
+
+  /* --- delivery statistics --- */
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+           gap:12px; margin-bottom:16px }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:10px;
+          padding:14px 16px }
+  .stat .k { font-size:11px; text-transform:uppercase; letter-spacing:.06em;
+             color:var(--dim); display:flex; align-items:center; gap:8px }
+  .stat .n { font-size:26px; font-weight:600; line-height:1.15; margin:6px 0 2px;
+             font-variant-numeric:tabular-nums }
+  .stat .sub { font-size:12px; color:var(--dim) }
+  .stat .bar { display:flex; height:4px; border-radius:99px; overflow:hidden;
+               margin:10px 0 8px; background:var(--line) }
+  .stat .bar i { display:block }
+  .stat .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:12px;
+                  font-variant-numeric:tabular-nums }
+  .stat .legend span { display:flex; align-items:center; gap:5px; color:var(--dim) }
+  .stat .legend b { font-weight:600; color:var(--ink) }
+  .dot { width:7px; height:7px; border-radius:99px; display:inline-block }
+  .dot.ok { background:var(--ok) } .dot.warn { background:var(--warn) }
+  .dot.bad { background:var(--bad) } .dot.idle { background:var(--dim) }
+  .stat.total { border-color:var(--accent) }
+  .stat.total .n { color:var(--accent) }
+  @media (max-width:760px) {
+    .shell { flex-direction:column }
+    aside { width:auto; flex:none; border-right:none; border-bottom:1px solid var(--line) }
+    nav { display:flex; flex-wrap:wrap; padding:4px }
+    nav .group { display:none }
+    nav a, nav a.sub { padding:8px 14px; border-left:none; border-bottom:2px solid transparent }
+    nav a.active { border-left:none; border-bottom-color:var(--accent) }
+  }
+</style>
+
+<div class="shell">
+  <aside>
+    <div class="brand">UzCORE Connector<small>reporting connector</small></div>
+    <nav id="nav">
+      <a data-view="overview">Overview</a>
+      <div class="group">Settings</div>
+      <a data-view="general" class="sub">General</a>
+      <a data-view="connectors" class="sub">Connectors</a>
+      <a data-view="custom" class="sub">Custom adapters</a>
+    </nav>
+    <div class="sidefoot">
+      <input type="password" id="token" placeholder="access token">
+      <button id="reload" class="primary">Load</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <span id="svc" class="pill off">collector: unknown</span>
+      <span class="sp" style="flex:1"></span>
+      <button id="pause">Pause</button>
+      <button id="collect">Collect now</button>
+    </div>
+
+    <div style="padding:0 24px"><div id="err"></div></div>
+
+    <!-- Overview: what the collector is doing right now. The home for the
+         dashboard analytics that come later. -->
+    <section id="view-overview" class="page" hidden>
+      <h2>Overview</h2>
+      <span class="desc">Live state of the collector and the delivery outbox.</span>
+
+      <h3>Delivery statistics</h3>
+      <div class="stats" id="stats"></div>
+      <div id="statsnote"></div>
+      <div id="perconn"></div>
+
+      <h3>Runtime status</h3>
+      <div class="card"><div class="body" id="status"
+           style="border-top:none;padding-top:14px">
+        <span class="desc">load to view</span></div></div>
+
+      <h3>Failed deliveries</h3>
+      <div class="card"><div class="body" style="border-top:none;padding-top:14px">
+        <div class="actions" style="margin-top:0">
+          <button id="redrive">Retry all</button>
+          <button id="prune">Run retention sweep</button></div>
+        <div id="failed"><span class="desc">load to view</span></div></div></div>
+
+      <h3>Recent activity</h3>
+      <div class="card"><div class="body" style="border-top:none;padding-top:14px">
+        <pre id="logs" style="margin:0;max-height:280px;overflow:auto;font-size:12px;
+             white-space:pre-wrap;word-break:break-word"></pre></div></div>
+    </section>
+
+    <!-- Settings > General: where findings go, and how often we look. -->
+    <section id="view-general" class="page" hidden>
+      <h2>General settings</h2>
+      <span class="desc">Delivery to the national platform, and collection cadence.</span>
+
+      <div class="card"><div class="body" style="border-top:none;padding-top:16px">
+        <div class="row" style="margin-bottom:10px">
+          <span class="tool">National platform</span>
+          <span id="platpill" class="pill off">unknown</span>
+        </div>
+        <div class="grid" id="settings"></div>
+        <div class="actions">
+          <button id="savesettings" class="primary">Save settings</button></div>
+        <div id="setmsg"></div>
+      </div></div>
+    </section>
+
+    <!-- Settings > Connectors: one section per source tool. -->
+    <section id="view-connectors" class="page" hidden>
+      <h2>Connectors</h2>
+      <span class="desc">One section per configured connector. Add a tool more
+        than once to report for more than one organization: each connector has
+        its own credentials and its own organization on the national
+        platform.</span>
+      <div class="row" style="margin:14px 0">
+        <select id="addtool"></select>
+        <input id="addname" type="text" placeholder="Name (optional), e.g. Ministry of Health"
+               style="min-width:280px">
+        <button id="addconn" class="primary">+ Add connector</button>
+      </div>
+      <div class="help" style="margin:-8px 0 14px">Each connector is given an ID
+        automatically (<code>soar</code>, <code>soar-2</code>, …). It is what
+        identifies the connector in <code>connector status</code>, in
+        <code>--instance</code> and in the read positions it records, and it is
+        fixed for the life of the connector. The name is yours, optional, and
+        editable at any time.</div>
+      <div id="addmsg"></div>
+      <div id="tools"></div>
+    </section>
+
+    <section id="view-custom" class="page" hidden>
+      <h2>Custom adapters</h2>
+      <span class="desc">Read a tool this connector does not ship support for.
+        Paste a mapping below, preview it against one real record, then enable it.</span>
+
+      <div class="card open"><div class="body">
+        <h3>Mapping (JSON)</h3>
+        <span class="desc">A mapping is data, not code: it can read the source
+          you configure and fill in finding fields, and it can do nothing
+          else.</span>
+        <textarea id="spec-text" spellcheck="false"
+          placeholder='{"spec_version": 1, "key": "acme", ...}'></textarea>
+        <div class="row">
+          <button id="spec-validate">Check</button>
+          <button id="spec-preview">Preview one record</button>
+          <button id="spec-save" class="primary">Save &amp; enable</button>
+          <button id="spec-save-off">Save, leave off</button>
+        </div>
+        <div id="spec-msg" class="desc"></div>
+        <pre id="spec-out" hidden></pre>
+      </div></div>
+
+      <h3>Installed</h3>
+      <div id="spec-list"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+// Everything below builds the DOM with textContent / createElement. No innerHTML
+// with server data anywhere: connector names, URLs and last_error are all
+// attacker-influenceable (last_error holds text the remote platform returned).
+const $ = (id) => document.getElementById(id);
+const tok = () => $("token").value.trim();
+let CATALOG = [], STATE = {}, SETTINGS = null, LOGSEQ = 0, PAUSED = false;
+
+function api(path, opts = {}) {
+  return fetch(path, {
+    ...opts,
+    headers: { "X-Connector-Token": tok(), "Content-Type": "application/json" },
+  }).then(async (r) => {
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(body.error || `HTTP ${r.status}`);
+    return body;
+  });
+}
+
+function el(tag, props = {}, kids = []) {
+  const n = Object.assign(document.createElement(tag), props);
+  for (const k of [].concat(kids)) n.append(k);
+  return n;
+}
+
+function note(parent, text, ok) {
+  const n = el("div", { className: "msg " + (ok ? "ok" : "bad"), textContent: text });
+  parent.replaceChildren(n);
+}
+
+function field(f, value) {
+  const wrap = el("div", { className: f.required ? "req" : "" });
+  const id = "f_" + Math.random().toString(36).slice(2);
+  if (f.kind === "bool") {
+    const cb = el("input", { type: "checkbox", id, checked: value === undefined ? !!f.default : !!value });
+    wrap.append(el("div", { className: "row" }, [cb, el("label", { htmlFor: id, textContent: f.label })]));
+    wrap._get = () => cb.checked;
+  } else if (f.kind === "select") {
+    const sel = el("select", { id });
+    for (const c of f.choices || []) sel.append(el("option", { value: c, textContent: c }));
+    sel.value = value ?? f.default ?? "";
+    wrap.append(el("label", { htmlFor: id, textContent: f.label }), sel);
+    wrap._get = () => sel.value;
+  } else {
+    const type = f.kind === "password" ? "password" : f.kind === "number" ? "number" : "text";
+    const inp = el("input", { type, id, value: value ?? f.default ?? "" });
+    wrap.append(el("label", { htmlFor: id, textContent: f.label }), inp);
+    wrap._get = () => inp.value;
+  }
+  if (f.help) wrap.append(el("div", { className: "help", textContent: f.help }));
+  return wrap;
+}
+
+function badge(saved) {
+  if (!saved) return el("span", { className: "pill off", textContent: "not configured" });
+  if (!saved.enabled) return el("span", { className: "pill off", textContent: "disabled" });
+  if (saved.verified) return el("span", { className: "pill on", textContent: "enabled · verified" });
+  return el("span", { className: "pill", textContent: "enabled · untested" });
+}
+
+function renderAddTool() {
+  const sel = $("addtool");
+  if (sel.options.length === CATALOG.length && sel.options.length) return;
+  sel.replaceChildren();
+  for (const t of CATALOG) {
+    sel.append(el("option", { value: t.key, textContent: t.label }));
+  }
+}
+
+function instanceCard(tool, saved) {
+  const iid = saved.instance_id;
+  const card = el("details", { className: "card" });
+  const head = [
+    // Falls back to the id, never to the tool label: several unnamed
+    // connectors of one tool would otherwise render as identical cards.
+    el("span", { className: "tool", textContent: saved.name || iid }),
+    badge(saved),
+  ];
+  // Built-in tools shipped with the connector and were reviewed; anything else
+  // was supplied by an operator here. Say which, always -- the difference is
+  // the reader's only cue about how much the mapping has been vetted.
+  if (tool.provenance && tool.provenance !== "built-in") {
+    head.push(el("span", { className: "pill", textContent: tool.provenance }));
+  }
+  // Which tool this is, since the card is titled with the operator's own name
+  // now and two cards may be the same tool.
+  head.push(el("span", { className: "pill", textContent: tool.label }));
+  // And the id, always: it is what every other surface calls this connector,
+  // and the only thing telling two unnamed ones apart.
+  head.push(el("span", { className: "pill id", textContent: iid }));
+  card.append(el("summary", {}, [
+    ...head,
+    el("span", { className: "sp", style: "flex:1" }),
+    el("span", { className: "desc", textContent: saved.url || tool.description }),
+  ]));
+
+  const body = el("div", { className: "body" });
+
+  const nameWrap = el("div", {});
+  const nameInput = el("input", { type: "text", id: "nm_" + iid,
+                                  value: saved.name || "", placeholder: iid });
+  nameWrap.append(el("label", { htmlFor: "nm_" + iid, textContent: "Name" }), nameInput);
+  nameWrap.append(el("div", { className: "help",
+    textContent: "Optional — whatever tells you which organization this is. " +
+                 "Left empty, this connector shows as " + iid + ". The id is " +
+                 "fixed and names its read positions; the name is not." }));
+
+  const grid = el("div", { className: "grid" });
+  grid.append(nameWrap);
+  const inputs = {};
+  for (const f of tool.fields) {
+    const cur = f.column ? saved[f.key] : (saved.options || {})[f.key];
+    const w = field(f, cur);
+    inputs[f.key] = w;
+    grid.append(w);
+  }
+  body.append(el("h3", { textContent: "Connection" }), grid);
+
+  // --- who this connector reports AS ---------------------------------------
+  body.append(el("h3", { textContent: "Delivers to" }));
+  body.append(el("div", { className: "desc",
+    textContent: "The organization this connector's findings are filed under. " +
+                 "Leave both empty to use the organization on the General page." }));
+  const plat = el("div", { className: "grid" });
+  const platInputs = {};
+  for (const f of [
+    { key: "org_id", label: "Organization ID", kind: "text",
+      help: "Sent as x-org-id. The platform derives the tenant from it." },
+    { key: "hmac_key", label: "HMAC key", kind: "password",
+      help: "Shared secret that signs this connector's requests." },
+    { key: "poll_interval_seconds", label: "Poll interval (seconds)", kind: "number",
+      help: "Optional. Empty uses the global interval." },
+    { key: "asset_poll_interval_seconds", label: "Asset interval (seconds)",
+      kind: "number", help: "Optional. Empty uses the global interval." },
+  ]) {
+    const w = field(f, saved[f.key] ?? "");
+    platInputs[f.key] = w;
+    plat.append(w);
+  }
+  body.append(plat);
+
+  body.append(el("h3", { textContent: "Collect from this tool" }));
+  const teleBox = el("div", { className: "tele" });
+  const teles = {};
+  for (const t of tool.telemetries) {
+    const cur = (saved.telemetries || {})[t.key] || {};
+    const id = "t_" + iid + "_" + t.key;
+    const cb = el("input", { type: "checkbox", id, checked: !!cur.enabled });
+    teles[t.key] = cb;
+    teleBox.append(el("div", { className: "row" }, [
+      cb,
+      el("label", { htmlFor: id, textContent: t.label }),
+      el("span", { className: "pill", textContent: t.finding_type }),
+    ]));
+    if (t.help) teleBox.append(el("div", { className: "help", textContent: t.help }));
+  }
+  body.append(teleBox);
+
+  const msg = el("div", { style: "margin-top:14px" });
+  if (saved.last_error) note(msg, saved.last_error, false);
+
+  const enableCb = el("input", { type: "checkbox", id: "en_" + iid,
+                                 checked: !!saved.enabled });
+  const save = el("button", { className: "primary", textContent: "Save" });
+  const test = el("button", { textContent: "Test connection" });
+  const del = el("button", { textContent: "Delete" });
+
+  // What the form currently holds. Save writes it; Test probes it -- so
+  // "Test connection" answers the question about the values on screen rather
+  // than about whatever was last saved.
+  const formPayload = () => {
+    const payload = { name: nameInput.value.trim(),
+                      enabled: enableCb.checked, options: {}, telemetries: {} };
+    for (const f of tool.fields) {
+      const v = inputs[f.key]._get();
+      if (f.column) payload[f.key] = v; else payload.options[f.key] = v;
+    }
+    for (const k of Object.keys(platInputs)) payload[k] = platInputs[k]._get();
+    for (const [k, cb] of Object.entries(teles)) payload.telemetries[k] = { enabled: cb.checked };
+    return payload;
+  };
+
+  save.onclick = async () => {
+    const payload = formPayload();
+    save.disabled = true;
+    try {
+      await api("/api/connectors/" + encodeURIComponent(iid),
+                { method: "PUT", body: JSON.stringify(payload) });
+      await load();
+    } catch (e) { note(msg, e.message, false); } finally { save.disabled = false; }
+  };
+  test.onclick = async () => {
+    note(msg, "testing…", true);
+    try {
+      const r = await api("/api/connectors/" + encodeURIComponent(iid) + "/test",
+                          { method: "POST", body: JSON.stringify(formPayload()) });
+      // `saved` is false when what was tested is not what is stored, so the
+      // verified badge was deliberately left alone. Say so and name the next
+      // step, or a green "OK" beside an "untested" pill reads as a bug.
+      const suffix = r.saved ? "" : " — these unsaved settings. Press Save to keep them.";
+      note(msg, r.ok ? "OK — " + r.detail + suffix : r.error + suffix, !!r.ok);
+      await load(true);
+    } catch (e) { note(msg, e.message, false); }
+  };
+  del.onclick = async () => {
+    // Deleting drops the connector's configuration. Its outbox rows and read
+    // positions stay, so re-adding it under the same id resumes rather than
+    // re-sending -- say so, because "Delete" reads like more than it is.
+    if (!confirm("Delete the connector \"" + (saved.name || iid) +
+                 "\"? Its settings are removed. Already-delivered findings and " +
+                 "its read positions are kept.")) return;
+    try { await api("/api/connectors/" + encodeURIComponent(iid), { method: "DELETE" }); await load(); }
+    catch (e) { note(msg, e.message, false); }
+  };
+
+  body.append(el("div", { className: "actions" }, [
+    el("div", { className: "row" }, [enableCb, el("label", { htmlFor: "en_" + iid,
+                                                             textContent: "Enabled" })]),
+    save, test, del,
+  ]), msg);
+  card.append(body);
+  return card;
+}
+
+function renderSettings(doc) {
+  const host = $("settings");
+  host.replaceChildren();
+  const inputs = {};
+  // Two labelled groups from the server, not one flat list of field names.
+  for (const group of doc.groups || []) {
+    host.append(el("h3", { textContent: group.title, style: "grid-column:1/-1;margin:6px 0 0" }));
+    for (const f of group.fields) {
+      const w = field({ key: f.key, label: f.label, kind: f.kind, help: f.help, default: "" },
+                      (doc.settings || {})[f.key]);
+      inputs[f.key] = w;
+      host.append(w);
+    }
+  }
+  SETTINGS = inputs;
+  const st = doc.settings || {};
+  const configured = !!(st.base_url && st.org_id && st.hmac_key);
+  const pill = $("platpill");
+  pill.className = "pill " + (configured ? "on" : "bad");
+  pill.textContent = configured ? "configured" : "not configured";
+}
+
+function renderFailed(rows) {
+  const host = $("failed");
+  if (!rows.length) {
+    host.replaceChildren(el("span", { className: "desc", textContent: "none — nothing has been rejected" }));
+    return;
+  }
+  const t = el("table");
+  t.append(el("tr", {}, [el("th", { textContent: "id" }), el("th", { textContent: "type" }),
+                         el("th", { textContent: "tries" }), el("th", { textContent: "error" })]));
+  for (const r of rows.slice(0, 50))
+    t.append(el("tr", {}, [
+      el("td", { className: "v", textContent: String(r.id) }),
+      el("td", { textContent: r.finding_type }),
+      el("td", { className: "v", textContent: String(r.attempts) }),
+      // textContent, never innerHTML: last_error is text the remote platform
+      // returned, so it is attacker-influenceable.
+      // The cell shows the start; the full error is one hover away.
+      el("td", { textContent: (r.last_error || "").slice(0, 160),
+                 title: r.last_error || "" }),
+    ]));
+  host.replaceChildren(t);
+}
+
+function renderLogs(rows) {
+  if (!rows.length) return;
+  const pre = $("logs");
+  for (const r of rows) {
+    LOGSEQ = Math.max(LOGSEQ, r.seq);
+    const when = new Date(r.at * 1000).toLocaleTimeString();
+    pre.append(document.createTextNode(`${when}  ${r.level.padEnd(7)} ${r.message}\n`));
+  }
+  pre.scrollTop = pre.scrollHeight;
+}
+
+function renderService(s) {
+  const pill = $("svc");
+  if (!s) { pill.className = "pill off"; pill.textContent = "collector: not in this process"; return; }
+  PAUSED = s.paused;
+  pill.className = "pill " + (s.paused ? "" : "on");
+  pill.textContent = `collector: ${s.paused ? "paused" : "running"} · cycle ${s.cycle} · tick ${s.tick_seconds}s`;
+  $("pause").textContent = s.paused ? "Resume" : "Pause";
+  if (s.last_error) note($("err"), s.last_error, false);
+}
+
+// --- human-readable formatting ----------------------------------------------
+// Raw epochs and byte counts are what the API speaks; an operator glancing at
+// this page should never have to convert either one in their head.
+
+const fmtInt = (n) => (n === null || n === undefined || n === "") ? "—"
+                                                                 : Number(n).toLocaleString();
+
+function fmtBytes(n) {
+  if (n === null || n === undefined) return "—";
+  n = Number(n);
+  if (n < 1024) return `${n} B`;
+  const u = ["KB", "MB", "GB", "TB"];
+  let i = -1;
+  do { n /= 1024; i++; } while (n >= 1024 && i < u.length - 1);
+  return `${n < 10 ? n.toFixed(1) : Math.round(n)} ${u[i]}`;
+}
+
+// Accepts an epoch (seconds, as the outbox stores) or an ISO string (as the
+// watermarks store). Returns null when it is neither, so callers can fall back
+// to showing the raw value rather than printing "Invalid Date".
+function asDate(v) {
+  if (v === null || v === undefined || v === "") return null;
+  // The watermark table stores everything as TEXT, so a cadence stamp arrives
+  // as "1787744720.35" -- an epoch that is not an ISO string. new Date() reads
+  // that as Invalid, which would print the raw float at an operator.
+  const n = typeof v === "number" ? v : (/^\d+(\.\d+)?$/.test(String(v).trim())
+                                          ? Number(v) : null);
+  const d = n !== null ? new Date(n * 1000) : new Date(String(v));
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function fmtAgo(v) {
+  const d = asDate(v);
+  if (!d) return "—";
+  let secs = (Date.now() - d.getTime()) / 1000;
+  const future = secs < 0;
+  secs = Math.abs(secs);
+  if (secs < 45) return future ? "in a moment" : "just now";
+  const steps = [[60, "second"], [60, "minute"], [24, "hour"], [7, "day"],
+                 [4.35, "week"], [12, "month"], [Infinity, "year"]];
+  let n = secs, unit = "second";
+  for (const [size, name] of steps) {
+    if (n < size) { unit = name; break; }
+    n /= size; unit = name;
+  }
+  n = Math.round(n);
+  const label = `${n} ${unit}${n === 1 ? "" : "s"}`;
+  return future ? `in ${label}` : `${label} ago`;
+}
+
+const fmtWhen = (v) => { const d = asDate(v); return d ? d.toLocaleString() : String(v ?? ""); };
+
+// A cell that reads as "4 minutes ago" but carries the exact timestamp on hover,
+// so the friendly form never costs you the precise one.
+const timeCell = (v) => el("td", { className: "v", textContent: fmtAgo(v),
+                                   title: fmtWhen(v) });
+
+// --- delivery statistics -----------------------------------------------------
+
+const TELEMETRY = {
+  incident_report: ["Incidents", "cases from Updive SOAR / CoPilot"],
+  alert:           ["Alerts", "detections (OCSF)"],
+  asset_inventory: ["Assets", "daily estate snapshot"],
+};
+// Newest telemetry last so the row order is stable regardless of what the
+// outbox happens to hold.
+const TELEMETRY_ORDER = ["incident_report", "alert", "asset_inventory"];
+
+function statCard(key, d) {
+  const [label, hint] = TELEMETRY[key] || [key, ""];
+  const sent = d.sent || 0, pending = d.pending || 0, failed = d.failed || 0;
+  const total = d.total || 0;
+
+  // The health dot answers "should I look at this?" before any number is read.
+  const cls = failed ? "bad" : pending ? "warn" : total ? "ok" : "idle";
+  const card = el("div", { className: "stat" });
+  card.append(el("div", { className: "k" }, [
+    el("i", { className: "dot " + cls }), document.createTextNode(label)]));
+  card.append(el("div", { className: "n", textContent: fmtInt(sent),
+                          title: `${sent} of ${total} delivered` }));
+
+  // Four distinct states, and conflating any two of them misleads: delivered
+  // recently, delivered before we recorded times, collected but not yet sent,
+  // and nothing collected at all.
+  const when = d.last_delivered_at ? `last ${fmtAgo(d.last_delivered_at)}`
+             : sent                ? "times not recorded for these"
+             : total               ? "none delivered yet"
+             :                       "nothing collected yet";
+  card.append(el("div", { className: "sub", textContent: `delivered · ${when}`,
+                          title: d.last_delivered_at ? fmtWhen(d.last_delivered_at) : "" }));
+
+  if (total) {
+    const bar = el("div", { className: "bar" });
+    for (const [n, color] of [[sent, "var(--ok)"], [pending, "var(--warn)"],
+                              [failed, "var(--bad)"]])
+      if (n) bar.append(el("i", { style: `width:${(n / total) * 100}%;background:${color}` }));
+    card.append(bar);
+  }
+
+  const legend = el("div", { className: "legend" });
+  const item = (cls2, n, word) => el("span", {}, [
+    el("i", { className: "dot " + cls2 }), el("b", { textContent: fmtInt(n) }),
+    document.createTextNode(" " + word)]);
+  legend.append(item("warn", pending, "waiting"));
+  if (failed) legend.append(item("bad", failed, "need attention"));
+  legend.append(item("idle", d.delivered_24h || 0, "today"));
+  card.append(legend);
+
+  if (hint) card.append(el("div", { className: "sub", style: "margin-top:8px",
+                                    textContent: hint }));
+  return card;
+}
+
+function renderStats(s) {
+  const host = $("stats");
+  const by = s.by_type || {};
+  const keys = TELEMETRY_ORDER.filter((k) => by[k])
+    .concat(Object.keys(by).filter((k) => !TELEMETRY_ORDER.includes(k)).sort());
+  host.replaceChildren();
+
+  if (!keys.length) {
+    host.append(el("div", { className: "stat" }, [
+      el("div", { className: "k" }, [el("i", { className: "dot idle" }),
+                                     document.createTextNode("No findings yet")]),
+      el("div", { className: "sub", style: "margin-top:8px",
+                  textContent: "Enable a connector and run a collection to see delivery numbers here." })]));
+    $("statsnote").replaceChildren();
+    return;
+  }
+
+  const sum = (f) => keys.reduce((a, k) => a + (by[k][f] || 0), 0);
+  const total = el("div", { className: "stat total" });
+  total.append(el("div", { className: "k", textContent: "All telemetries" }));
+  total.append(el("div", { className: "n", textContent: fmtInt(sum("sent")) }));
+  total.append(el("div", { className: "sub",
+                           textContent: `delivered of ${fmtInt(sum("total"))} collected` }));
+  const legend = el("div", { className: "legend", style: "margin-top:10px" });
+  for (const [cls, n, word] of [["idle", sum("delivered_24h"), "today"],
+                                ["idle", sum("delivered_7d"), "this week"],
+                                ["bad", sum("failed"), "need attention"]])
+    legend.append(el("span", {}, [el("i", { className: "dot " + cls }),
+                                  el("b", { textContent: fmtInt(n) }),
+                                  document.createTextNode(" " + word)]));
+  total.append(legend);
+  host.append(total, ...keys.map((k) => statCard(k, by[k])));
+  renderPerConnector(s);
+
+  // Rows delivered before the connector recorded a delivery time have no
+  // timestamp, so they cannot appear in "today"/"this week". Say so rather than
+  // letting a working connector read as idle.
+  const undated = sum("sent_undated");
+  $("statsnote").replaceChildren(undated ? el("div", { className: "desc",
+    textContent: `${fmtInt(undated)} earlier deliveries were recorded before this `
+               + `connector tracked delivery times, so they are counted in the totals `
+               + `but not in "today" or "this week".` }) : document.createTextNode(""));
+}
+
+function renderPerConnector(s) {
+  // The aggregate above cannot answer "has this organization stopped
+  // delivering", which on a multi-org connector is the question that matters.
+  const host = $("perconn");
+  const per = s.by_instance || {};
+  const labels = s.labels || {};
+  const ids = Object.keys(per).sort();
+  host.replaceChildren();
+  if (ids.length < 2) return;               // one connector: the totals say it all
+
+  host.append(el("h3", { textContent: "By connector" }));
+  const grid = el("div", { className: "stats" });
+  for (const id of ids) {
+    const by = per[id];
+    const keys = TELEMETRY_ORDER.filter((k) => by[k])
+      .concat(Object.keys(by).filter((k) => !TELEMETRY_ORDER.includes(k)).sort());
+    const sum = (f) => keys.reduce((a, k) => a + (by[k][f] || 0), 0);
+    const meta = labels[id];
+    const failed = sum("failed"), pending = sum("pending");
+    const cls = failed ? "bad" : pending ? "warn" : sum("sent") ? "ok" : "idle";
+    const card = el("div", { className: "stat" });
+    card.append(el("div", { className: "k" }, [
+      el("i", { className: "dot " + cls }),
+      document.createTextNode((meta && meta.name) || id || "unattributed")]));
+    card.append(el("div", { className: "n", textContent: fmtInt(sum("sent")) }));
+    card.append(el("div", { className: "sub",
+      textContent: !id ? "not attributed to a connector"
+                       : (meta ? meta.tool_type + " · " + id : id) }));
+    const legend = el("div", { className: "legend", style: "margin-top:10px" });
+    for (const [c, n, word] of [["idle", sum("delivered_24h"), "today"],
+                                ["warn", pending, "waiting"],
+                                ["bad", failed, "need attention"]])
+      legend.append(el("span", {}, [el("i", { className: "dot " + c }),
+                                    el("b", { textContent: fmtInt(n) }),
+                                    document.createTextNode(" " + word)]));
+    card.append(legend);
+    grid.append(card);
+  }
+  host.append(grid);
+}
+
+function renderStatus(s) {
+  const box = $("status");
+  const o = s.outbox || {};
+  const row = (label, value, title) => el("tr", {}, [
+    el("th", { textContent: label }),
+    typeof value === "string" || typeof value === "number"
+      ? el("td", { className: "v", textContent: String(value), title: title || "" })
+      : value]);
+
+  const t = el("table");
+  t.append(row("Waiting to send", fmtInt(o.pending)));
+  t.append(row("Delivered", fmtInt(o.sent)));
+  t.append(row("Needs attention", fmtInt(o.failed)));
+  t.append(row("Database size", fmtBytes(o.db_bytes), `${o.db_bytes ?? 0} bytes`));
+  t.append(row("Payloads retained",
+               `${fmtInt(o.with_payload)} of ${fmtInt((o.with_payload || 0) + (o.pruned || 0))}`
+               + ` findings · ${fmtBytes(o.payload_bytes)}`,
+               "Retention blanks old payloads but keeps every key, so dedup still works."));
+  if (o.pruned)
+    t.append(row("Pruned", `${fmtInt(o.pruned)} payloads blanked, keys kept`));
+
+  const marks = s.watermarks || {};
+  const w = el("table");
+  for (const [k, v] of Object.entries(marks))
+    w.append(el("tr", {}, [el("th", { textContent: k }),
+                           asDate(v) ? timeCell(v)
+                                     : el("td", { className: "v", textContent: String(v) })]));
+  if (!Object.keys(marks).length)
+    w.append(el("tr", {}, [el("td", { className: "desc",
+      textContent: "No source has been read yet." })]));
+
+  box.replaceChildren(t,
+    el("h3", { textContent: "Read positions", style: "margin-top:18px",
+               title: "How far through each source the connector has read." }), w);
+}
+
+async function load(keepOpen) {
+  const open = new Set([...document.querySelectorAll("details[open]")].map((d) => d.dataset.k));
+  try {
+    if (!CATALOG.length) CATALOG = (await api("/api/catalog")).tools;
+    const list = (await api("/api/connectors")).connectors;
+    STATE = Object.fromEntries(list.map((c) => [c.instance_id, c]));
+    $("err").replaceChildren();
+  } catch (e) { note($("err"), e.message, false); return; }
+  const host = $("tools");
+  host.replaceChildren();
+  renderAddTool();
+  // One card per CONFIGURED CONNECTOR, not per catalog tool: the same tool can
+  // appear several times, once per organization it reports for.
+  const list2 = Object.values(STATE).sort(
+    (a, b) => (a.tool_type + a.instance_id).localeCompare(b.tool_type + b.instance_id));
+  if (!list2.length) {
+    host.append(el("div", { className: "desc",
+      textContent: "No connectors yet. Pick a tool above and add one." }));
+  }
+  for (const saved of list2) {
+    const tool = CATALOG.find((t) => t.key === saved.tool_type);
+    if (!tool) continue;
+    const card = instanceCard(tool, saved);
+    card.dataset.k = saved.instance_id;
+    if (open.has(saved.instance_id) || keepOpen) card.open = true;
+    host.append(card);
+  }
+  try {
+    const st = await api("/api/status");
+    renderStatus(st);
+    renderStats(st);
+    renderService(st.service);
+  } catch (e) { /* status is optional */ }
+  try { renderSettings(await api("/api/settings")); } catch (e) { /* ditto */ }
+  try { renderFailed((await api("/api/outbox/failed?limit=50")).failed); } catch (e) {}
+  try { renderLogs((await api("/api/logs?after=" + LOGSEQ)).logs); } catch (e) {}
+  try { await renderSpecs(); } catch (e) {}
+}
+
+async function control(action, body) {
+  try {
+    const r = await api("/api/control/" + action,
+                        { method: "POST", body: JSON.stringify(body || {}) });
+    if (r.state) renderService(r.state);
+  } catch (e) { note($("err"), e.message, false); }
+}
+
+$("pause").onclick = () => control(PAUSED ? "resume" : "pause").then(() => load(true));
+$("collect").onclick = () => control("collect").then(() => load(true));
+$("redrive").onclick = () => control("redrive").then(() => load(true));
+$("prune").onclick = () => control("prune").then(() => load(true));
+$("savesettings").onclick = async () => {
+  const values = {};
+  for (const [k, w] of Object.entries(SETTINGS || {})) values[k] = w._get();
+  try {
+    await api("/api/settings", { method: "PUT", body: JSON.stringify({ settings: values }) });
+    note($("setmsg"), "saved — the collector reloads on its next cycle", true);
+    await load(true);
+  } catch (e) { note($("setmsg"), e.message, false); }
+};
+
+// Poll while the page is open so the log pane and cycle counter stay live.
+setInterval(async () => {
+  if (!tok()) return;
+  try {
+    const st = await api("/api/status");
+    renderService(st.service);
+    renderStatus(st);
+    renderStats(st);
+    renderLogs((await api("/api/logs?after=" + LOGSEQ)).logs);
+  } catch (e) { /* transient; the Load button reports properly */ }
+}, 5000);
+
+// --- custom adapters ---------------------------------------------------------
+// Mappings are DATA and can be pasted here. Python plugins are files a sysadmin
+// installs, so they are listed read-only -- an edit box for code would imply the
+// browser can install code, and it deliberately cannot.
+
+function specMsg(text, ok) {
+  const box = $("spec-msg");
+  box.textContent = text;
+  box.style.color = ok ? "var(--ok)" : (ok === false ? "var(--bad)" : "");
+}
+
+function specBody(enabled) {
+  let doc;
+  try { doc = JSON.parse($("spec-text").value); }
+  catch (e) { specMsg("not valid JSON: " + e.message, false); return null; }
+  return { spec: doc, enabled: !!enabled };
+}
+
+async function specAction(path, enabled) {
+  const body = specBody(enabled);
+  if (!body) return null;
+  $("spec-out").hidden = true;
+  specMsg("working...", null);
+  try {
+    return await api(path, { method: "POST", body: JSON.stringify(body) });
+  } catch (e) { specMsg(e.message, false); return null; }
+}
+
+async function renderSpecs() {
+  const host = $("spec-list");
+  if (!host) return;
+  let data;
+  try { data = await api("/api/specs"); } catch (e) { return; }
+  host.replaceChildren();
+  const rows = [
+    ...data.specs.map((x) => ({ ...x, kind: "declarative" })),
+    ...data.plugins.map((x) => ({ ...x, kind: "plugin", enabled: true })),
+  ];
+  if (!rows.length) {
+    host.append(el("span", { className: "desc", textContent: "None installed." }));
+    return;
+  }
+  for (const row of rows) {
+    const line = el("div", { className: "card" });
+    const head = el("summary", {}, [
+      el("span", { className: "tool", textContent: row.tool_key }),
+      el("span", { className: "pill" + (row.enabled ? " on" : " off"),
+                   textContent: row.enabled ? "enabled" : "disabled" }),
+      el("span", { className: "pill", textContent: row.kind }),
+      el("span", { className: "sp", style: "flex:1" }),
+    ]);
+    if (row.kind === "plugin") {
+      // Path only, and no controls: this file is managed on the host.
+      head.append(el("span", { className: "desc", textContent: row.path }));
+    } else {
+      const edit = el("button", { textContent: "Edit" });
+      edit.onclick = () => {
+        $("spec-text").value = JSON.stringify(row.spec, null, 2);
+        specMsg("loaded " + row.tool_key + " for editing", null);
+        window.scrollTo(0, 0);
+      };
+      const del = el("button", { textContent: "Remove" });
+      del.onclick = async () => {
+        if (!confirm("Remove the " + row.tool_key + " mapping?")) return;
+        try {
+          await api("/api/specs/" + encodeURIComponent(row.tool_key), { method: "DELETE" });
+          renderSpecs();
+        } catch (e) { specMsg(e.message, false); }
+      };
+      head.append(edit, del);
+    }
+    line.append(head);
+    host.append(line);
+  }
+}
+
+if ($("spec-validate")) {
+  $("spec-validate").onclick = async () => {
+    const r = await specAction("/api/specs/validate");
+    if (!r) return;
+    if (!r.ok) return specMsg(r.error, false);
+    specMsg(`looks good: ${r.key} produces ${r.finding_type}`, true);
+    const out = $("spec-out");
+    out.hidden = false;
+    // The derived read set, shown because it is also what decides when a
+    // changed record is re-sent -- an operator should see which fields matter.
+    out.textContent = "fields read from the source:\n  " + r.read_paths.join("\n  ");
+  };
+
+  $("spec-preview").onclick = async () => {
+    const r = await specAction("/api/specs/preview");
+    if (!r) return;
+    if (!r.ok) return specMsg(r.error, false);
+    specMsg("this is what one real record becomes", true);
+    const out = $("spec-out");
+    out.hidden = false;
+    out.textContent = JSON.stringify(r.payload, null, 2);
+  };
+
+  const save = async (enabled) => {
+    const r = await specAction("/api/specs", enabled);
+    if (!r) return;
+    specMsg(`saved ${r.key}` + (r.enabled ? " and enabled" : " (left off)"), true);
+    renderSpecs();
+    CATALOG = [];
+    load(true);
+  };
+  $("spec-save").onclick = () => save(true);
+  $("spec-save-off").onclick = () => save(false);
+}
+
+// --- routing -----------------------------------------------------------------
+// Hash-based so a view survives a refresh and can be linked to. Views are
+// pre-rendered and toggled rather than rebuilt, so switching tabs never costs a
+// round trip and never loses a half-filled form.
+const VIEWS = ["overview", "general", "connectors", "custom"];
+
+function route() {
+  const want = (location.hash.replace(/^#\/?/, "") || "overview").split("/").pop();
+  const view = VIEWS.includes(want) ? want : "overview";
+  for (const v of VIEWS) $("view-" + v).hidden = v !== view;
+  for (const a of document.querySelectorAll("nav a"))
+    a.classList.toggle("active", a.dataset.view === view);
+}
+
+for (const a of document.querySelectorAll("nav a"))
+  a.onclick = () => { location.hash = "#/" + a.dataset.view; };
+window.addEventListener("hashchange", route);
+route();
+
+$("addconn").onclick = async () => {
+  // No instance_id: the server assigns one from the tool. It is identity, it
+  // cannot be changed afterwards, and it is not something to make an operator
+  // invent while adding a connector.
+  const body = { tool_type: $("addtool").value, name: $("addname").value.trim() };
+  if (!body.tool_type) return;
+  $("addconn").disabled = true;
+  try {
+    const made = await api("/api/connectors",
+                           { method: "POST", body: JSON.stringify(body) });
+    $("addname").value = "";
+    await load(true);
+    note($("addmsg"), "Added connector " + made.instance_id +
+                      ". Fill in its connection below, then Save.", true);
+  } catch (e) { note($("addmsg"), e.message, false); }
+  finally { $("addconn").disabled = false; }
+};
+
+$("reload").onclick = () => load();
+$("token").addEventListener("keydown", (e) => { if (e.key === "Enter") load(); });
+if (location.hash.length > 1) { $("token").value = location.hash.slice(1); history.replaceState(null, "", location.pathname); load(); }
+</script>

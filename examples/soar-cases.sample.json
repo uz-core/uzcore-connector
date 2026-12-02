@@ -1,0 +1,277 @@
+[
+  {
+    "id": "b0691b65-c770-4ca0-9843-25b421c5e9d6",
+    "short_id": "CASE-0009",
+    "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+    "workspace_name": "Default Workspace",
+    "summary": "Execution",
+    "description": "testdsjlknmd",
+    "status": "new",
+    "priority": "medium",
+    "severity": "high",
+    "assignee_id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+    "assignee": {
+      "id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+      "email": "analyst@example.org",
+      "role": "basic",
+      "first_name": "analyst",
+      "last_name": "tier2"
+    },
+    "tags": [],
+    "payload": {
+      "alert_id": "e01f9f58-37c9-4d93-983b-d1d7f32f9b8f",
+      "alert_score": 7.5,
+      "alert_title": "Unusual Executable File Creation by a System Critical Process",
+      "alert_source": "UpdiveEDR",
+      "alert_severity": "high",
+      "alert_fingerprint": "eac071bd5872b5c0539933d9ef8ec0a2e2c233ab",
+      "alert_raw_payload": {
+        "time": 1784892602737,
+        "is_alert": true,
+        "metadata": {
+          "product": {
+            "name": "UpdiveEDR",
+            "vendor_name": "UpdiveEDR"
+          },
+          "version": "1.8.0",
+          "source_tool_id": "tool_625cd13248c34b46"
+        },
+        "type_uid": 200401,
+        "class_uid": 2004,
+        "resources": [
+          {
+            "ip": "192.0.2.22",
+            "uid": "a323d2ed-0ec7-4c5a-9357-f314283fab1d",
+            "type": "Device",
+            "hostname": "wks-lab01"
+          }
+        ],
+        "activity_id": 1,
+        "severity_id": 4,
+        "category_uid": 2,
+        "finding_info": {
+          "uid": "eac071bd5872b5c0539933d9ef8ec0a2e2c233ab",
+          "desc": "Identifies an unexpected executable file being created or modified by a Windows system critical process, which may\nindicate activity related to remote code execution or other forms of exploitation.\n",
+          "title": "Unusual Executable File Creation by a System Critical Process",
+          "attacks": [
+            {
+              "tactic": {
+                "uid": "TA0005",
+                "name": "Defense Evasion"
+              },
+              "technique": {
+                "uid": "T1211",
+                "name": "Exploitation for Defense Evasion"
+              }
+            },
+            {
+              "tactic": {
+                "uid": "TA0002",
+                "name": "Execution"
+              },
+              "technique": {
+                "uid": "T1203",
+                "name": "Exploitation for Client Execution"
+              }
+            },
+            {
+              "tactic": {
+                "uid": "TA0004",
+                "name": "Privilege Escalation"
+              },
+              "technique": {
+                "uid": "T1068",
+                "name": "Exploitation for Privilege Escalation"
+              }
+            }
+          ]
+        },
+        "technique_id": "T1211",
+        "detection_rule": {
+          "mitre": [
+            {
+              "technique_id": "T1211"
+            },
+            {
+              "technique_id": "T1203"
+            },
+            {
+              "technique_id": "T1068"
+            }
+          ]
+        }
+      }
+    },
+    "created_at": "2026-07-24T11:31:02.674954Z",
+    "updated_at": "2026-07-24T11:32:04.804120Z"
+  },
+  {
+    "id": "81d241ad-efc0-4c4c-8bd7-b04f13acbd11",
+    "short_id": "CASE-0007",
+    "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+    "workspace_name": "Default Workspace",
+    "summary": "Lateral movement",
+    "description": "test",
+    "status": "on_hold",
+    "priority": "medium",
+    "severity": "medium",
+    "assignee_id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+    "assignee": {
+      "id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+      "email": "analyst@example.org",
+      "role": "basic",
+      "first_name": "analyst",
+      "last_name": "tier2"
+    },
+    "tags": [],
+    "payload": {
+      "alert_id": "4441e264-3f92-446b-99c5-f20a9bf3080a",
+      "alert_score": 2.0,
+      "alert_title": "Chain: Windows Lateral Movement via Service — Stage 1: Inbound Network Logon",
+      "alert_source": "updive-siem",
+      "alert_severity": "low",
+      "alert_fingerprint": "b7841b13-17f6-49c7-8d93-772ba1f51d56",
+      "alert_raw_payload": {
+        "host": {
+          "ip": [
+            "192.0.2.2"
+          ],
+          "name": "SRVDC01.example.local"
+        },
+        "user": {
+          "name": "j.doe",
+          "target": {
+            "name": "j.doe"
+          }
+        },
+        "agent": {
+          "name": "SRVDC01"
+        },
+        "event": {
+          "action": "Logon"
+        },
+        "source": {
+          "ip": "203.0.113.55"
+        },
+        "siem_id": 1099231,
+        "siem_index": ".ds-logs-winlogbeat-default-2026.06.17-000005",
+        "detected_at": "2026-06-29 17:33:01",
+        "siem_status": "open",
+        "siem_alert_id": "b7841b13-17f6-49c7-8d93-772ba1f51d56",
+        "detection_rule": {
+          "id": 861,
+          "name": "Chain: Windows Lateral Movement via Service — Stage 1: Inbound Network Logon",
+          "type": "esql",
+          "mitre": [
+            {
+              "tactic_id": "TA0008",
+              "tactic_name": "Lateral Movement",
+              "technique_id": "T1021",
+              "technique_name": "Remote Services",
+              "subtechnique_id": "T1021.002",
+              "subtechnique_name": "SMB/Windows Admin Shares"
+            }
+          ],
+          "rule_id": "0b6dc3bc-30db-462f-aa81-a990b6b04402",
+          "description": "Windows Lateral Movement via Service zanjiri — 1-bosqich (3 dan).\nInbound Network Logon.\n"
+        },
+        "matched_documents": [
+          {
+            "id": 1099227,
+            "alert_id": 1099231,
+            "created_at": "2026-06-29 17:33:01",
+            "matched_at": "2026-06-29 17:33:01",
+            "updated_at": "2026-06-29 17:33:01",
+            "document_id": "AZ8TWm_5S3Qq6Wi-nGf2",
+            "document_index": ".ds-logs-winlogbeat-default-2026.06.17-000005",
+            "document_source": {
+              "host": {
+                "id": "02c3fa50-b53e-451a-9b1b-2fd4a78676af",
+                "ip": [
+                  "192.0.2.2"
+                ],
+                "os": {
+                  "name": "Windows Server 2022 Standard",
+                  "type": "windows",
+                  "build": "20348.5256",
+                  "family": "windows",
+                  "kernel": "10.0.20348.5256 (WinBuild.160101.0800)",
+                  "version": "10.0",
+                  "platform": "windows"
+                },
+                "mac": [
+                  "00-0C-29-5C-DB-CD"
+                ],
+                "name": "srvdc01",
+                "hostname": "SRVDC01",
+                "architecture": "x86_64"
+              },
+              "agent": {
+                "id": "a93a7b0e-74c2-4345-90a6-58ebbe72d357",
+                "name": "SRVDC01",
+                "type": "updive-win",
+                "version": "9.3.0",
+                "ephemeral_id": "68506ebd-8e1a-4cb4-a67e-6fac4e41957f"
+              },
+              "event": {
+                "code": "4624",
+                "kind": "event",
+                "action": "Logon",
+                "created": "2026-06-29T12:27:48.255Z",
+                "dataset": "updive-win.security",
+                "outcome": "success",
+                "provider": "Microsoft-Windows-Security-Auditing",
+                "timezone": "+05:00"
+              },
+              "@timestamp": "2026-06-29T12:27:46.276Z",
+              "user.name": "j.doe",
+              "source.ip": "203.0.113.55"
+            },
+            "detection_rule_id": 861,
+            "document_agent_id": 0
+          }
+        ]
+      }
+    },
+    "created_at": "2026-07-15T10:42:37.098520Z",
+    "updated_at": "2026-07-16T05:24:25.370334Z"
+  },
+  {
+    "id": "618a367f-6cc2-4542-9d63-b8f10a26d275",
+    "short_id": "CASE-0004",
+    "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+    "workspace_name": "Default Workspace",
+    "summary": "  privilige",
+    "description": "qq",
+    "status": "closed",
+    "priority": "medium",
+    "severity": "medium",
+    "assignee_id": null,
+    "assignee": null,
+    "tags": [],
+    "payload": null,
+    "created_at": "2026-07-08T10:43:44.665901Z",
+    "updated_at": "2026-07-15T09:14:59.722241Z"
+  },
+  {
+    "id": "24af9633-f7d3-4541-896d-18ff7beced33",
+    "short_id": "CASE-0003",
+    "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+    "workspace_name": "Default Workspace",
+    "summary": "Ransom action",
+    "description": "test",
+    "status": "closed",
+    "priority": "medium",
+    "severity": "critical",
+    "assignee_id": null,
+    "assignee": null,
+    "tags": [],
+    "payload": {
+      "alert_id": "6b48ec8b-4071-4f2d-90a1-aa14521678a8",
+      "alert_source": "Test Corp",
+      "alert_fingerprint": "edr-test-1783502008781"
+    },
+    "created_at": "2026-07-08T09:16:24.000610Z",
+    "updated_at": "2026-07-15T09:15:23.787269Z"
+  }
+]

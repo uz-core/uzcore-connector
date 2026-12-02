@@ -1,0 +1,101 @@
+{
+  "agents": [
+    {
+      "agent_id": "001",
+      "ip_address": "192.0.2.4",
+      "os": "Microsoft Windows Server 2019 10.0.17763.5576",
+      "hostname": "dc-01.example.org",
+      "label": "domain-controller",
+      "critical_asset": true,
+      "wazuh_last_seen": "2026-08-11T10:22:33",
+      "velociraptor_id": null,
+      "velociraptor_last_seen": "1970-01-01T00:00:00",
+      "wazuh_agent_version": "4.14.0",
+      "wazuh_agent_status": "active",
+      "velociraptor_agent_version": null,
+      "customer_code": "ACME",
+      "quarantined": false,
+      "velociraptor_org": null
+    },
+    {
+      "agent_id": "002",
+      "ip_address": "192.0.2.8",
+      "os": "Microsoft Windows 10 Pro",
+      "hostname": "WKS-07",
+      "label": "finance",
+      "critical_asset": false,
+      "wazuh_last_seen": "2026-08-11T10:20:00",
+      "velociraptor_id": null,
+      "velociraptor_last_seen": null,
+      "wazuh_agent_version": "4.14.0",
+      "wazuh_agent_status": "active",
+      "velociraptor_agent_version": null,
+      "customer_code": "ACME",
+      "quarantined": false,
+      "velociraptor_org": null
+    },
+    {
+      "agent_id": "003",
+      "ip_address": "185.199.108.153",
+      "os": "Ubuntu Server 22.04.3 LTS",
+      "hostname": "WEB-EDGE-01",
+      "label": "dmz-web",
+      "critical_asset": true,
+      "wazuh_last_seen": "2026-08-11T10:18:44",
+      "velociraptor_id": null,
+      "velociraptor_last_seen": null,
+      "wazuh_agent_version": "4.14.0",
+      "wazuh_agent_status": "disconnected",
+      "velociraptor_agent_version": null,
+      "customer_code": "ACME",
+      "quarantined": false,
+      "velociraptor_org": null
+    }
+  ],
+  "vulns": {
+    "003": [
+      {
+        "cve": "CVE-2026-1111",
+        "cvss3_score": 9.8,
+        "status": "Active",
+        "severity": "Critical",
+        "name": "openssl",
+        "version": "3.0.2",
+        "type": "PACKAGE",
+        "detection_time": "2026-08-10T02:00:00",
+        "published": "2026-07-01T00:00:00",
+        "architecture": "x86_64",
+        "title": "openssl buffer overflow",
+        "external_references": []
+      },
+      {
+        "cve": "CVE-2026-1111",
+        "cvss3_score": 7.5,
+        "status": "Active",
+        "severity": "High",
+        "name": "openssl-libs",
+        "version": "3.0.2",
+        "type": "PACKAGE",
+        "detection_time": "2026-08-10T02:00:00",
+        "published": "2026-07-01T00:00:00",
+        "architecture": "x86_64",
+        "title": "openssl buffer overflow",
+        "external_references": []
+      },
+      {
+        "cve": "CVE-2026-2222",
+        "cvss3_score": 5.3,
+        "status": "Solved",
+        "severity": "Medium",
+        "name": "curl",
+        "version": "7.81.0",
+        "type": "PACKAGE",
+        "detection_time": "2026-08-09T02:00:00",
+        "published": "2026-06-15T00:00:00",
+        "architecture": "x86_64",
+        "title": "curl information disclosure",
+        "external_references": []
+      }
+    ]
+  }
+}

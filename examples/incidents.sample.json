@@ -1,0 +1,39 @@
+[
+  {
+    "id": "SIEM-2026-000123",
+    "title": "Confirmed C2 beacon to known-malicious IP",
+    "severity": "high",
+    "status": "in_progress",
+    "category": "intrusion",
+    "detected_at": "2026-07-06T09:14:00+05:00",
+    "summary": "Endpoint repeatedly contacting a flagged command-and-control host over HTTPS.",
+    "affected_asset_class": "endpoint",
+    "correlated_event_count": 42,
+    "mitre_techniques": ["T1071.001", "T1041"],
+    "indicators": [
+      { "type": "ipv4", "value": "203.0.113.45", "tlp": "amber" },
+      { "type": "sha256", "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" }
+    ]
+  },
+  {
+    "id": "SIEM-2026-000124",
+    "title": "Phishing campaign targeting finance staff",
+    "severity": "medium",
+    "status": "contained",
+    "category": "phishing",
+    "detected_at": "2026-07-06T08:02:00+05:00",
+    "summary": "Credential-harvesting emails impersonating internal payroll.",
+    "affected_asset_class": "identity",
+    "mitre_techniques": ["T1566.002"]
+  },
+  {
+    "id": "SIEM-2026-000125",
+    "title": "Ransomware precursor: mass file rename",
+    "severity": "critical",
+    "status": "new",
+    "category": "ransomware",
+    "detected_at": "2026-07-06T10:47:00+05:00",
+    "affected_asset_class": "server",
+    "correlated_event_count": 1580
+  }
+]

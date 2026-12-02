@@ -1,0 +1,47 @@
+[project]
+name = "national-cyber-connector"
+version = "0.1.0"
+description = "Reference reporting connector (SDK) for the national cybersecurity platform"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["security", "ocsf", "siem", "soar", "incident-reporting"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: System Administrators",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Security",
+]
+dependencies = [
+  "jsonschema>=4.20",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+# pyflakes backs tests/test_catalog.py::test_no_module_uses_a_name_it_does_not_import,
+# which catches the undefined-name class an import trim leaves behind.
+test = ["pytest>=8", "pyflakes>=3"]
+
+[project.scripts]
+connector = "connector.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# Scoped `find` rather than a literal list: the literal list silently omitted
+# any subpackage from the wheel, with no build error -- the import just failed
+# at runtime for installed users. Scoped because a bare find would also ship
+# `tests/` as a top-level package.
+[tool.setuptools.packages.find]
+include = ["connector*"]
+
+# Both of these are loaded from disk at runtime and shipped in no wheel before
+# now: the schemas are the national contract every finding is validated against,
+# and index.html IS the admin UI.
+[tool.setuptools.package-data]
+connector = ["schemas/*.json", "ui/*", "adapters/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

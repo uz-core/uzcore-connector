@@ -1,0 +1,194 @@
+{
+  "spec_version": 1,
+  "key": "soar-declarative",
+  "label": "SOAR alerts (declarative)",
+  "description": "The hand-written SOAR alert adapter re-expressed as data. Used as the honest measure of what mapping-as-data can and cannot reach; see tests/test_declarative.py.",
+  "product_name": "UpdiveSOAR",
+  "telemetry": {
+    "key": "alerts",
+    "label": "Detections (OCSF alerts)",
+    "finding_type": "alert",
+    "mode": "incremental",
+    "cadence_field": "poll_interval_seconds"
+  },
+  "fetch": {
+    "path": "/api/organization/alerts",
+    "id_path": "id",
+    "items_path": "data",
+    "time_path": "first_seen_at",
+    "auth": {
+      "style": "bearer"
+    },
+    "pagination": {
+      "style": "page",
+      "param": "page",
+      "size_param": "per_page"
+    },
+    "since": {
+      "style": "server_param",
+      "param": "created_after"
+    }
+  },
+  "map": {
+    "time_ms": {
+      "paths": [
+        "raw_payload.detected_at",
+        "first_seen_at"
+      ],
+      "transforms": [
+        "epoch_ms"
+      ]
+    },
+    "severity_id": {
+      "path": "severity",
+      "enum": {
+        "critical": 5,
+        "high": 4,
+        "medium": 3,
+        "low": 2,
+        "informational": 1,
+        "info": 1
+      },
+      "enum_default": 0
+    },
+    "status_id": {
+      "path": "triage_status",
+      "enum": {
+        "pending": 1,
+        "new": 1,
+        "in_progress": 2,
+        "uncertain": 2,
+        "true_positive": 4,
+        "resolved": 4,
+        "false_positive": 3,
+        "benign": 3
+      },
+      "enum_default": 99
+    },
+    "title": {
+      "path": "title",
+      "max_len": 200
+    },
+    "description": {
+      "path": "description",
+      "max_len": 8000
+    },
+    "event_code": {
+      "path": "raw_payload.detection_rule.rule_id"
+    },
+    "event_name": {
+      "path": "raw_payload.detection_rule.name"
+    },
+    "count": {
+      "path": "seen_count"
+    },
+    "device": {
+      "fields": {
+        "hostname": {
+          "paths": [
+            "raw_payload.host.name",
+            "raw_payload.resources.[0].hostname"
+          ],
+          "transforms": [
+            "normalize_host"
+          ],
+          "max_len": 253
+        },
+        "ip": {
+          "paths": [
+            "raw_payload.agent.ip",
+            "raw_payload.resources.[0].ip",
+            "raw_payload.host.ip.[0]"
+          ],
+          "transforms": [
+            "str"
+          ],
+          "max_len": 45
+        },
+        "mac": {
+          "path": "raw_payload.agent.mac",
+          "transforms": [
+            "str"
+          ],
+          "max_len": 17
+        }
+      }
+    },
+    "attacks": {
+      "path": "raw_payload.detection_rule.mitre",
+      "list_of": {
+        "fields": {
+          "technique.uid": {
+            "path": "technique_id"
+          },
+          "tactic.uid": {
+            "path": "tactic_id"
+          }
+        }
+      }
+    },
+    "observables": {
+      "concat": [
+        {
+          "path": "raw_payload.host.ip",
+          "list_of": {
+            "fields": {
+              "value": {
+                "path": "",
+                "transforms": [
+                  "str"
+                ]
+              },
+              "type_id": {
+                "path": "",
+                "transforms": [
+                  "ip_observable_type"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "path": "raw_payload.host.name",
+          "fields": {
+            "value": {
+              "path": "",
+              "transforms": [
+                "str"
+              ]
+            },
+            "type_id": {
+              "const": 1
+            }
+          }
+        },
+        {
+          "path": "raw_payload.agent.ip",
+          "fields": {
+            "value": {
+              "path": "",
+              "transforms": [
+                "str"
+              ]
+            },
+            "type_id": {
+              "path": "",
+              "transforms": [
+                "ip_observable_type"
+              ]
+            }
+          }
+        }
+      ],
+      "transforms": [
+        "unique"
+      ]
+    },
+    "logged_time_ms": {
+      "path": "created_at",
+      "transforms": [
+        "epoch_ms"
+      ]
+    }
+  }
+}

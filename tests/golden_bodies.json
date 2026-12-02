@@ -1,0 +1,447 @@
+{
+  "copilot": [
+    {
+      "activity_id": 1,
+      "category_uid": 2,
+      "class_uid": 2004,
+      "device": {},
+      "finding_info": {
+        "title": "Tor tarmog'iga ulanish (ma'lum portlar): 192.0.2.10 - count(source_ip)=10.0",
+        "uid": "135604"
+      },
+      "metadata": {
+        "product": {
+          "name": "SOCFortress CoPilot"
+        },
+        "version": "1.9.0"
+      },
+      "severity_id": 0,
+      "status_id": 1,
+      "time": 1786538974000,
+      "type_uid": 200401
+    },
+    {
+      "activity_id": 1,
+      "category_uid": 2,
+      "class_uid": 2004,
+      "device": {},
+      "finding_info": {
+        "title": "Ichki host zararli IP bilan bog'landi (Threat Intel): 192.0.2.16 - count(source_ip)=1.0",
+        "uid": "135603"
+      },
+      "metadata": {
+        "product": {
+          "name": "SOCFortress CoPilot"
+        },
+        "version": "1.9.0"
+      },
+      "severity_id": 0,
+      "status_id": 1,
+      "time": 1786538974000,
+      "type_uid": 200401
+    },
+    {
+      "activity_id": 1,
+      "category_uid": 2,
+      "class_uid": 2004,
+      "device": {},
+      "finding_info": {
+        "title": "Yuqori xavfli davlatga chiquvchi ulanish: 192.0.2.13 - count(source_ip)=7.0",
+        "uid": "135602"
+      },
+      "metadata": {
+        "product": {
+          "name": "SOCFortress CoPilot"
+        },
+        "version": "1.9.0"
+      },
+      "severity_id": 0,
+      "status_id": 1,
+      "time": 1786538972000,
+      "type_uid": 200401
+    },
+    {
+      "activity_id": 1,
+      "category_uid": 2,
+      "class_uid": 2004,
+      "device": {},
+      "finding_info": {
+        "title": "Yuqori xavfli davlatga chiquvchi ulanish: 192.0.2.12 - count(source_ip)=18.0",
+        "uid": "135601"
+      },
+      "metadata": {
+        "product": {
+          "name": "SOCFortress CoPilot"
+        },
+        "version": "1.9.0"
+      },
+      "severity_id": 0,
+      "status_id": 1,
+      "time": 1786538972000,
+      "type_uid": 200401
+    }
+  ],
+  "soar": [
+    {
+      "activity_id": 1,
+      "category_uid": 2,
+      "class_uid": 2004,
+      "count": 1,
+      "device": {
+        "hostname": "host-01",
+        "ip": "192.0.2.7",
+        "mac": "00:0c:29:4e:4a:0a"
+      },
+      "finding_info": {
+        "attacks": [
+          {
+            "tactic": {
+              "uid": "TA0011"
+            },
+            "technique": {
+              "uid": "T1092"
+            }
+          }
+        ],
+        "desc": "fsdfds",
+        "title": "dsfsdf",
+        "uid": "770547dc-f09a-4a7a-9757-7ac3c2cb7dc2"
+      },
+      "metadata": {
+        "event_code": "990",
+        "event_name": "dsfsdf",
+        "logged_time": 1785393732440,
+        "product": {
+          "name": "UpdiveSOAR"
+        },
+        "version": "1.9.0"
+      },
+      "observables": [
+        {
+          "type_id": 1,
+          "value": "host-01"
+        },
+        {
+          "type_id": 2,
+          "value": "192.0.2.7"
+        },
+        {
+          "type_id": 2,
+          "value": "fe80::20c:29ff:fe4e:4a0a"
+        },
+        {
+          "type_id": 3,
+          "value": "00:0c:29:4e:4a:0a"
+        }
+      ],
+      "severity_id": 3,
+      "status_id": 1,
+      "time": 1785393557000,
+      "type_uid": 200401
+    },
+    {
+      "activity_id": 1,
+      "category_uid": 2,
+      "class_uid": 2004,
+      "count": 1,
+      "device": {
+        "hostname": "desktop-mi1c3rs",
+        "ip": "192.0.2.25"
+      },
+      "finding_info": {
+        "attacks": [
+          {
+            "technique": {
+              "uid": "T1211"
+            }
+          },
+          {
+            "technique": {
+              "uid": "T1203"
+            }
+          },
+          {
+            "technique": {
+              "uid": "T1068"
+            }
+          },
+          {
+            "tactic": {
+              "uid": "TA0005"
+            },
+            "technique": {
+              "uid": "T1211"
+            }
+          },
+          {
+            "tactic": {
+              "uid": "TA0002"
+            },
+            "technique": {
+              "uid": "T1203"
+            }
+          }
+        ],
+        "desc": "Identifies an unexpected executable file being created or modified by a Windows system critical process, which may\nindicate activity related to remote code execution or other forms of exploitation.",
+        "title": "Unusual Executable File Creation by a System Critical Process",
+        "uid": "f73b0029-76b2-4ac7-8a6e-31e409e8d222"
+      },
+      "metadata": {
+        "logged_time": 1784971810979,
+        "product": {
+          "name": "UpdiveSOAR"
+        },
+        "version": "1.9.0"
+      },
+      "observables": [
+        {
+          "type_id": 1,
+          "value": "desktop-mi1c3rs"
+        },
+        {
+          "type_id": 2,
+          "value": "192.0.2.25"
+        },
+        {
+          "type_id": 10,
+          "value": "ae0a2f39-a69b-42bb-82c7-51d5807e237e"
+        }
+      ],
+      "severity_id": 4,
+      "status_id": 1,
+      "time": 1784971808469,
+      "type_uid": 200401
+    },
+    {
+      "activity_id": 1,
+      "category_uid": 2,
+      "class_uid": 2004,
+      "count": 1,
+      "device": {
+        "hostname": "host-01",
+        "ip": "192.0.2.7",
+        "mac": "00:0c:29:4e:4a:0a"
+      },
+      "finding_info": {
+        "attacks": [
+          {
+            "tactic": {
+              "uid": "TA0011"
+            },
+            "technique": {
+              "uid": "T1092"
+            }
+          }
+        ],
+        "desc": "fsdfds",
+        "title": "dsfsdf",
+        "uid": "a69e3784-7650-4e50-bdad-e685862e7435"
+      },
+      "metadata": {
+        "event_code": "990",
+        "event_name": "dsfsdf",
+        "logged_time": 1785393732440,
+        "product": {
+          "name": "UpdiveSOAR"
+        },
+        "version": "1.9.0"
+      },
+      "observables": [
+        {
+          "type_id": 1,
+          "value": "host-01"
+        },
+        {
+          "type_id": 2,
+          "value": "192.0.2.7"
+        },
+        {
+          "type_id": 2,
+          "value": "fe80::20c:29ff:fe4e:4a0a"
+        },
+        {
+          "type_id": 3,
+          "value": "00:0c:29:4e:4a:0a"
+        }
+      ],
+      "severity_id": 3,
+      "status_id": 4,
+      "time": 1785393556000,
+      "type_uid": 200401
+    }
+  ],
+  "wazuh": [
+    {
+      "activity_id": 1,
+      "category_uid": 2,
+      "class_uid": 2004,
+      "count": 1,
+      "device": {
+        "hostname": "wazuh"
+      },
+      "finding_info": {
+        "title": "Systemd: Service exited due to a failure.",
+        "uid": "sample-wazuh-1"
+      },
+      "metadata": {
+        "event_code": "40704",
+        "event_name": "Systemd: Service exited due to a failure.",
+        "product": {
+          "name": "Wazuh"
+        },
+        "version": "1.9.0"
+      },
+      "observables": [
+        {
+          "type_id": 1,
+          "value": "wazuh"
+        }
+      ],
+      "severity_id": 2,
+      "time": 1786388430186,
+      "type_uid": 200401
+    },
+    {
+      "activity_id": 1,
+      "category_uid": 2,
+      "class_uid": 2004,
+      "count": 1,
+      "device": {
+        "hostname": "win-agent",
+        "ip": "192.0.2.15"
+      },
+      "finding_info": {
+        "attacks": [
+          {
+            "technique": {
+              "uid": "T1078"
+            }
+          },
+          {
+            "tactic": {
+              "uid": "TA0005"
+            }
+          },
+          {
+            "tactic": {
+              "uid": "TA0003"
+            }
+          },
+          {
+            "tactic": {
+              "uid": "TA0004"
+            }
+          },
+          {
+            "tactic": {
+              "uid": "TA0001"
+            }
+          }
+        ],
+        "title": "Windows Logon Success",
+        "uid": "sample-wazuh-2"
+      },
+      "metadata": {
+        "event_code": "60106",
+        "event_name": "Windows Logon Success",
+        "product": {
+          "name": "Wazuh"
+        },
+        "version": "1.9.0"
+      },
+      "observables": [
+        {
+          "type_id": 1,
+          "value": "win-agent"
+        },
+        {
+          "type_id": 2,
+          "value": "192.0.2.15"
+        }
+      ],
+      "severity_id": 1,
+      "time": 1786388731314,
+      "type_uid": 200401
+    },
+    {
+      "activity_id": 1,
+      "category_uid": 2,
+      "class_uid": 2004,
+      "count": 1,
+      "device": {
+        "hostname": "wazuh"
+      },
+      "finding_info": {
+        "attacks": [
+          {
+            "sub_technique": {
+              "uid": "T1565.001"
+            },
+            "technique": {
+              "uid": "T1565"
+            }
+          },
+          {
+            "tactic": {
+              "uid": "TA0040"
+            }
+          }
+        ],
+        "title": "Integrity checksum changed.",
+        "uid": "sample-wazuh-3"
+      },
+      "metadata": {
+        "event_code": "550",
+        "event_name": "Integrity checksum changed.",
+        "product": {
+          "name": "Wazuh"
+        },
+        "version": "1.9.0"
+      },
+      "observables": [
+        {
+          "type_id": 1,
+          "value": "wazuh"
+        }
+      ],
+      "severity_id": 3,
+      "time": 1786406054956,
+      "type_uid": 200401
+    },
+    {
+      "activity_id": 1,
+      "category_uid": 2,
+      "class_uid": 2004,
+      "count": 1,
+      "device": {
+        "hostname": "win-agent",
+        "ip": "192.0.2.15"
+      },
+      "finding_info": {
+        "title": "Windows application error event.",
+        "uid": "sample-wazuh-4"
+      },
+      "metadata": {
+        "event_code": "60602",
+        "event_name": "Windows application error event.",
+        "product": {
+          "name": "Wazuh"
+        },
+        "version": "1.9.0"
+      },
+      "observables": [
+        {
+          "type_id": 1,
+          "value": "win-agent"
+        },
+        {
+          "type_id": 2,
+          "value": "192.0.2.15"
+        }
+      ],
+      "severity_id": 3,
+      "time": 1786453211789,
+      "type_uid": 200401
+    }
+  ]
+}

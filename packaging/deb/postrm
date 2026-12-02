@@ -1,0 +1,32 @@
+#!/bin/sh
+set -e
+PKG=national-cyber-connector
+SVC_USER=national-cyber-connector
+
+case "$1" in
+  purge)
+    # ONLY on purge, and this is destructive: the outbox holds the dedup keys
+    # of everything already delivered, and the config store holds every source
+    # credential. `apt remove` leaves both alone; `apt purge` is the explicit
+    # "I want this gone" and is documented as such.
+    rm -rf /var/lib/$PKG
+    rm -rf /etc/$PKG
+    if getent passwd "$SVC_USER" >/dev/null; then
+        deluser --system --quiet "$SVC_USER" >/dev/null 2>&1 || \
+        userdel "$SVC_USER" >/dev/null 2>&1 || true
+    fi
+    ;;
+  remove)
+    # The venv is dpkg's to remove; __pycache__ written at runtime is not, so
+    # it would otherwise leave the directory behind.
+    rm -rf /opt/$PKG
+    ;;
+esac
+
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+    if [ -d /run/systemd/system ]; then
+        systemctl daemon-reload >/dev/null 2>&1 || true
+    fi
+fi
+
+exit 0

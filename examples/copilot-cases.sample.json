@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1001,
+    "case_name": "Ransomware staging detected on DC-01",
+    "case_description": "Shadow copy deletion followed by mass file rename on the domain controller.",
+    "assigned_to": null,
+    "case_status": "OPEN",
+    "case_creation_time": "2026-08-10T09:15:00",
+    "customer_code": "ACME",
+    "notification_invoked_number": 1,
+    "escalated": false,
+    "comments": [],
+    "alerts": [
+      {
+        "id": 9001,
+        "alert_creation_time": "2026-08-10T09:05:00",
+        "time_closed": null,
+        "alert_name": "Shadow copy deletion via vssadmin",
+        "alert_description": "vssadmin delete shadows /all /quiet executed by an unexpected parent process",
+        "status": "OPEN",
+        "customer_code": "ACME",
+        "source": "wazuh",
+        "assigned_to": null,
+        "escalated": false,
+        "comments": [],
+        "assets": [
+          {
+            "asset_name": "dc-01.example.org",
+            "agent_id": "001",
+            "customer_code": "ACME",
+            "index_id": "idx-1",
+            "alert_linked": 1,
+            "id": 1,
+            "alert_context_id": 1,
+            "velociraptor_id": null,
+            "index_name": "wazuh-alerts-4.x"
+          }
+        ],
+        "tags": [{ "tag": "ransomware", "id": 1 }, { "tag": "severity:high", "id": 2 }],
+        "linked_cases": [],
+        "iocs": [
+          { "value": "198.51.100.24", "type": "IP", "description": null, "id": 1 },
+          { "value": "staging.example.net", "type": "DOMAIN", "description": null, "id": 2 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 1002,
+    "case_name": "Phishing campaign against the finance team",
+    "case_description": "Credential-harvesting mails delivered to six mailboxes; all links blocked at the proxy.",
+    "assigned_to": null,
+    "case_status": "IN_PROGRESS",
+    "case_creation_time": "2026-08-10T11:00:00",
+    "customer_code": "ACME",
+    "notification_invoked_number": 0,
+    "escalated": false,
+    "comments": [],
+    "alerts": [
+      {
+        "id": 9002,
+        "alert_creation_time": "2026-08-10T10:45:00",
+        "time_closed": null,
+        "alert_name": "Phishing mail delivered",
+        "alert_description": "Known phishing sender reached the finance distribution list",
+        "status": "IN_PROGRESS",
+        "customer_code": "ACME",
+        "source": "office365",
+        "assigned_to": null,
+        "escalated": false,
+        "comments": [],
+        "assets": [
+          {
+            "asset_name": "WKS-07",
+            "agent_id": "002",
+            "customer_code": "ACME",
+            "index_id": "idx-2",
+            "alert_linked": 1,
+            "id": 2,
+            "alert_context_id": 2,
+            "velociraptor_id": null,
+            "index_name": "wazuh-alerts-4.x"
+          }
+        ],
+        "tags": [{ "tag": "phishing", "id": 3 }],
+        "linked_cases": [],
+        "iocs": [
+          { "value": "https://login.example-phish.net/verify", "type": "URL", "description": null, "id": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 1003,
+    "case_name": "Manually opened review of weekend alerting gap",
+    "case_description": "",
+    "assigned_to": null,
+    "case_status": null,
+    "case_creation_time": "2026-08-09T14:00:00",
+    "customer_code": "ACME",
+    "notification_invoked_number": 0,
+    "escalated": false,
+    "comments": [],
+    "alerts": []
+  }
+]

@@ -1,0 +1,105 @@
+{
+ "_note": "Measured FortiSOAR 7.6.1-5275 records (lab, 2026-11-25), trimmed to the fields the mapper reads; IPs and the user name masked; people, raw events and comments removed. Nested picklists in alerts[] stay IRIs, as the API returns them.",
+ "data": [
+  {
+   "id": 1,
+   "uuid": "f86cbc73-b75e-4aee-b849-22977d87af90",
+   "name": "Fail logon",
+   "createDate": 1794288501.711623,
+   "modifyDate": 1794288502.320353,
+   "assigneddate": 1794288502,
+   "identificationDate": null,
+   "confirmationDate": null,
+   "containmentDate": null,
+   "eradicationDate": null,
+   "recoveryDate": null,
+   "category": {
+    "itemValue": "Brute Force Attempts"
+   },
+   "severity": {
+    "itemValue": "Medium"
+   },
+   "status": {
+    "itemValue": "Open"
+   },
+   "phase": {
+    "itemValue": "Detection"
+   },
+   "escalated": {
+    "itemValue": "Yes"
+   },
+   "alerts": [
+    {
+     "id": 1,
+     "uuid": "b0dcda0f-0c89-47b9-81b9-baf63e74c110",
+     "name": "6 login failures for user user1 from 198.51.100.7 on server ubuntu1",
+     "rule": "PH_RULE_EXCESS_FAILED_LOGON_SERVER",
+     "source": "Fortinet FortiSIEM",
+     "sourceId": "3",
+     "type": "/api/3/picklists/574a6ee2-7265-4701-815e-cff83b053bce",
+     "mitreTechnique": "Credential Access",
+     "createDate": 1794288402.619395,
+     "modifyDate": 1794289361.929181,
+     "eventTime": "1793338425",
+     "epochTime": "1793338425000",
+     "severity": "/api/3/picklists/b3c20a3a-ecfd-4adc-a225-0205968e6793",
+     "status": "/api/3/picklists/7de816ff-7140-4ee5-bd05-93ce22002146",
+     "closureReason": null,
+     "escalatedtoincident": "/api/3/picklists/fa12313b-66af-4a2e-864e-a5f19241b734",
+     "sourcedata": "{\"incident_data\": {\"count\": 4, \"custId\": 1, \"customer\": \"Super\", \"eventName\": \"Multiple Logon Failures: Server\", \"eventType\": \"PH_RULE_EXCESS_FAILED_LOGON_SERVER\", \"incidentId\": 3, \"incidentSrc\": \"srcIpAddr:198.51.100.9, srcGeoCountry:, \", \"attackTactic\": \"Credential Access\", \"incidentReso\": \"Open\", \"eventSeverity\": \"Medium\", \"incidentRptIp\": \"198.51.100.10\", \"incidentTitle\": \"6 login failures for user user1 from 198.51.100.9 on server ubuntu1\", \"incidentDetail\": \"{\\\"incidentCount\\\":6}\", \"incidentStatus\": 0, \"incidentTarget\": \"destName:ubuntu1, destIpAddr:198.51.100.10, user:user1, \", \"attackTechnique\": \"[{\\\"name\\\": \\\"Brute Force: Password Guessing\\\", \\\"techniqueid\\\": \\\"T1110.001\\\"}]\", \"incidentTagName\": \"Brute Force Logon,ITDR\", \"eventSeverityCat\": \"MEDIUM\", \"incidentLastSeen\": 1793338425000, \"incidentFirstSeen\": 1793337945000, \"origFirstSeenTime\": 1793337945000, \"incidentDetailJson\": {\"incidentCount\": 6}, \"incidentRptDevName\": \"ubuntu1\", \"phIncidentCategory\": \"Security\", \"incidentClearedTime\": 0, \"phSubIncidentCategory\": \"Credential Access\"}}",
+     "description": "<div class=\"font-size-14\"><p>6 login failures for user user1 from 198.51.100.9 on server ubuntu1</p><p>Rule: PH_RULE_EXCESS_FAILED_LOGON_SERVER &amp; more</p></div>"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "uuid": "18005cb8-ed1e-4e7b-88ec-11e20a46373d",
+   "name": "Suspicious login",
+   "createDate": 1794289572.768272,
+   "modifyDate": 1794291347.785608,
+   "assigneddate": 1794289572,
+   "identificationDate": 1794291317,
+   "confirmationDate": 1794291333,
+   "containmentDate": 1794291334,
+   "eradicationDate": 1794291336,
+   "recoveryDate": 1794291337,
+   "category": {
+    "itemValue": "Data Exfiltration"
+   },
+   "severity": {
+    "itemValue": "Critical"
+   },
+   "status": {
+    "itemValue": "Open"
+   },
+   "phase": {
+    "itemValue": "Detection"
+   },
+   "escalated": {
+    "itemValue": "Yes"
+   },
+   "alerts": [
+    {
+     "id": 2,
+     "uuid": "f748488a-110d-407e-bb1a-747b24c840e9",
+     "name": "user1 from 198.51.100.7 failed to logon to ubuntu1 and did not succeed within 2 hours",
+     "rule": "PH_RULE_SUSPICIOUS_FAILED_LOGON_NO_SUCCESS",
+     "source": "Fortinet FortiSIEM",
+     "sourceId": "7",
+     "type": "/api/3/picklists/574a6ee2-7265-4701-815e-cff83b053bce",
+     "mitreTechnique": "Credential Access",
+     "createDate": 1794289427.511607,
+     "modifyDate": 1794289572.912243,
+     "eventTime": "1793337975",
+     "epochTime": "1793337975000",
+     "severity": "/api/3/picklists/b3c20a3a-ecfd-4adc-a225-0205968e6793",
+     "status": "/api/3/picklists/7de816ff-7140-4ee5-bd05-93ce22002146",
+     "closureReason": null,
+     "escalatedtoincident": "/api/3/picklists/fa12313b-66af-4a2e-864e-a5f19241b734",
+     "sourcedata": "{\"incident_data\": {\"count\": 1, \"custId\": 1, \"customer\": \"Super\", \"eventName\": \"Suspicious Logon Failure without following successful login\", \"eventType\": \"PH_RULE_SUSPICIOUS_FAILED_LOGON_NO_SUCCESS\", \"incidentId\": 7, \"incidentSrc\": \"srcIpAddr:198.51.100.9, srcGeoCountry:, \", \"attackTactic\": \"Credential Access\", \"incidentReso\": \"Open\", \"eventSeverity\": \"Medium\", \"incidentRptIp\": \"198.51.100.11\", \"incidentTitle\": \"user1 from 198.51.100.9 failed to logon to ubuntu1 and did not succeed within 2 hours\", \"incidentDetail\": \"\", \"incidentStatus\": 0, \"incidentTarget\": \"destName:ubuntu1, destIpAddr:198.51.100.10, destGeoCountry:, user:user1, \", \"attackTechnique\": \"[{\\\"name\\\": \\\"Brute Force: Password Guessing\\\", \\\"techniqueid\\\": \\\"T1110.001\\\"}]\", \"incidentTagName\": \"Brute Force Logon,ITDR\", \"eventSeverityCat\": \"MEDIUM\", \"incidentLastSeen\": 1793337975000, \"incidentFirstSeen\": 1793337975000, \"origFirstSeenTime\": 1793337975000, \"incidentRptDevName\": \"fortisiem.siem\", \"phIncidentCategory\": \"Security\", \"incidentClearedTime\": 0, \"phSubIncidentCategory\": \"Credential Access\"}}",
+     "description": "<div class=\"font-size-14\"><p>user1 from 198.51.100.9 failed to logon to ubuntu1 and did not succeed within 2 hours</p><p>Rule: PH_RULE_SUSPICIOUS_FAILED_LOGON_NO_SUCCESS &amp; more</p></div>"
+    }
+   ]
+  }
+ ]
+}

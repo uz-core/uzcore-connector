@@ -1,0 +1,4608 @@
+{
+ "items": [
+  {
+   "id": "28ab92ea-3671-41bd-9c71-35b81e614599",
+   "short_id": "CASE-0012",
+   "case_number": 12,
+   "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+   "workspace_name": "Default Workspace",
+   "summary": "test12",
+   "description": "sasas",
+   "status": "closed",
+   "priority": "critical",
+   "severity": "medium",
+   "verdict": "true_positive",
+   "close_reason": "loglar tekshirildi",
+   "assignee_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+   "assignee": {
+    "id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2"
+   },
+   "tags": [],
+   "payload": {
+    "alert_id": "ebe94afe-a094-47ac-8be3-2cc587fbc4e7",
+    "alert_score": 3.0,
+    "alert_title": "dsfsdf",
+    "alert_source": "updive-siem",
+    "alert_severity": "medium",
+    "alert_fingerprint": "714939fb-d3a6-4110-8c2e-670a74f372a6",
+    "alert_raw_payload": {
+     "host": {
+      "ip": [
+       "192.0.2.7",
+       "fe80::20c:29ff:fe4e:4a0a"
+      ],
+      "name": "host-01.example.org"
+     },
+     "agent": {
+      "id": 13,
+      "ip": "192.0.2.7",
+      "mac": "00:0c:29:4e:4a:0a",
+      "port": "7777",
+      "offline": true,
+      "os_type": "linux",
+      "agent_id": "e2cd4d56-b2c1-48ac-dda7-cfec624e4a0a",
+      "metadata": null,
+      "username": "admin",
+      "global_ip": null,
+      "created_at": "2026-06-29 09:42:22",
+      "updated_at": "2026-06-29 09:42:22"
+     },
+     "siem_id": 1353906,
+     "siem_index": ".ds-logs-zimbra.audit-main-2026.06.29-000001",
+     "detected_at": "2026-07-30 11:39:19",
+     "siem_status": "open",
+     "siem_alert_id": "714939fb-d3a6-4110-8c2e-670a74f372a6",
+     "detection_rule": {
+      "id": 990,
+      "name": "dsfsdf",
+      "type": "esql",
+      "mitre": [
+       {
+        "tactic_id": "TA0011",
+        "tactic_name": "Command and Control",
+        "technique_id": "T1092",
+        "technique_name": "Communication Through Removable Media"
+       }
+      ],
+      "rule_id": "de641e75-2ddb-4e42-97c3-5d7d74c75282",
+      "compliance": {
+       "gdpr": [
+        {
+         "id": 2378,
+         "gdpr": {
+          "id": 197,
+          "name": "Processing which does not require identification",
+          "article": "11",
+          "chapter": "II - Principles",
+          "recital": null,
+          "article_id": "11",
+          "description": null,
+          "sub_article": null
+         },
+         "article_id": "11"
+        }
+       ],
+       "nist": [
+        {
+         "id": 5228,
+         "nist": {
+          "id": 15,
+          "name": "Disable Accounts for High-risk Individuals",
+          "family": "AC",
+          "nist_id": "AC-2",
+          "description": "Disable accounts of individuals within [Assignment: organization-defined time period] of discovery of [Assignment: organization-defined significant risks].\n",
+          "enhancement": "13"
+         },
+         "nist_id": "AC-2",
+         "enhancement": null
+        }
+       ],
+       "pci_dss": [
+        {
+         "id": 1949,
+         "pci": {
+          "id": 3,
+          "name": "A formal process for approving and testing all network connections and changes to the firewall and router configurations",
+          "family": "Network Security",
+          "pci_id": "1.1.1",
+          "family_id": "1"
+         },
+         "pci_id": "1.1.1"
+        }
+       ]
+      },
+      "description": "fsdfds"
+     }
+    }
+   },
+   "sla_hold_started_at": null,
+   "sla_total_hold_seconds": 0,
+   "sla_response_breached_at": null,
+   "sla_resolve_breached_at": null,
+   "escalated_to_tier": null,
+   "escalated_at": null,
+   "merged_into_case_id": null,
+   "merged_at": null,
+   "parent_case_id": null,
+   "campaign_id": "b5819d22-49e6-4026-bee6-902d15952bfa",
+   "created_at": "2026-08-21T10:29:49.621203Z",
+   "updated_at": "2026-08-21T10:33:30.009479Z",
+   "events": [
+    {
+     "id": "1823f383-6a8b-4959-950f-76edd31d60ac",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-21T10:29:52.924938Z"
+    },
+    {
+     "id": "9516e896-0983-4efb-ab6e-6c00bf272b98",
+     "type": "assignee_changed",
+     "data": {
+      "new": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+      "old": null,
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-21T10:30:03.701738Z"
+    },
+    {
+     "id": "058b7a3b-949d-4fac-a38d-0a09837378dd",
+     "type": "priority_changed",
+     "data": {
+      "new": "critical",
+      "old": "medium",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-21T10:30:13.871781Z"
+    },
+    {
+     "id": "bcc88796-263b-4679-a402-ab7d77f4f801",
+     "type": "case_campaign_changed",
+     "data": {
+      "wf_exec_id": null,
+      "campaign_id": "b5819d22-49e6-4026-bee6-902d15952bfa",
+      "campaign_name": "test",
+      "previous_campaign_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-21T10:31:31.782627Z"
+    },
+    {
+     "id": "93d5ec07-5d9d-4f69-8042-066365b73c7c",
+     "type": "comment_created",
+     "data": {
+      "parent_id": null,
+      "comment_id": "344a5efd-4555-4ab4-9bdd-85fb8673f868",
+      "wf_exec_id": null,
+      "thread_root_id": "344a5efd-4555-4ab4-9bdd-85fb8673f868"
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-21T10:32:16.990430Z"
+    },
+    {
+     "id": "eee41bf7-981b-4382-9aa9-d7060473e5a8",
+     "type": "task_created",
+     "data": {
+      "title": "teshodiihs",
+      "task_id": "0057718a-c64d-4a03-846c-7f0c8aa5020c",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-21T10:32:48.427644Z"
+    },
+    {
+     "id": "596b34de-90fc-46e8-83ba-a2fc03f1cb72",
+     "type": "case_closed",
+     "data": {
+      "new": "closed",
+      "old": "new",
+      "verdict": "true_positive",
+      "wf_exec_id": null,
+      "close_reason": "loglar tekshirildi"
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-21T10:33:30.009479Z"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "0057718a-c64d-4a03-846c-7f0c8aa5020c",
+     "title": "Ip ni block qilish",
+     "description": "sask",
+     "status": "done",
+     "priority": "low",
+     "assignee_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "workflow_id": "536a580c-b698-4522-8be2-345c6dced4d0",
+     "created_at": "2026-08-21T10:32:48.427644Z",
+     "updated_at": "2026-08-21T10:32:48.427644Z"
+    }
+   ],
+   "attachments": [],
+   "evidence": [],
+   "durations": [],
+   "custom_fields": [],
+   "alerts": [
+    {
+     "id": "ebe94afe-a094-47ac-8be3-2cc587fbc4e7",
+     "fingerprint": "714939fb-d3a6-4110-8c2e-670a74f372a6",
+     "title": "dsfsdf",
+     "description": "fsdfds",
+     "severity": "medium",
+     "source": "updive-siem",
+     "triage_status": "true_positive",
+     "score": 3.0,
+     "confidence": 50,
+     "seen_count": 1,
+     "first_seen_at": "2026-07-30T11:39:19Z",
+     "last_seen_at": "2026-07-30T11:39:19Z",
+     "raw_payload": {
+      "host": {
+       "ip": [
+        "192.0.2.7",
+        "fe80::20c:29ff:fe4e:4a0a"
+       ],
+       "name": "host-01.example.org"
+      },
+      "agent": {
+       "id": 13,
+       "ip": "192.0.2.7",
+       "mac": "00:0c:29:4e:4a:0a",
+       "port": "7777",
+       "offline": true,
+       "os_type": "linux",
+       "agent_id": "e2cd4d56-b2c1-48ac-dda7-cfec624e4a0a",
+       "metadata": null,
+       "username": "admin",
+       "global_ip": null,
+       "created_at": "2026-06-29 09:42:22",
+       "updated_at": "2026-06-29 09:42:22"
+      },
+      "siem_id": 1353906,
+      "siem_index": ".ds-logs-zimbra.audit-main-2026.06.29-000001",
+      "detected_at": "2026-07-30 11:39:19",
+      "siem_status": "open",
+      "siem_alert_id": "714939fb-d3a6-4110-8c2e-670a74f372a6",
+      "detection_rule": {
+       "id": 990,
+       "name": "dsfsdf",
+       "type": "esql",
+       "mitre": [
+        {
+         "tactic_id": "TA0011",
+         "tactic_name": "Command and Control",
+         "technique_id": "T1092",
+         "technique_name": "Communication Through Removable Media"
+        }
+       ],
+       "rule_id": "de641e75-2ddb-4e42-97c3-5d7d74c75282",
+       "compliance": {
+        "gdpr": [
+         {
+          "id": 2378,
+          "gdpr": {
+           "id": 197,
+           "name": "Processing which does not require identification",
+           "article": "11",
+           "chapter": "II - Principles",
+           "recital": null,
+           "article_id": "11",
+           "description": null,
+           "sub_article": null
+          },
+          "article_id": "11"
+         }
+        ],
+        "nist": [
+         {
+          "id": 5228,
+          "nist": {
+           "id": 15,
+           "name": "Disable Accounts for High-risk Individuals",
+           "family": "AC",
+           "nist_id": "AC-2",
+           "description": "Disable accounts of individuals within [Assignment: organization-defined time period] of discovery of [Assignment: organization-defined significant risks].\n",
+           "enhancement": "13"
+          },
+          "nist_id": "AC-2",
+          "enhancement": null
+         }
+        ],
+        "pci_dss": [
+         {
+          "id": 1949,
+          "pci": {
+           "id": 3,
+           "name": "A formal process for approving and testing all network connections and changes to the firewall and router configurations",
+           "family": "Network Security",
+           "pci_id": "1.1.1",
+           "family_id": "1"
+          },
+          "pci_id": "1.1.1"
+         }
+        ]
+       },
+       "description": "fsdfds"
+      }
+     },
+     "created_at": "2026-07-30T06:42:12.440454Z"
+    }
+   ],
+   "assets": [],
+   "mitre_techniques": [],
+   "relations": [],
+   "parent_case": null,
+   "child_cases": [],
+   "merged_into_case": null,
+   "merged_cases": [],
+   "campaign": {
+    "id": "b5819d22-49e6-4026-bee6-902d15952bfa",
+    "name": "test",
+    "description": null,
+    "status": "active",
+    "started_at": "2026-08-21T10:31:31.746658Z",
+    "ended_at": null
+   }
+  },
+  {
+   "id": "8dd82edb-7976-4dd2-9c2f-97dbd5be7228",
+   "short_id": "CASE-0011",
+   "case_number": 11,
+   "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+   "workspace_name": "Default Workspace",
+   "summary": "MegaIncident Happened",
+   "description": "Some description",
+   "status": "closed",
+   "priority": "medium",
+   "severity": "medium",
+   "verdict": null,
+   "close_reason": null,
+   "assignee_id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+   "assignee": {
+    "id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b"
+   },
+   "tags": [],
+   "payload": {
+    "alert_id": "237c0c99-701c-4538-9643-4c4901c3e285",
+    "alert_score": 3.0,
+    "alert_title": "dsfsdf",
+    "alert_source": "updive-siem",
+    "alert_severity": "medium",
+    "alert_fingerprint": "a69e3784-7650-4e50-bdad-e685862e7435",
+    "alert_raw_payload": {
+     "host": {
+      "ip": [
+       "192.0.2.7",
+       "fe80::20c:29ff:fe4e:4a0a"
+      ],
+      "name": "host-01.example.org"
+     },
+     "agent": {
+      "id": 13,
+      "ip": "192.0.2.7",
+      "mac": "00:0c:29:4e:4a:0a",
+      "port": "7777",
+      "offline": true,
+      "os_type": "linux",
+      "agent_id": "e2cd4d56-b2c1-48ac-dda7-cfec624e4a0a",
+      "metadata": null,
+      "username": "admin",
+      "global_ip": null,
+      "created_at": "2026-06-29 09:42:22",
+      "updated_at": "2026-06-29 09:42:22"
+     },
+     "siem_id": 1353829,
+     "siem_index": ".ds-logs-zimbra.audit-main-2026.06.29-000001",
+     "detected_at": "2026-07-30 11:39:16",
+     "siem_status": "open",
+     "siem_alert_id": "a69e3784-7650-4e50-bdad-e685862e7435",
+     "detection_rule": {
+      "id": 990,
+      "name": "dsfsdf",
+      "type": "esql",
+      "mitre": [
+       {
+        "tactic_id": "TA0011",
+        "tactic_name": "Command and Control",
+        "technique_id": "T1092",
+        "technique_name": "Communication Through Removable Media"
+       }
+      ],
+      "rule_id": "de641e75-2ddb-4e42-97c3-5d7d74c75282",
+      "compliance": {
+       "gdpr": [
+        {
+         "id": 2378,
+         "gdpr": {
+          "id": 197,
+          "name": "Processing which does not require identification",
+          "article": "11",
+          "chapter": "II - Principles",
+          "recital": null,
+          "article_id": "11",
+          "description": null,
+          "sub_article": null
+         },
+         "article_id": "11"
+        }
+       ],
+       "nist": [
+        {
+         "id": 5228,
+         "nist": {
+          "id": 15,
+          "name": "Disable Accounts for High-risk Individuals",
+          "family": "AC",
+          "nist_id": "AC-2",
+          "description": "Disable accounts of individuals within [Assignment: organization-defined time period] of discovery of [Assignment: organization-defined significant risks].\n",
+          "enhancement": "13"
+         },
+         "nist_id": "AC-2",
+         "enhancement": null
+        }
+       ],
+       "pci_dss": [
+        {
+         "id": 1949,
+         "pci": {
+          "id": 3,
+          "name": "A formal process for approving and testing all network connections and changes to the firewall and router configurations",
+          "family": "Network Security",
+          "pci_id": "1.1.1",
+          "family_id": "1"
+         },
+         "pci_id": "1.1.1"
+        }
+       ]
+      },
+      "description": "fsdfds"
+     }
+    }
+   },
+   "sla_hold_started_at": null,
+   "sla_total_hold_seconds": 0,
+   "sla_response_breached_at": null,
+   "sla_resolve_breached_at": null,
+   "escalated_to_tier": null,
+   "escalated_at": null,
+   "merged_into_case_id": null,
+   "merged_at": null,
+   "parent_case_id": null,
+   "campaign_id": null,
+   "created_at": "2026-08-19T06:07:20.040852Z",
+   "updated_at": "2026-08-19T06:11:13.356119Z",
+   "events": [
+    {
+     "id": "99b8056f-c5bc-42ad-9c1b-e12c474fd30c",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T06:08:32.027269Z"
+    },
+    {
+     "id": "b211b96f-1a3d-4ad7-91a4-42b8a1dc1b13",
+     "type": "status_changed",
+     "data": {
+      "new": "in_progress",
+      "old": "new",
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T06:08:35.135053Z"
+    },
+    {
+     "id": "2e0b734f-f443-4375-a020-a7477fcd0ed3",
+     "type": "task_created",
+     "data": {
+      "title": "sadsadsad",
+      "task_id": "aaa984b9-2857-4dbe-8825-240d5eee3a53",
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T06:09:02.431443Z"
+    },
+    {
+     "id": "5277bef6-bed6-4f4f-abcb-a5d75d87a057",
+     "type": "assignee_changed",
+     "data": {
+      "new": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+      "old": null,
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T06:09:14.734210Z"
+    },
+    {
+     "id": "b3f9b5dd-40aa-4f68-8780-938a7573b300",
+     "type": "case_closed",
+     "data": {
+      "new": "closed",
+      "old": "in_progress",
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T06:11:13.356119Z"
+    },
+    {
+     "id": "ee94f172-beb4-49fa-a910-594de7316281",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T06:14:50.156440Z"
+    },
+    {
+     "id": "d07156bd-ffb9-46d7-a0f2-ed9036d57293",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T06:20:18.537947Z"
+    },
+    {
+     "id": "57a42efc-1f2e-43b3-b4a9-3491a31ceb88",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T06:31:01.943688Z"
+    },
+    {
+     "id": "3e896f51-dc4b-4d1b-a004-12b3340c62de",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T10:17:16.395890Z"
+    },
+    {
+     "id": "3ac5d0d0-1cb3-41f7-904d-a65d7373c8d6",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T10:25:09.469222Z"
+    },
+    {
+     "id": "004d8a46-4fb8-4aff-bdae-7632f7fa5d74",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T10:34:04.194113Z"
+    },
+    {
+     "id": "fb4eb39d-2e76-419e-a832-d2ba4de59cca",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T10:53:30.831843Z"
+    },
+    {
+     "id": "d43606c6-ac14-49d6-ad94-ff6cc9447df3",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T11:36:21.256248Z"
+    },
+    {
+     "id": "b1023999-0efd-4367-8db4-c33013ffc24c",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T11:41:37.499623Z"
+    },
+    {
+     "id": "e1d07817-7d72-4198-a756-d721403e0e99",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T12:31:44.381168Z"
+    },
+    {
+     "id": "df873c46-2825-4e37-8fad-24e00613a647",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-20T09:19:47.851047Z"
+    },
+    {
+     "id": "c7d2b787-e803-4c93-9bce-a50873e8e668",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-21T10:09:30.426821Z"
+    },
+    {
+     "id": "47130061-be3f-4d19-b460-d89d83077af9",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-21T10:15:12.063307Z"
+    },
+    {
+     "id": "4ba0d14b-1992-40b0-b661-dd1069c218a1",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-21T11:30:12.141581Z"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "aaa984b9-2857-4dbe-8825-240d5eee3a53",
+     "title": "sadsadsad",
+     "description": "asdasdsad",
+     "status": "todo",
+     "priority": "unknown",
+     "assignee_id": null,
+     "workflow_id": "dff90f3a-2d6b-4a22-84d4-67ae7c78177f",
+     "created_at": "2026-08-19T06:09:02.431443Z",
+     "updated_at": "2026-08-19T06:09:02.431443Z"
+    }
+   ],
+   "attachments": [],
+   "evidence": [],
+   "durations": [],
+   "custom_fields": [],
+   "alerts": [
+    {
+     "id": "237c0c99-701c-4538-9643-4c4901c3e285",
+     "fingerprint": "a69e3784-7650-4e50-bdad-e685862e7435",
+     "title": "dsfsdf",
+     "description": "fsdfds",
+     "severity": "medium",
+     "source": "updive-siem",
+     "triage_status": "true_positive",
+     "score": 3.0,
+     "confidence": 50,
+     "seen_count": 1,
+     "first_seen_at": "2026-07-30T11:39:16Z",
+     "last_seen_at": "2026-07-30T11:39:16Z",
+     "raw_payload": {
+      "host": {
+       "ip": [
+        "192.0.2.7",
+        "fe80::20c:29ff:fe4e:4a0a"
+       ],
+       "name": "host-01.example.org"
+      },
+      "agent": {
+       "id": 13,
+       "ip": "192.0.2.7",
+       "mac": "00:0c:29:4e:4a:0a",
+       "port": "7777",
+       "offline": true,
+       "os_type": "linux",
+       "agent_id": "e2cd4d56-b2c1-48ac-dda7-cfec624e4a0a",
+       "metadata": null,
+       "username": "admin",
+       "global_ip": null,
+       "created_at": "2026-06-29 09:42:22",
+       "updated_at": "2026-06-29 09:42:22"
+      },
+      "siem_id": 1353829,
+      "siem_index": ".ds-logs-zimbra.audit-main-2026.06.29-000001",
+      "detected_at": "2026-07-30 11:39:16",
+      "siem_status": "open",
+      "siem_alert_id": "a69e3784-7650-4e50-bdad-e685862e7435",
+      "detection_rule": {
+       "id": 990,
+       "name": "dsfsdf",
+       "type": "esql",
+       "mitre": [
+        {
+         "tactic_id": "TA0011",
+         "tactic_name": "Command and Control",
+         "technique_id": "T1092",
+         "technique_name": "Communication Through Removable Media"
+        }
+       ],
+       "rule_id": "de641e75-2ddb-4e42-97c3-5d7d74c75282",
+       "compliance": {
+        "gdpr": [
+         {
+          "id": 2378,
+          "gdpr": {
+           "id": 197,
+           "name": "Processing which does not require identification",
+           "article": "11",
+           "chapter": "II - Principles",
+           "recital": null,
+           "article_id": "11",
+           "description": null,
+           "sub_article": null
+          },
+          "article_id": "11"
+         }
+        ],
+        "nist": [
+         {
+          "id": 5228,
+          "nist": {
+           "id": 15,
+           "name": "Disable Accounts for High-risk Individuals",
+           "family": "AC",
+           "nist_id": "AC-2",
+           "description": "Disable accounts of individuals within [Assignment: organization-defined time period] of discovery of [Assignment: organization-defined significant risks].\n",
+           "enhancement": "13"
+          },
+          "nist_id": "AC-2",
+          "enhancement": null
+         }
+        ],
+        "pci_dss": [
+         {
+          "id": 1949,
+          "pci": {
+           "id": 3,
+           "name": "A formal process for approving and testing all network connections and changes to the firewall and router configurations",
+           "family": "Network Security",
+           "pci_id": "1.1.1",
+           "family_id": "1"
+          },
+          "pci_id": "1.1.1"
+         }
+        ]
+       },
+       "description": "fsdfds"
+      }
+     },
+     "created_at": "2026-07-30T06:42:12.440454Z"
+    }
+   ],
+   "assets": [],
+   "mitre_techniques": [],
+   "relations": [],
+   "parent_case": null,
+   "child_cases": [],
+   "merged_into_case": null,
+   "merged_cases": [],
+   "campaign": null
+  },
+  {
+   "id": "4dc92de2-c0cc-42b6-a799-5c3503151a36",
+   "short_id": "CASE-0010",
+   "case_number": 10,
+   "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+   "workspace_name": "Default Workspace",
+   "summary": "Rule 989 on host-01.example.org \u2014 205 alerts",
+   "description": "Promoted from correlation group (same_rule: rule:989:host:host-01.example.org). 205 correlated alert(s).",
+   "status": "closed",
+   "priority": "high",
+   "severity": "high",
+   "verdict": null,
+   "close_reason": null,
+   "assignee_id": "e3b2a5ab-d7ff-4a83-b292-71d7ac800437",
+   "assignee": {
+    "id": "e3b2a5ab-d7ff-4a83-b292-71d7ac800437"
+   },
+   "tags": [],
+   "payload": {
+    "member_alerts": [
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "004a5555-0fd6-4416-8465-a124854d6cdf",
+      "severity": "low",
+      "fingerprint": "c9fefa9c-1af6-492d-b668-8ea1e66391a1"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "00597266-1e7f-4ccc-86cb-f1bc6682b278",
+      "severity": "low",
+      "fingerprint": "0661cbe6-762e-4191-b15e-d5ebfcd21be3"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "049adf8a-a2a4-4c82-b0ac-bf1630afe55c",
+      "severity": "low",
+      "fingerprint": "b4e256bf-d005-4829-ae41-af2e82b6dd0b"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "069e5c01-d051-4565-847a-86cb947aeb5b",
+      "severity": "low",
+      "fingerprint": "c7edf814-5ecd-416b-9b02-774c6ff9dfb5"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "06c8cb06-e033-448f-837d-2366ee17f1b2",
+      "severity": "low",
+      "fingerprint": "05a7e7d5-6f39-4732-941d-1d9522d39acc"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "07b6a152-26f0-4b78-8f06-1364135a1fb4",
+      "severity": "low",
+      "fingerprint": "6bea5a42-b686-4fc1-b688-d358640312c3"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "09a64b05-fef5-468d-a283-fdd1d86d21ff",
+      "severity": "low",
+      "fingerprint": "0f414737-3eda-448d-ae67-43a4fc780b61"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "0ded8fdb-bb8a-4064-9474-0796619d57c9",
+      "severity": "low",
+      "fingerprint": "a733aa19-b126-4121-8cd1-53a2f8b9fef2"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "1051b4ae-b382-4333-b314-f202f7759021",
+      "severity": "low",
+      "fingerprint": "3a2c9f3c-4e53-49cf-823c-7982e6b98b51"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "1059e0bc-a2e6-4da7-982d-b8dcba34c9fd",
+      "severity": "low",
+      "fingerprint": "fdceb01c-4d92-42a3-b4e8-72f4fee53a1e"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "11c4acb2-cc6d-4ba8-8b8a-a3552f994da4",
+      "severity": "low",
+      "fingerprint": "dca14377-de55-4fdc-b5c7-d8b9d537aa77"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "11e2a6c1-9f78-4654-ae86-52be28d728d5",
+      "severity": "low",
+      "fingerprint": "d9b23d9a-8470-498b-b888-f05008a0f4db"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "13f6e551-8dde-4c8f-985d-a1845946e40f",
+      "severity": "low",
+      "fingerprint": "434a6422-f628-428e-a99d-595f844b689e"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "14c9a002-2443-487d-b22e-c894c3844a89",
+      "severity": "low",
+      "fingerprint": "3bfac947-8309-4825-a88c-725d3a2c414c"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "1590acc8-d143-4c5f-ba68-d222aa314127",
+      "severity": "low",
+      "fingerprint": "0ea6cbd1-ca46-40b3-ae80-cc0318a9a314"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "162023e2-8c10-4d05-8d94-03bd58a4b2e7",
+      "severity": "low",
+      "fingerprint": "2923143b-7f5f-4ac7-a124-4fc77cc0face"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "16d830e9-eb65-4b85-b700-db197f67297d",
+      "severity": "low",
+      "fingerprint": "189502e3-97c3-4e01-ae0f-434699da1324"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "1779de58-8f4b-43ea-94d4-085bdc57f163",
+      "severity": "low",
+      "fingerprint": "e0d98a1b-d8d7-49ba-94dc-0d118fb5c94c"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "1805399c-9f4a-480a-a1cc-d4d65112db59",
+      "severity": "low",
+      "fingerprint": "d03124db-7bf5-4644-96d7-e2e3e2b89113"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "1d1bc815-3b00-496c-a509-c01890818124",
+      "severity": "low",
+      "fingerprint": "2db8e46a-8cbf-41bb-8da4-9ee3b6de36ff"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "1e2bcae2-0657-4395-b846-5ef123ce837d",
+      "severity": "low",
+      "fingerprint": "77238cce-7347-4542-8898-a81635a429b8"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "1e94bae0-e282-4d1d-ab6e-e3d1276c096f",
+      "severity": "low",
+      "fingerprint": "d3b3ddf8-fd82-4a2a-9988-391f0954cfbc"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "1ec21c9f-936c-4172-bb9b-49ffb436838c",
+      "severity": "low",
+      "fingerprint": "17d1f598-e11f-4b15-8352-302ed486b9fc"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "1f4d4478-3f79-42ae-bcca-a3a1f6e3873d",
+      "severity": "low",
+      "fingerprint": "e29bbe55-e693-4572-bcd8-a9ab5856a94c"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "1f87a111-3e67-4c3b-9ead-deb0187089e4",
+      "severity": "low",
+      "fingerprint": "e050ed0d-bbc0-46be-bf56-94b9c43758b5"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "2039c0d5-6166-4c4d-bbff-7480d45c49fb",
+      "severity": "low",
+      "fingerprint": "6642cdf6-52d3-4a56-8a98-d3cb2f7e98e1"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "23a27641-aca2-448f-9443-0ce3ebd84421",
+      "severity": "low",
+      "fingerprint": "2b9bc2cd-1d1a-4fe6-ab22-0ceff63e349b"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "24e05202-e58b-444e-b3d0-3a2a7a168ccb",
+      "severity": "low",
+      "fingerprint": "bb53bd6d-003d-4b11-af5c-58c5d5ab23ff"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "255cbc29-5d38-4efd-bbc1-7569b8d13ac5",
+      "severity": "low",
+      "fingerprint": "baf08b43-5bea-4263-8a48-094f503930ee"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "27b6f22b-3c16-4cdb-bf4c-bfb5b8d24dc2",
+      "severity": "low",
+      "fingerprint": "62dceb86-b91b-48a5-96d3-9af45437a0dc"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "27fd78fd-1d29-4f78-ad18-1c29afefb68b",
+      "severity": "low",
+      "fingerprint": "41e04e01-f53f-48bc-a267-8ec2a8344b45"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "282c1546-2aa8-4899-8b0b-6e980d067fb4",
+      "severity": "low",
+      "fingerprint": "654f50b0-902c-4b74-8c31-dad69f84ecff"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "295c5ec5-a1a6-4600-8bda-dbef182b3a32",
+      "severity": "low",
+      "fingerprint": "8782c76f-b185-4cde-aec7-2b88d9bb3021"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "2a704422-725e-42f8-b65f-cb48ba129e76",
+      "severity": "low",
+      "fingerprint": "330bbdc6-fd8d-4288-a86d-37172af04835"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "2d809143-7041-401d-a040-bbd9f0c80fd1",
+      "severity": "low",
+      "fingerprint": "956658f6-56d6-4aa8-8bce-98560dea8cb5"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "2e4928c5-7a18-4347-a2c8-acf83da94533",
+      "severity": "low",
+      "fingerprint": "9d32bb2a-1b42-40d8-84c1-aabe627871ea"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "2ed6e965-a93e-45c5-ba14-a5f4ad572f9a",
+      "severity": "low",
+      "fingerprint": "e84e4a7a-ea90-4226-aad4-bc5b0843d7be"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "3159daaa-05d2-4686-85c8-9a46bc54f608",
+      "severity": "low",
+      "fingerprint": "21c6950f-6bd2-4bbf-95d9-78ba346b2878"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "37eb2174-20e1-4e41-aea1-bd630366f165",
+      "severity": "low",
+      "fingerprint": "7b3a996f-c567-4db3-8ed9-e3c0200cd568"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "3918e0e6-6f35-4eb8-90e9-c2d9b2c518aa",
+      "severity": "low",
+      "fingerprint": "e6f5215a-236f-4c94-b864-70b248e26819"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "39325d02-4b4c-416c-95e0-10a96e9f89c3",
+      "severity": "low",
+      "fingerprint": "8c92af56-9aac-4819-a852-9c90320f7dab"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "3a76388d-dd05-49cd-8e1e-76394956fcab",
+      "severity": "low",
+      "fingerprint": "c41d16ea-bd58-46a1-8935-42eb50188ced"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "3b3f9eb4-ba14-4036-8577-cb27deea17fc",
+      "severity": "low",
+      "fingerprint": "3a532811-9d4c-4c14-8930-f238fe95e2e8"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "3c0c732a-8039-4781-88a6-1a02c93ad13e",
+      "severity": "low",
+      "fingerprint": "2556fef9-ffc6-4b32-ad33-21ea6d759376"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "3d7716b5-920c-4050-8151-04996835e9f2",
+      "severity": "low",
+      "fingerprint": "0bd657f6-5a17-4d7d-ae5a-92d43a4c1b0a"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "3e2b4dad-9707-4280-b779-8d2138f89bab",
+      "severity": "low",
+      "fingerprint": "a46cce40-1c04-4b70-817e-8cd76b585d51"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "3f0b2891-5ab6-4f4e-8faf-6b478967ffde",
+      "severity": "low",
+      "fingerprint": "6a583e69-bf08-433f-b756-05405f01abc2"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "4053e2e6-178b-482a-8f27-2bd3da118592",
+      "severity": "low",
+      "fingerprint": "97d0bb0d-97bd-4852-91c2-88bf530c4e65"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "423d0de2-ae19-488f-927f-9b346ce3ff88",
+      "severity": "low",
+      "fingerprint": "16b14817-7712-4a1e-8b87-6a9425c7eee1"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "42440669-3ca0-4e6c-b750-e10d9567be25",
+      "severity": "low",
+      "fingerprint": "120045cb-8bbe-4468-b7a7-833b4755b102"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "42460c37-18e6-4774-96f3-9acc9eeac22e",
+      "severity": "low",
+      "fingerprint": "4806d22f-22bf-4a79-b6e4-dd651144f9a6"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "42b83f54-3f09-4992-a966-4c8671e118b9",
+      "severity": "low",
+      "fingerprint": "7cc00e3f-df5f-4ef5-9262-add4d8cd3d3d"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "42f45a07-e8c3-4c13-b515-26fa20cfef67",
+      "severity": "low",
+      "fingerprint": "19a41155-ea85-4c1e-afcd-763fef95c27d"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "44ca8dcb-784a-45c7-9564-1fa5b18b6b7f",
+      "severity": "low",
+      "fingerprint": "009a6151-c299-4ec3-9bd1-c451cc8b65a7"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "44d6acfd-7bf7-45de-876f-49201a6ab90c",
+      "severity": "low",
+      "fingerprint": "9e2862e1-7108-4250-8734-404e974b8fcb"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "467652af-919b-48f4-8450-07aad3220fa2",
+      "severity": "low",
+      "fingerprint": "e1052f9e-31a5-4db6-b9ae-90ac9840e750"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "476fc80b-4253-4f0c-8ec7-26cb8362ec08",
+      "severity": "low",
+      "fingerprint": "c662bbe0-769d-4735-bd72-dc4e2ed976ec"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "48102132-4be5-4f76-b8f7-b5d4e758e5c2",
+      "severity": "low",
+      "fingerprint": "d343c3f3-d50c-48f1-bea6-021d85b9125c"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "483233d1-fddd-4f25-a60e-60668c21efa2",
+      "severity": "low",
+      "fingerprint": "ba7d7a33-4f6b-465c-941d-68716dcc376e"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "484118b2-e1e7-4f64-9582-bbcd6a52223e",
+      "severity": "low",
+      "fingerprint": "acce800d-3efd-4ea4-ac62-260af9466ae7"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "49719fc7-b7e4-479f-8d8a-003cba74a0d6",
+      "severity": "low",
+      "fingerprint": "6f8d6637-47fc-4fee-9be5-1c70cf62c882"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "49960081-b705-4c00-9cb4-0268d2790907",
+      "severity": "low",
+      "fingerprint": "71e21b31-f757-4a7f-9b3d-76c238c1944b"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "52018791-4809-41bb-93a4-9f3158f65d14",
+      "severity": "low",
+      "fingerprint": "9fe8ea0d-c667-4614-b7f7-89319e335a5c"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "523d1949-fdc7-4979-ae2c-dad4cca345c3",
+      "severity": "low",
+      "fingerprint": "a14d7021-fec5-4c7c-984a-5d8afd39e68a"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "530bf14c-73cb-4ea9-b4c8-c27c03f39914",
+      "severity": "low",
+      "fingerprint": "0ff0a7b5-76df-411f-a75e-3393368a1f03"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "5331f0b6-6765-4a01-8737-9f632aa73cea",
+      "severity": "low",
+      "fingerprint": "f8dd6e26-c2b9-4e56-9768-81e323025847"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "5615f455-7b28-4aad-8423-e84c6683609b",
+      "severity": "low",
+      "fingerprint": "76906b00-f132-4389-817e-2c3fe8284457"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "56efb7b3-3a8a-48eb-8209-3c3ee7b34f66",
+      "severity": "low",
+      "fingerprint": "2dc23b42-bc67-42ba-81a4-ac7bb2c8cee8"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "57557e09-c867-4c48-a9cc-a3d25895c5fb",
+      "severity": "low",
+      "fingerprint": "1fd42e68-8b5d-421f-be26-ed480dd3f24f"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "58bcd464-5646-45c5-81ee-d330b5b590a6",
+      "severity": "low",
+      "fingerprint": "99137248-57c1-44f9-9e57-5e9f04f6aaa0"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "5a5d5ce4-368b-48ac-8aec-714cd63ddabc",
+      "severity": "low",
+      "fingerprint": "062d0b3e-7d3a-411a-8759-f3cf5394b7d9"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "5a9f7e8a-95c6-4363-bf92-16b8e674ea50",
+      "severity": "low",
+      "fingerprint": "c2e916ea-a2a8-4c66-8457-d0dd324b9c1f"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "5ac7e80e-acb5-4a2a-9a44-ab67fe2ca07b",
+      "severity": "low",
+      "fingerprint": "c94acb0a-4681-4632-992b-dddc24987946"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "5ee2358d-7140-4645-8b4e-beb948f2cafb",
+      "severity": "low",
+      "fingerprint": "838db962-7b38-4def-b06c-f410114225ad"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "60059e56-e4e7-4426-8c00-621165374bb1",
+      "severity": "low",
+      "fingerprint": "dbb05267-d2ff-41f2-bb61-9162a77a747c"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "60795f34-747a-4f07-88c4-50ad9106476c",
+      "severity": "low",
+      "fingerprint": "8dc1eed3-b53b-4398-a354-f7d95811f294"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "612bc60f-287d-449b-b181-9cfbd600d21f",
+      "severity": "low",
+      "fingerprint": "8a01f0c2-fa49-4edd-a62c-70c8f284d329"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "6374c84b-c0d9-47da-9e94-c337f9ab5666",
+      "severity": "low",
+      "fingerprint": "581c46c5-45b1-4ffe-8467-ac395d1347f1"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "64803c6a-ffc6-477f-b8f5-7a6153d396dd",
+      "severity": "low",
+      "fingerprint": "b7f8dc44-c2f5-4c7f-9424-66d84afbc67e"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "660130dc-159a-4c28-ae7b-73393868d7b6",
+      "severity": "low",
+      "fingerprint": "0f7d0171-0c64-4669-9a14-e1b04857bcf7"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "66e7ae3f-f9ef-4909-9209-08339db56e72",
+      "severity": "low",
+      "fingerprint": "282afe87-1fa3-45aa-b873-791a5d0ccc0f"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "6a361eef-471f-4c64-ac28-ac9f392932a5",
+      "severity": "low",
+      "fingerprint": "5b0ce4c7-e0ca-4843-9ca8-b6a42d209f40"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "6b32b932-4695-498b-bc07-5593388e818c",
+      "severity": "low",
+      "fingerprint": "89efab8a-059d-4552-b6e0-f93ef447faa8"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "6c9c7c00-f153-450f-b179-346dc56b61f5",
+      "severity": "low",
+      "fingerprint": "f2ee8af5-416c-46d7-90f8-640925421b1f"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "6d124f10-0cc9-4792-b5ce-66e43c3865aa",
+      "severity": "low",
+      "fingerprint": "da0aeadc-9bb7-478a-a239-cef954f0bb7c"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "6eca9f1e-fc7f-4dd5-b992-cba728560f38",
+      "severity": "low",
+      "fingerprint": "b4bb931e-1546-4c2c-a45c-a34ff9b6c81c"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "70818a4e-827c-44a5-8902-317769bc07b2",
+      "severity": "low",
+      "fingerprint": "e6810202-72b4-4bfe-8607-ba10b6d52ebd"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "74838fb1-8ce0-462e-8037-59cb04cc676b",
+      "severity": "low",
+      "fingerprint": "7c19ff74-4433-418f-b2f6-a75116609793"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "75a2a19d-8daf-43e7-ad4f-d8f981ac5c5a",
+      "severity": "low",
+      "fingerprint": "447e7e89-55e4-45a2-92a1-be6532bc1add"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "76f673b6-026b-4341-b69d-1872009ea43e",
+      "severity": "low",
+      "fingerprint": "8cf13538-5d4a-4f92-b29a-d419851c0761"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "772027cd-a009-4181-b967-c850328ff7ac",
+      "severity": "low",
+      "fingerprint": "cdb06e5c-1111-4e0b-940f-ffbbc29e8cc0"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "774024d7-37c3-4276-90f7-d18752247b57",
+      "severity": "low",
+      "fingerprint": "edffb718-838f-48b9-946d-f31b72b0efef"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "77e1b16a-2f1a-430d-a909-01daf241344a",
+      "severity": "low",
+      "fingerprint": "dc7c006f-c298-4f5a-8c02-3b4202f0639f"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "783f75eb-bf78-410e-b7ef-c74518bbe728",
+      "severity": "low",
+      "fingerprint": "81c8665c-6e5b-4140-8886-620fda1b520e"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "79dcdef7-928a-4f27-a1e0-bc558a8d3eb5",
+      "severity": "low",
+      "fingerprint": "facc819e-cb2b-4d87-a6d0-b02c98638dfe"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "7b152aee-0347-42ff-8ce3-8d5d158ffe69",
+      "severity": "low",
+      "fingerprint": "c71fdfb7-3c17-4a1c-a2f5-18450917cbed"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "7dbb8230-040f-4008-938f-c3ffde2af39f",
+      "severity": "low",
+      "fingerprint": "7d48fe79-b048-4e61-a5a2-fd651e6ab6e9"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "7e52cbcc-a382-4cdd-8aa2-c69fb668aa33",
+      "severity": "low",
+      "fingerprint": "ef0c7e64-1a77-445b-9613-359074b95cb3"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "7e5c9673-637c-43c5-a04e-3b7163e38317",
+      "severity": "low",
+      "fingerprint": "f296d8d4-ef42-461c-b005-6c79bd76bc0b"
+     },
+     {
+      "score": 0.0,
+      "title": "TEMP E2E verification \u2014 will be deleted",
+      "source": "updive-siem",
+      "alert_id": "7f340ef1-7e9e-4943-bf6d-f02cd2f91710",
+      "severity": "low",
+      "fingerprint": "e613a307-c3b4-4d6d-9dd1-f8b9beeb5e00"
+     }
+    ],
+    "correlation_key": "rule:989:host:host-01.example.org",
+    "correlation_type": "same_rule",
+    "member_alert_count": 205,
+    "correlation_group_id": "92ed962b-16e9-4b40-acc7-2f51cfa4de28"
+   },
+   "sla_hold_started_at": null,
+   "sla_total_hold_seconds": 1732,
+   "sla_response_breached_at": null,
+   "sla_resolve_breached_at": null,
+   "escalated_to_tier": null,
+   "escalated_at": null,
+   "merged_into_case_id": null,
+   "merged_at": null,
+   "parent_case_id": null,
+   "campaign_id": null,
+   "created_at": "2026-07-30T04:43:36.741632Z",
+   "updated_at": "2026-08-18T13:38:23.856933Z",
+   "events": [
+    {
+     "id": "55c65dec-0fe5-46f0-bcb1-287feef89152",
+     "type": "case_created",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-07-30T04:43:36.709131Z"
+    },
+    {
+     "id": "c41af200-7733-4200-a01b-03289de4de42",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-07-30T04:43:41.973813Z"
+    },
+    {
+     "id": "f35ac4a9-59f9-4ca0-a56b-bbd4a30afcf0",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-07-30T04:57:23.513946Z"
+    },
+    {
+     "id": "2fea4f10-47bf-4076-837f-2340152bb0be",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-17T12:08:06.025682Z"
+    },
+    {
+     "id": "a7332b4f-8aea-4fe8-855d-7fedc1b51655",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-18T10:15:47.216582Z"
+    },
+    {
+     "id": "1735cabb-e806-4359-950a-a6cddab4e0c2",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-18T10:29:19.410082Z"
+    },
+    {
+     "id": "c36b262f-6745-4007-af8f-2e2ad7f13f34",
+     "type": "status_changed",
+     "data": {
+      "new": "resolved",
+      "old": "new",
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-18T10:29:29.630799Z"
+    },
+    {
+     "id": "5152815d-4413-4a42-ad63-020c765aadcd",
+     "type": "status_changed",
+     "data": {
+      "new": "on_hold",
+      "old": "resolved",
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-18T10:30:25.277091Z"
+    },
+    {
+     "id": "3c2ef3ac-6120-4c64-a002-ef4f8a908cb5",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-18T10:58:00.043386Z"
+    },
+    {
+     "id": "b8074472-6be5-4021-9c11-db353836b18a",
+     "type": "status_changed",
+     "data": {
+      "new": "resolved",
+      "old": "on_hold",
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-18T10:58:03.015704Z"
+    },
+    {
+     "id": "4dfbe84a-a26b-464e-8228-8660b71cc1fb",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-18T12:31:17.311869Z"
+    },
+    {
+     "id": "869e80c0-0ec9-4a27-b878-1bc8099f9c31",
+     "type": "assignee_changed",
+     "data": {
+      "new": "e3b2a5ab-d7ff-4a83-b292-71d7ac800437",
+      "old": null,
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-18T12:31:31.003152Z"
+    },
+    {
+     "id": "6fc16610-ea0d-4680-acdc-983c750ecef4",
+     "type": "status_changed",
+     "data": {
+      "new": "in_progress",
+      "old": "resolved",
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-18T12:31:44.752611Z"
+    },
+    {
+     "id": "e5309264-df85-4356-ade5-e61b1c2d9d46",
+     "type": "task_created",
+     "data": {
+      "title": "Ip ni block qilish",
+      "task_id": "e95bf5bd-b705-4826-8d7e-74ef6b72ee49",
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-18T12:33:07.184806Z"
+    },
+    {
+     "id": "15d4cf73-0736-4710-931d-1e0a303f30d5",
+     "type": "status_changed",
+     "data": {
+      "new": "resolved",
+      "old": "in_progress",
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-18T12:33:43.814988Z"
+    },
+    {
+     "id": "ecf60ef8-6d5f-4b00-929f-22fa5ee2426f",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-18T12:36:58.988969Z"
+    },
+    {
+     "id": "fe9597c9-d852-4677-853b-f753cc0fa073",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-18T13:37:05.747115Z"
+    },
+    {
+     "id": "dd85eb69-5a81-45c9-88dd-97da94ed27f9",
+     "type": "status_changed",
+     "data": {
+      "new": "on_hold",
+      "old": "resolved",
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-18T13:37:08.349580Z"
+    },
+    {
+     "id": "7c6d1d10-34d3-406a-b0ca-18bcad02e8b0",
+     "type": "case_closed",
+     "data": {
+      "new": "closed",
+      "old": "on_hold",
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-18T13:38:23.856933Z"
+    },
+    {
+     "id": "e0d0413e-9841-44d1-a97b-6190838ea6a6",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T05:55:20.057091Z"
+    },
+    {
+     "id": "e651278f-2f65-4458-98c7-03be4c77d7a8",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T06:04:37.038483Z"
+    },
+    {
+     "id": "497d7441-0508-430d-b3b8-66ffc2eadd17",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T10:28:45.289394Z"
+    },
+    {
+     "id": "85826de7-325f-493d-8b71-a48ebb37fed6",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-21T10:15:23.006282Z"
+    },
+    {
+     "id": "7776acee-1d80-4660-bcb6-2c0cab2cfe9c",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-21T10:23:57.748912Z"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "e95bf5bd-b705-4826-8d7e-74ef6b72ee49",
+     "title": "Ip ni block qilish",
+     "description": "",
+     "status": "todo",
+     "priority": "critical",
+     "assignee_id": "e3b2a5ab-d7ff-4a83-b292-71d7ac800437",
+     "workflow_id": "784bce99-f853-497d-a2dc-f7ddd67f490f",
+     "created_at": "2026-08-18T12:33:07.184806Z",
+     "updated_at": "2026-08-18T12:33:07.184806Z"
+    }
+   ],
+   "attachments": [],
+   "evidence": [],
+   "durations": [],
+   "custom_fields": [],
+   "alerts": [
+    {
+     "id": "c439bf00-feef-4bd4-abcb-1b83a76d654a",
+     "fingerprint": "c236fb20-d8c6-4b56-a8f5-9af11e2bd76c",
+     "title": "TEMP E2E verification \u2014 will be deleted",
+     "description": "Temporary rule used to verify the detection -> alert pipeline. Safe to delete.",
+     "severity": "low",
+     "source": "updive-siem",
+     "triage_status": "pending",
+     "score": 0.0,
+     "confidence": 50,
+     "seen_count": 1,
+     "first_seen_at": "2026-07-29T15:27:32Z",
+     "last_seen_at": "2026-07-29T15:27:32Z",
+     "raw_payload": {
+      "host": {
+       "ip": [
+        "192.0.2.7",
+        "fe80::20c:29ff:fe4e:4a0a"
+       ],
+       "name": "host-01.example.org"
+      },
+      "user": {
+       "id": "997",
+       "name": "zimbra",
+       "target": {
+        "name": "zimbra"
+       }
+      },
+      "agent": {
+       "name": "host-01.example.org"
+      },
+      "event": {
+       "type": [
+        "start"
+       ],
+       "action": "ran-command",
+       "category": [
+        "process"
+       ]
+      },
+      "source": {
+       "ip": null
+      },
+      "process": {
+       "pid": 3869309,
+       "name": null
+      },
+      "siem_id": 1353537,
+      "siem_index": ".ds-logs-updive.audit-default-2026.06.17-000005",
+      "detected_at": "2026-07-29 15:27:32",
+      "siem_status": "open",
+      "siem_alert_id": "c236fb20-d8c6-4b56-a8f5-9af11e2bd76c",
+      "detection_rule": {
+       "id": 989,
+       "name": "TEMP E2E verification \u2014 will be deleted",
+       "type": "esql",
+       "rule_id": "ce25ea02-d94e-49f0-bc77-aa20ab887a8d",
+       "description": "Temporary rule used to verify the detection -> alert pipeline. Safe to delete."
+      }
+     },
+     "created_at": "2026-07-29T10:31:03.602333Z"
+    },
+    {
+     "id": "77e1b16a-2f1a-430d-a909-01daf241344a",
+     "fingerprint": "dc7c006f-c298-4f5a-8c02-3b4202f0639f",
+     "title": "TEMP E2E verification \u2014 will be deleted",
+     "description": "Temporary rule used to verify the detection -> alert pipeline. Safe to delete.",
+     "severity": "low",
+     "source": "updive-siem",
+     "triage_status": "pending",
+     "score": 0.0,
+     "confidence": 50,
+     "seen_count": 1,
+     "first_seen_at": "2026-07-29T15:27:33Z",
+     "last_seen_at": "2026-07-29T15:27:33Z",
+     "raw_payload": {
+      "host": {
+       "ip": [
+        "192.0.2.7",
+        "fe80::20c:29ff:fe4e:4a0a"
+       ],
+       "name": "host-01.example.org"
+      },
+      "user": {
+       "id": "997",
+       "name": "zimbra",
+       "target": {
+        "name": "root"
+       }
+      },
+      "agent": {
+       "name": "host-01.example.org"
+      },
+      "event": {
+       "type": [
+        "start"
+       ],
+       "action": "executed",
+       "category": [
+        "process"
+       ]
+      },
+      "source": {
+       "ip": null
+      },
+      "process": {
+       "pid": 3869309,
+       "name": "sudo",
+       "executable": "/usr/bin/sudo"
+      },
+      "siem_id": 1353538,
+      "siem_index": ".ds-logs-updive.audit-default-2026.06.17-000005",
+      "detected_at": "2026-07-29 15:27:33",
+      "siem_status": "open",
+      "siem_alert_id": "dc7c006f-c298-4f5a-8c02-3b4202f0639f",
+      "detection_rule": {
+       "id": 989,
+       "name": "TEMP E2E verification \u2014 will be deleted",
+       "type": "esql",
+       "rule_id": "ce25ea02-d94e-49f0-bc77-aa20ab887a8d",
+       "description": "Temporary rule used to verify the detection -> alert pipeline. Safe to delete."
+      }
+     },
+     "created_at": "2026-07-29T10:31:03.602333Z"
+    },
+    {
+     "id": "004a5555-0fd6-4416-8465-a124854d6cdf",
+     "fingerprint": "c9fefa9c-1af6-492d-b668-8ea1e66391a1",
+     "title": "TEMP E2E verification \u2014 will be deleted",
+     "description": "Temporary rule used to verify the detection -> alert pipeline. Safe to delete.",
+     "severity": "low",
+     "source": "updive-siem",
+     "triage_status": "pending",
+     "score": 0.0,
+     "confidence": 50,
+     "seen_count": 1,
+     "first_seen_at": "2026-07-29T15:27:34Z",
+     "last_seen_at": "2026-07-29T15:27:34Z",
+     "raw_payload": {
+      "host": {
+       "ip": [
+        "192.0.2.7",
+        "fe80::20c:29ff:fe4e:4a0a"
+       ],
+       "name": "host-01.example.org"
+      },
+      "user": {
+       "id": "997",
+       "name": "zimbra",
+       "target": {
+        "name": "zimbra"
+       }
+      },
+      "agent": {
+       "name": "host-01.example.org"
+      },
+      "event": {
+       "type": [
+        "start"
+       ],
+       "action": "ran-command",
+       "category": [
+        "process"
+       ]
+      },
+      "source": {
+       "ip": null
+      },
+      "process": {
+       "pid": 3869295,
+       "name": null
+      },
+      "siem_id": 1353539,
+      "siem_index": ".ds-logs-updive.audit-default-2026.06.17-000005",
+      "detected_at": "2026-07-29 15:27:34",
+      "siem_status": "open",
+      "siem_alert_id": "c9fefa9c-1af6-492d-b668-8ea1e66391a1",
+      "detection_rule": {
+       "id": 989,
+       "name": "TEMP E2E verification \u2014 will be deleted",
+       "type": "esql",
+       "rule_id": "ce25ea02-d94e-49f0-bc77-aa20ab887a8d",
+       "description": "Temporary rule used to verify the detection -> alert pipeline. Safe to delete."
+      }
+     },
+     "created_at": "2026-07-29T10:31:03.602333Z"
+    }
+   ],
+   "assets": [],
+   "mitre_techniques": [],
+   "relations": [],
+   "parent_case": null,
+   "child_cases": [],
+   "merged_into_case": null,
+   "merged_cases": [],
+   "campaign": null
+  },
+  {
+   "id": "b0691b65-c770-4ca0-9843-25b421c5e9d6",
+   "short_id": "CASE-0009",
+   "case_number": 9,
+   "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+   "workspace_name": "Default Workspace",
+   "summary": "Execution",
+   "description": "testdsjlknmd",
+   "status": "closed",
+   "priority": "medium",
+   "severity": "high",
+   "verdict": null,
+   "close_reason": null,
+   "assignee_id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+   "assignee": {
+    "id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b"
+   },
+   "tags": [],
+   "payload": {
+    "alert_id": "e01f9f58-37c9-4d93-983b-d1d7f32f9b8f",
+    "alert_score": 7.5,
+    "alert_title": "Unusual Executable File Creation by a System Critical Process",
+    "alert_source": "UpdiveEDR",
+    "alert_severity": "high",
+    "alert_fingerprint": "eac071bd5872b5c0539933d9ef8ec0a2e2c233ab",
+    "alert_raw_payload": {
+     "time": 1784892602737,
+     "is_alert": true,
+     "metadata": {
+      "product": {
+       "name": "UpdiveEDR",
+       "vendor_name": "UpdiveEDR"
+      },
+      "version": "1.8.0",
+      "source_tool_id": "tool_625cd13248c34b46"
+     },
+     "type_uid": 200401,
+     "class_uid": 2004,
+     "resources": [
+      {
+       "ip": "192.0.2.24",
+       "uid": "a323d2ed-0ec7-4c5a-9357-f314283fab1d",
+       "type": "Device",
+       "hostname": "msi"
+      }
+     ],
+     "activity_id": 1,
+     "severity_id": 4,
+     "category_uid": 2,
+     "finding_info": {
+      "uid": "eac071bd5872b5c0539933d9ef8ec0a2e2c233ab",
+      "desc": "Identifies an unexpected executable file being created or modified by a Windows system critical process, which may\nindicate activity related to remote code execution or other forms of exploitation.\n",
+      "title": "Unusual Executable File Creation by a System Critical Process",
+      "attacks": [
+       {
+        "tactic": {
+         "uid": "TA0005",
+         "name": "Defense Evasion"
+        },
+        "technique": {
+         "uid": "T1211",
+         "name": "Exploitation for Defense Evasion"
+        }
+       },
+       {
+        "tactic": {
+         "uid": "TA0002",
+         "name": "Execution"
+        },
+        "technique": {
+         "uid": "T1203",
+         "name": "Exploitation for Client Execution"
+        }
+       },
+       {
+        "tactic": {
+         "uid": "TA0004",
+         "name": "Privilege Escalation"
+        },
+        "technique": {
+         "uid": "T1068",
+         "name": "Exploitation for Privilege Escalation"
+        }
+       }
+      ]
+     },
+     "technique_id": "T1211",
+     "detection_rule": {
+      "mitre": [
+       {
+        "technique_id": "T1211"
+       },
+       {
+        "technique_id": "T1203"
+       },
+       {
+        "technique_id": "T1068"
+       }
+      ]
+     }
+    }
+   },
+   "sla_hold_started_at": null,
+   "sla_total_hold_seconds": 1,
+   "sla_response_breached_at": null,
+   "sla_resolve_breached_at": null,
+   "escalated_to_tier": null,
+   "escalated_at": null,
+   "merged_into_case_id": "24af9633-f7d3-4541-896d-18ff7beced33",
+   "merged_at": "2026-08-20T09:20:41.483735Z",
+   "parent_case_id": null,
+   "campaign_id": null,
+   "created_at": "2026-07-24T11:31:02.674954Z",
+   "updated_at": "2026-08-20T09:20:41.378897Z",
+   "events": [
+    {
+     "id": "727db3da-b0da-4774-a12a-477bcc27831c",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-07-24T11:31:05.965332Z"
+    },
+    {
+     "id": "a9957094-d477-4364-a7c1-5d79c59e75af",
+     "type": "assignee_changed",
+     "data": {
+      "new": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+      "old": null,
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-07-24T11:31:11.559986Z"
+    },
+    {
+     "id": "bcb2d576-5bb0-47b8-b040-33cad16ead1e",
+     "type": "comment_created",
+     "data": {
+      "parent_id": null,
+      "comment_id": "ddf7c251-550a-4f1e-8a2a-ddff5739933c",
+      "wf_exec_id": null,
+      "thread_root_id": "ddf7c251-550a-4f1e-8a2a-ddff5739933c"
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-07-24T11:31:26.069317Z"
+    },
+    {
+     "id": "9813f6f1-3788-4887-8ec6-5e73dc1ff6cd",
+     "type": "task_created",
+     "data": {
+      "title": "Kill proccess",
+      "task_id": "fd0b1a4a-72f9-4b47-a9bf-0d407a58ff63",
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-07-24T11:32:04.784033Z"
+    },
+    {
+     "id": "3f146566-e807-477c-9471-dd06c961c295",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-17T12:12:16.365790Z"
+    },
+    {
+     "id": "d597e4de-5308-4f1a-b9e4-7434840cfbe8",
+     "type": "status_changed",
+     "data": {
+      "new": "in_progress",
+      "old": "new",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-17T12:12:29.273598Z"
+    },
+    {
+     "id": "b57f6f14-d29f-4f07-aeee-f9ee5ff92169",
+     "type": "status_changed",
+     "data": {
+      "new": "on_hold",
+      "old": "in_progress",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-17T12:12:31.164255Z"
+    },
+    {
+     "id": "c4be975c-c900-4b91-900d-a859c7a4d80b",
+     "type": "status_changed",
+     "data": {
+      "new": "resolved",
+      "old": "on_hold",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-17T12:12:32.555642Z"
+    },
+    {
+     "id": "dfb8ac6b-8e68-4254-bac9-530736a57a93",
+     "type": "case_closed",
+     "data": {
+      "new": "closed",
+      "old": "resolved",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-17T12:12:34.188623Z"
+    },
+    {
+     "id": "576adc3e-77e3-4cfe-8118-67fd935bd628",
+     "type": "case_reopened",
+     "data": {
+      "new": "other",
+      "old": "closed",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-17T12:12:36.219522Z"
+    },
+    {
+     "id": "ae864211-c474-4087-bd2b-02780f27bac6",
+     "type": "status_changed",
+     "data": {
+      "new": "unknown",
+      "old": "other",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-17T12:12:38.434274Z"
+    },
+    {
+     "id": "d35205a6-1c3a-4350-98b1-c34e37d32817",
+     "type": "status_changed",
+     "data": {
+      "new": "in_progress",
+      "old": "unknown",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-17T12:12:44.182856Z"
+    },
+    {
+     "id": "f396f016-606d-4087-a3b4-d6719ee50f5d",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-18T04:26:35.363886Z"
+    },
+    {
+     "id": "d58c4ba6-f5d6-428f-9386-166359102de5",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-18T06:23:33.114899Z"
+    },
+    {
+     "id": "78331bd2-36e7-4224-8b3d-7338051ee97b",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-18T08:40:09.597712Z"
+    },
+    {
+     "id": "138f8887-b429-42fd-b45c-503f37b1e037",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-18T09:02:35.155470Z"
+    },
+    {
+     "id": "5d12ff85-ff43-47b6-ad92-766876e151d5",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-18T10:17:54.121092Z"
+    },
+    {
+     "id": "2df9e70e-b3e6-4814-bbc2-3ab14f66c9c1",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-19T10:27:09.343691Z"
+    },
+    {
+     "id": "03020ce3-b932-46c1-8988-63ee43d00de9",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-20T09:20:17.739752Z"
+    },
+    {
+     "id": "08fa7042-4d97-4d63-8738-2421379d967a",
+     "type": "case_merged",
+     "data": {
+      "moved": {
+       "tags": 0,
+       "mitre": 0,
+       "tasks": 1,
+       "alerts": 1,
+       "assets": 0,
+       "comments": 1,
+       "evidence": 0,
+       "watchers": 2,
+       "relations": 0,
+       "attachments": 0,
+       "investigations": 0,
+       "response_actions": 0,
+       "correlation_groups": 0
+      },
+      "reason": "this is ",
+      "direction": "into",
+      "wf_exec_id": null,
+      "other_case_id": "24af9633-f7d3-4541-896d-18ff7beced33",
+      "other_case_short_id": "CASE-0003"
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-20T09:20:41.378897Z"
+    }
+   ],
+   "tasks": [],
+   "attachments": [],
+   "evidence": [],
+   "durations": [],
+   "custom_fields": [],
+   "alerts": [],
+   "assets": [],
+   "mitre_techniques": [],
+   "relations": [],
+   "parent_case": null,
+   "child_cases": [],
+   "merged_into_case": {
+    "id": "24af9633-f7d3-4541-896d-18ff7beced33",
+    "short_id": "CASE-0003",
+    "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+    "summary": "Ransom action",
+    "status": "closed",
+    "severity": "critical"
+   },
+   "merged_cases": [],
+   "campaign": null
+  },
+  {
+   "id": "0e9c56d6-5673-42e1-af02-0b2610a8fdf7",
+   "short_id": "CASE-0008",
+   "case_number": 8,
+   "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+   "workspace_name": "Default Workspace",
+   "summary": "fwfrffw",
+   "description": "cffrcffr",
+   "status": "new",
+   "priority": "medium",
+   "severity": "high",
+   "verdict": null,
+   "close_reason": null,
+   "assignee_id": null,
+   "assignee": null,
+   "tags": [],
+   "payload": {
+    "alert_id": "4d5d2ccb-d5cf-4e87-816a-e98c0ac0b76e",
+    "alert_score": 7.5,
+    "alert_title": "Unusual Executable File Creation by a System Critical Process",
+    "alert_source": "UpdiveEDR",
+    "alert_severity": "high",
+    "alert_fingerprint": "8ef46131aa921d2c29b0e6c04bef94e842d2dc7e",
+    "alert_raw_payload": {
+     "time": 1784619181945,
+     "is_alert": true,
+     "metadata": {
+      "product": {
+       "name": "UpdiveEDR",
+       "vendor_name": "UpdiveEDR"
+      },
+      "version": "1.8.0",
+      "source_tool_id": "tool_625cd13248c34b46"
+     },
+     "type_uid": 200401,
+     "class_uid": 2004,
+     "resources": [
+      {
+       "ip": "192.0.2.24",
+       "uid": "a323d2ed-0ec7-4c5a-9357-f314283fab1d",
+       "type": "Device",
+       "hostname": "msi"
+      }
+     ],
+     "activity_id": 1,
+     "severity_id": 4,
+     "category_uid": 2,
+     "finding_info": {
+      "uid": "8ef46131aa921d2c29b0e6c04bef94e842d2dc7e",
+      "desc": "Identifies an unexpected executable file being created or modified by a Windows system critical process, which may\nindicate activity related to remote code execution or other forms of exploitation.\n",
+      "title": "Unusual Executable File Creation by a System Critical Process",
+      "attacks": [
+       {
+        "tactic": {
+         "uid": "TA0005",
+         "name": "Defense Evasion"
+        },
+        "technique": {
+         "uid": "T1211",
+         "name": "Exploitation for Defense Evasion"
+        }
+       },
+       {
+        "tactic": {
+         "uid": "TA0002",
+         "name": "Execution"
+        },
+        "technique": {
+         "uid": "T1203",
+         "name": "Exploitation for Client Execution"
+        }
+       },
+       {
+        "tactic": {
+         "uid": "TA0004",
+         "name": "Privilege Escalation"
+        },
+        "technique": {
+         "uid": "T1068",
+         "name": "Exploitation for Privilege Escalation"
+        }
+       }
+      ]
+     },
+     "technique_id": "T1211",
+     "detection_rule": {
+      "mitre": [
+       {
+        "technique_id": "T1211"
+       },
+       {
+        "technique_id": "T1203"
+       },
+       {
+        "technique_id": "T1068"
+       }
+      ]
+     }
+    }
+   },
+   "sla_hold_started_at": null,
+   "sla_total_hold_seconds": 0,
+   "sla_response_breached_at": null,
+   "sla_resolve_breached_at": null,
+   "escalated_to_tier": null,
+   "escalated_at": null,
+   "merged_into_case_id": null,
+   "merged_at": null,
+   "parent_case_id": null,
+   "campaign_id": null,
+   "created_at": "2026-07-21T07:36:01.456702Z",
+   "updated_at": "2026-07-21T07:36:01.456702Z",
+   "events": [
+    {
+     "id": "556f73b2-fb6c-496b-8b9f-34d8d78edf7a",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-07-21T07:36:05.804083Z"
+    },
+    {
+     "id": "77d19ed7-69cf-4aa7-a956-cb6b6f411577",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-21T10:07:57.574029Z"
+    }
+   ],
+   "tasks": [],
+   "attachments": [],
+   "evidence": [],
+   "durations": [],
+   "custom_fields": [],
+   "alerts": [
+    {
+     "id": "4d5d2ccb-d5cf-4e87-816a-e98c0ac0b76e",
+     "fingerprint": "8ef46131aa921d2c29b0e6c04bef94e842d2dc7e",
+     "title": "Unusual Executable File Creation by a System Critical Process",
+     "description": "Identifies an unexpected executable file being created or modified by a Windows system critical process, which may\nindicate activity related to remote code execution or other forms of exploitation.\n",
+     "severity": "high",
+     "source": "UpdiveEDR",
+     "triage_status": "true_positive",
+     "score": 7.5,
+     "confidence": 50,
+     "seen_count": 1,
+     "first_seen_at": "2026-07-21T07:33:01.945000Z",
+     "last_seen_at": "2026-07-21T07:33:07.200319Z",
+     "raw_payload": {
+      "time": 1784619181945,
+      "is_alert": true,
+      "metadata": {
+       "product": {
+        "name": "UpdiveEDR",
+        "vendor_name": "UpdiveEDR"
+       },
+       "version": "1.8.0",
+       "source_tool_id": "tool_625cd13248c34b46"
+      },
+      "type_uid": 200401,
+      "class_uid": 2004,
+      "resources": [
+       {
+        "ip": "192.0.2.24",
+        "uid": "a323d2ed-0ec7-4c5a-9357-f314283fab1d",
+        "type": "Device",
+        "hostname": "msi"
+       }
+      ],
+      "activity_id": 1,
+      "severity_id": 4,
+      "category_uid": 2,
+      "finding_info": {
+       "uid": "8ef46131aa921d2c29b0e6c04bef94e842d2dc7e",
+       "desc": "Identifies an unexpected executable file being created or modified by a Windows system critical process, which may\nindicate activity related to remote code execution or other forms of exploitation.\n",
+       "title": "Unusual Executable File Creation by a System Critical Process",
+       "attacks": [
+        {
+         "tactic": {
+          "uid": "TA0005",
+          "name": "Defense Evasion"
+         },
+         "technique": {
+          "uid": "T1211",
+          "name": "Exploitation for Defense Evasion"
+         }
+        },
+        {
+         "tactic": {
+          "uid": "TA0002",
+          "name": "Execution"
+         },
+         "technique": {
+          "uid": "T1203",
+          "name": "Exploitation for Client Execution"
+         }
+        },
+        {
+         "tactic": {
+          "uid": "TA0004",
+          "name": "Privilege Escalation"
+         },
+         "technique": {
+          "uid": "T1068",
+          "name": "Exploitation for Privilege Escalation"
+         }
+        }
+       ]
+      },
+      "technique_id": "T1211",
+      "detection_rule": {
+       "mitre": [
+        {
+         "technique_id": "T1211"
+        },
+        {
+         "technique_id": "T1203"
+        },
+        {
+         "technique_id": "T1068"
+        }
+       ]
+      }
+     },
+     "created_at": "2026-07-21T07:33:07.199353Z"
+    }
+   ],
+   "assets": [],
+   "mitre_techniques": [],
+   "relations": [],
+   "parent_case": null,
+   "child_cases": [],
+   "merged_into_case": null,
+   "merged_cases": [],
+   "campaign": null
+  },
+  {
+   "id": "81d241ad-efc0-4c4c-8bd7-b04f13acbd11",
+   "short_id": "CASE-0007",
+   "case_number": 7,
+   "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+   "workspace_name": "Default Workspace",
+   "summary": "Lateral movement",
+   "description": "test",
+   "status": "on_hold",
+   "priority": "medium",
+   "severity": "medium",
+   "verdict": null,
+   "close_reason": null,
+   "assignee_id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+   "assignee": {
+    "id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b"
+   },
+   "tags": [],
+   "payload": {
+    "alert_id": "4441e264-3f92-446b-99c5-f20a9bf3080a",
+    "alert_score": 2.0,
+    "alert_title": "Chain: Windows Lateral Movement via Service \u2014 Stage 1: Inbound Network Logon",
+    "alert_source": "updive-siem",
+    "alert_severity": "low",
+    "alert_fingerprint": "b7841b13-17f6-49c7-8d93-772ba1f51d56",
+    "alert_raw_payload": {
+     "host": {
+      "ip": [
+       "192.0.2.5"
+      ],
+      "name": "dc-01.example.org"
+     },
+     "user": {
+      "name": "a.analyst",
+      "target": {
+       "name": "a.analyst"
+      }
+     },
+     "agent": {
+      "name": "DC-01"
+     },
+     "event": {
+      "action": "Logon"
+     },
+     "source": {
+      "ip": "192.0.2.11"
+     },
+     "siem_id": 1099231,
+     "siem_index": ".ds-logs-winlogbeat-default-2026.06.17-000005",
+     "detected_at": "2026-06-29 17:33:01",
+     "siem_status": "open",
+     "siem_alert_id": "b7841b13-17f6-49c7-8d93-772ba1f51d56",
+     "detection_rule": {
+      "id": 861,
+      "name": "Chain: Windows Lateral Movement via Service \u2014 Stage 1: Inbound Network Logon",
+      "type": "esql",
+      "mitre": [
+       {
+        "tactic_id": "TA0008",
+        "tactic_name": "Lateral Movement",
+        "technique_id": "T1021",
+        "technique_name": "Remote Services",
+        "subtechnique_id": "T1021.002",
+        "subtechnique_name": "SMB/Windows Admin Shares"
+       }
+      ],
+      "rule_id": "0b6dc3bc-30db-462f-aa81-a990b6b04402",
+      "description": "Windows Lateral Movement via Service zanjiri \u2014 1-bosqich (3 dan).\nInbound Network Logon.\n"
+     }
+    }
+   },
+   "sla_hold_started_at": "2026-07-15T10:47:27.711018Z",
+   "sla_total_hold_seconds": 0,
+   "sla_response_breached_at": null,
+   "sla_resolve_breached_at": null,
+   "escalated_to_tier": "tier-2-responder",
+   "escalated_at": "2026-07-15T10:47:16.405104Z",
+   "merged_into_case_id": null,
+   "merged_at": null,
+   "parent_case_id": null,
+   "campaign_id": null,
+   "created_at": "2026-07-15T10:42:37.098520Z",
+   "updated_at": "2026-07-16T05:24:25.370334Z",
+   "events": [
+    {
+     "id": "e5720dcf-a057-43a7-a543-cb3ad490c852",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-15T10:42:43.934011Z"
+    },
+    {
+     "id": "f3b1c47f-2ac4-4d96-8722-506a0c8c8567",
+     "type": "comment_created",
+     "data": {
+      "parent_id": null,
+      "comment_id": "f3661bc2-a498-461a-abab-5d3d1d13c25e",
+      "wf_exec_id": null,
+      "thread_root_id": "f3661bc2-a498-461a-abab-5d3d1d13c25e"
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-15T10:44:21.742526Z"
+    },
+    {
+     "id": "f8a26d3e-9e76-4220-bb3b-779fbf3de982",
+     "type": "assignee_changed",
+     "data": {
+      "new": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+      "old": null,
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-15T10:44:30.571751Z"
+    },
+    {
+     "id": "c44a28ac-a785-4e6e-8288-0a1014737645",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+     "created_at": "2026-07-15T10:45:07.207671Z"
+    },
+    {
+     "id": "3b4fc6d3-c910-4e8c-aba1-e86f7a2cd83c",
+     "type": "task_created",
+     "data": {
+      "title": "networkni tekshirish",
+      "task_id": "619c0f24-0f5d-42c9-b4f3-1a374f453f22",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-15T10:46:08.856246Z"
+    },
+    {
+     "id": "3c93c31b-5779-4e64-b479-984632f8cc42",
+     "type": "assignee_changed",
+     "data": {
+      "new": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+      "old": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-15T10:47:16.388590Z"
+    },
+    {
+     "id": "8694f474-13de-4576-98b0-27e9fbfa37ab",
+     "type": "comment_created",
+     "data": {
+      "parent_id": null,
+      "comment_id": "78250f5b-1b2c-4d51-849e-978123d7bbf7",
+      "wf_exec_id": null,
+      "thread_root_id": "78250f5b-1b2c-4d51-849e-978123d7bbf7"
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-15T10:47:16.420811Z"
+    },
+    {
+     "id": "8b9ba7db-3b72-4532-b206-e39f9214d1c8",
+     "type": "status_changed",
+     "data": {
+      "new": "on_hold",
+      "old": "new",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-15T10:47:27.698036Z"
+    },
+    {
+     "id": "959fc49d-a587-464e-bd4f-01942b1a8025",
+     "type": "severity_changed",
+     "data": {
+      "new": "medium",
+      "old": "low",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-15T10:47:31.588377Z"
+    },
+    {
+     "id": "46921238-df3c-4060-b5da-feaacf40e8c0",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-15T13:10:20.353267Z"
+    },
+    {
+     "id": "e60b3ef9-e57a-45f0-a522-8c5c90ff0a3b",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-16T04:48:25.754362Z"
+    },
+    {
+     "id": "8f762ad7-9554-4b4c-beec-9df111473482",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-16T05:01:10.064481Z"
+    },
+    {
+     "id": "dfb3052c-0366-4a43-9afb-ddeba9912f07",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-16T05:16:45.853194Z"
+    },
+    {
+     "id": "02e9df2c-cca5-444e-98a9-702f776337d4",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+     "created_at": "2026-07-16T05:24:05.362461Z"
+    },
+    {
+     "id": "76cd3d59-d830-4c9d-bc91-f26348e70ec5",
+     "type": "task_created",
+     "data": {
+      "title": "dsjkdj",
+      "task_id": "79827c24-6cce-4bb7-8b74-1fb05fda77ca",
+      "wf_exec_id": null
+     },
+     "user_id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+     "created_at": "2026-07-16T05:24:25.345374Z"
+    },
+    {
+     "id": "4800f811-4404-44e0-b4e4-59cd1882d1ed",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+     "created_at": "2026-07-16T05:33:17.319095Z"
+    },
+    {
+     "id": "2ad65051-538d-499b-9195-a052167c7b10",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+     "created_at": "2026-07-16T05:38:55.568239Z"
+    },
+    {
+     "id": "3c5f3811-dcd3-40f9-92a9-31b1ec1d5576",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+     "created_at": "2026-07-16T05:48:57.507231Z"
+    },
+    {
+     "id": "8635c354-b874-40f8-b04b-9f1560be31cf",
+     "type": "comment_reply_created",
+     "data": {
+      "parent_id": "78250f5b-1b2c-4d51-849e-978123d7bbf7",
+      "comment_id": "80d7aea1-5ede-45d8-b8cc-57e596747db9",
+      "wf_exec_id": null,
+      "thread_root_id": "78250f5b-1b2c-4d51-849e-978123d7bbf7"
+     },
+     "user_id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+     "created_at": "2026-07-16T05:49:22.364877Z"
+    },
+    {
+     "id": "1c192062-46cc-4c57-a3a9-f0deecdd9326",
+     "type": "comment_reply_created",
+     "data": {
+      "parent_id": "78250f5b-1b2c-4d51-849e-978123d7bbf7",
+      "comment_id": "42a5c0fc-6228-4ecc-bd54-099640232af4",
+      "wf_exec_id": null,
+      "thread_root_id": "78250f5b-1b2c-4d51-849e-978123d7bbf7"
+     },
+     "user_id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+     "created_at": "2026-07-16T05:50:14.850152Z"
+    },
+    {
+     "id": "1ead9d7a-a3af-498f-8168-6a781003e171",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+     "created_at": "2026-07-16T06:01:21.469751Z"
+    },
+    {
+     "id": "adddcde4-a1b6-4f25-8f1f-0bc2743caff3",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-07-20T11:15:32.559303Z"
+    },
+    {
+     "id": "33cbf846-7530-47e8-ab5e-e1375e80e63e",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-07-20T11:30:29.254780Z"
+    },
+    {
+     "id": "90a8178d-231c-4b5d-a50e-9baa9aec370e",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-07-21T04:05:43.954059Z"
+    },
+    {
+     "id": "00fdf936-93e0-4f51-bcd4-93f6fb806a85",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-07-21T04:24:01.877089Z"
+    },
+    {
+     "id": "0f09401b-4a9d-4f04-9244-89bbcedeb10a",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-25T08:31:40.036737Z"
+    },
+    {
+     "id": "db381130-8eb7-4db2-8d7c-6391c91dc8b6",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-17T11:50:37.676666Z"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "619c0f24-0f5d-42c9-b4f3-1a374f453f22",
+     "title": "networkni tekshirish",
+     "description": "test",
+     "status": "todo",
+     "priority": "medium",
+     "assignee_id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+     "workflow_id": null,
+     "created_at": "2026-07-15T10:46:08.856246Z",
+     "updated_at": "2026-07-15T10:46:08.856246Z"
+    },
+    {
+     "id": "79827c24-6cce-4bb7-8b74-1fb05fda77ca",
+     "title": "dsjkdj",
+     "description": "sjalijs",
+     "status": "todo",
+     "priority": "low",
+     "assignee_id": "9cea3af4-1ef5-4bf5-bab8-06e6f781af4b",
+     "workflow_id": null,
+     "created_at": "2026-07-16T05:24:25.345374Z",
+     "updated_at": "2026-07-16T05:24:25.345374Z"
+    }
+   ],
+   "attachments": [],
+   "evidence": [],
+   "durations": [],
+   "custom_fields": [],
+   "alerts": [
+    {
+     "id": "4441e264-3f92-446b-99c5-f20a9bf3080a",
+     "fingerprint": "b7841b13-17f6-49c7-8d93-772ba1f51d56",
+     "title": "Chain: Windows Lateral Movement via Service \u2014 Stage 1: Inbound Network Logon",
+     "description": "Windows Lateral Movement via Service zanjiri \u2014 1-bosqich (3 dan).\nInbound Network Logon.\n",
+     "severity": "low",
+     "source": "updive-siem",
+     "triage_status": "true_positive",
+     "score": 2.0,
+     "confidence": 50,
+     "seen_count": 1,
+     "first_seen_at": "2026-06-29T17:33:01Z",
+     "last_seen_at": "2026-06-29T17:33:01Z",
+     "raw_payload": {
+      "host": {
+       "ip": [
+        "192.0.2.5"
+       ],
+       "name": "dc-01.example.org"
+      },
+      "user": {
+       "name": "a.analyst",
+       "target": {
+        "name": "a.analyst"
+       }
+      },
+      "agent": {
+       "name": "DC-01"
+      },
+      "event": {
+       "action": "Logon"
+      },
+      "source": {
+       "ip": "192.0.2.11"
+      },
+      "siem_id": 1099231,
+      "siem_index": ".ds-logs-winlogbeat-default-2026.06.17-000005",
+      "detected_at": "2026-06-29 17:33:01",
+      "siem_status": "open",
+      "siem_alert_id": "b7841b13-17f6-49c7-8d93-772ba1f51d56",
+      "detection_rule": {
+       "id": 861,
+       "name": "Chain: Windows Lateral Movement via Service \u2014 Stage 1: Inbound Network Logon",
+       "type": "esql",
+       "mitre": [
+        {
+         "tactic_id": "TA0008",
+         "tactic_name": "Lateral Movement",
+         "technique_id": "T1021",
+         "technique_name": "Remote Services",
+         "subtechnique_id": "T1021.002",
+         "subtechnique_name": "SMB/Windows Admin Shares"
+        }
+       ],
+       "rule_id": "0b6dc3bc-30db-462f-aa81-a990b6b04402",
+       "description": "Windows Lateral Movement via Service zanjiri \u2014 1-bosqich (3 dan).\nInbound Network Logon.\n"
+      }
+     },
+     "created_at": "2026-06-29T12:35:00.157833Z"
+    }
+   ],
+   "assets": [],
+   "mitre_techniques": [],
+   "relations": [],
+   "parent_case": null,
+   "child_cases": [],
+   "merged_into_case": null,
+   "merged_cases": [],
+   "campaign": null
+  },
+  {
+   "id": "e167dc23-9bdc-4f9a-8cc0-2492259b4b00",
+   "short_id": "CASE-0006",
+   "case_number": 6,
+   "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+   "workspace_name": "Default Workspace",
+   "summary": "Ransom detected",
+   "description": "sakhsh",
+   "status": "new",
+   "priority": "medium",
+   "severity": "critical",
+   "verdict": null,
+   "close_reason": null,
+   "assignee_id": null,
+   "assignee": null,
+   "tags": [],
+   "payload": {
+    "alert_id": "43d78d69-1cf1-4ed8-9cd1-48ae6823025a",
+    "alert_score": 9.0,
+    "alert_title": "Ransomware behavior detected",
+    "alert_source": "Test Corp",
+    "alert_severity": "critical",
+    "alert_fingerprint": "edr-test-1784035405733",
+    "alert_raw_payload": {
+     "time": 1784035405733,
+     "is_alert": true,
+     "metadata": {
+      "product": {
+       "name": "Mock EDR",
+       "vendor_name": "Test Corp"
+      },
+      "version": "1.8.0",
+      "source_tool_id": "tool_fc00641d65da423c"
+     },
+     "type_uid": 200401,
+     "class_uid": 2004,
+     "resources": [
+      {
+       "ip": "192.0.2.18",
+       "uid": "agent-001",
+       "type": "Device",
+       "hostname": "DESKTOP-WIN01"
+      }
+     ],
+     "activity_id": 1,
+     "severity_id": 5,
+     "category_uid": 2,
+     "finding_info": {
+      "uid": "edr-test-1784035405733",
+      "desc": "Process encrypting files in bulk from user directory",
+      "title": "Ransomware behavior detected",
+      "attacks": [
+       {
+        "tactic": {
+         "uid": "TA0040",
+         "name": "Impact"
+        },
+        "technique": {
+         "uid": "T1486",
+         "name": "Data Encrypted for Impact"
+        }
+       }
+      ]
+     },
+     "technique_id": "T1486",
+     "detection_rule": {
+      "mitre": [
+       {
+        "technique_id": "T1486"
+       }
+      ]
+     }
+    }
+   },
+   "sla_hold_started_at": null,
+   "sla_total_hold_seconds": 0,
+   "sla_response_breached_at": null,
+   "sla_resolve_breached_at": null,
+   "escalated_to_tier": null,
+   "escalated_at": null,
+   "merged_into_case_id": null,
+   "merged_at": null,
+   "parent_case_id": null,
+   "campaign_id": null,
+   "created_at": "2026-07-15T05:05:58.012604Z",
+   "updated_at": "2026-07-15T09:14:59.722241Z",
+   "events": [
+    {
+     "id": "283732b2-1b26-4c64-974f-edfd01185ced",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-15T05:06:02.574589Z"
+    },
+    {
+     "id": "cf93aea3-4d2b-4366-9fd9-f9f2e62e2ff4",
+     "type": "assignee_changed",
+     "data": {
+      "new": "ff4bd5f3-a65e-4c63-8334-368a1ec02478",
+      "old": null,
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-15T05:06:07.696926Z"
+    },
+    {
+     "id": "21bccfae-f9de-45f4-914b-fd93e7e49fe9",
+     "type": "task_created",
+     "data": {
+      "title": "Ishni boshlash",
+      "task_id": "4c845ec4-883f-499e-a96d-ad46338b82f0",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-15T05:06:52.748635Z"
+    },
+    {
+     "id": "730253ef-aa63-42e3-854b-2a3beb1ad31e",
+     "type": "comment_created",
+     "data": {
+      "parent_id": null,
+      "comment_id": "3cae4d84-e935-457d-8aa2-4fef5f20e849",
+      "wf_exec_id": null,
+      "thread_root_id": "3cae4d84-e935-457d-8aa2-4fef5f20e849"
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-15T05:08:45.090547Z"
+    },
+    {
+     "id": "45571685-ea5b-4876-9f21-e01d739d7ae4",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-15T05:39:47.959067Z"
+    },
+    {
+     "id": "74df7d4f-29f2-4430-aa98-25228e81d34c",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-08-12T05:24:07.307211Z"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "4c845ec4-883f-499e-a96d-ad46338b82f0",
+     "title": "Ishni boshlash",
+     "description": "sasbj",
+     "status": "todo",
+     "priority": "unknown",
+     "assignee_id": null,
+     "workflow_id": null,
+     "created_at": "2026-07-15T05:06:52.748635Z",
+     "updated_at": "2026-07-15T05:06:52.748635Z"
+    }
+   ],
+   "attachments": [],
+   "evidence": [],
+   "durations": [],
+   "custom_fields": [],
+   "alerts": [
+    {
+     "id": "43d78d69-1cf1-4ed8-9cd1-48ae6823025a",
+     "fingerprint": "edr-test-1784035405733",
+     "title": "Ransomware behavior detected",
+     "description": "Process encrypting files in bulk from user directory",
+     "severity": "critical",
+     "source": "Test Corp",
+     "triage_status": "true_positive",
+     "score": 9.0,
+     "confidence": 50,
+     "seen_count": 1,
+     "first_seen_at": "2026-07-14T13:23:25.733000Z",
+     "last_seen_at": "2026-07-14T13:23:26.052108Z",
+     "raw_payload": {
+      "time": 1784035405733,
+      "is_alert": true,
+      "metadata": {
+       "product": {
+        "name": "Mock EDR",
+        "vendor_name": "Test Corp"
+       },
+       "version": "1.8.0",
+       "source_tool_id": "tool_fc00641d65da423c"
+      },
+      "type_uid": 200401,
+      "class_uid": 2004,
+      "resources": [
+       {
+        "ip": "192.0.2.18",
+        "uid": "agent-001",
+        "type": "Device",
+        "hostname": "DESKTOP-WIN01"
+       }
+      ],
+      "activity_id": 1,
+      "severity_id": 5,
+      "category_uid": 2,
+      "finding_info": {
+       "uid": "edr-test-1784035405733",
+       "desc": "Process encrypting files in bulk from user directory",
+       "title": "Ransomware behavior detected",
+       "attacks": [
+        {
+         "tactic": {
+          "uid": "TA0040",
+          "name": "Impact"
+         },
+         "technique": {
+          "uid": "T1486",
+          "name": "Data Encrypted for Impact"
+         }
+        }
+       ]
+      },
+      "technique_id": "T1486",
+      "detection_rule": {
+       "mitre": [
+        {
+         "technique_id": "T1486"
+        }
+       ]
+      }
+     },
+     "created_at": "2026-07-14T13:23:26.050368Z"
+    }
+   ],
+   "assets": [],
+   "mitre_techniques": [],
+   "relations": [],
+   "parent_case": null,
+   "child_cases": [],
+   "merged_into_case": null,
+   "merged_cases": [],
+   "campaign": null
+  },
+  {
+   "id": "be190570-0b82-4880-a488-f1cbbc2d2def",
+   "short_id": "CASE-0005",
+   "case_number": 5,
+   "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+   "workspace_name": "Default Workspace",
+   "summary": "test",
+   "description": "s\nas",
+   "status": "new",
+   "priority": "medium",
+   "severity": "critical",
+   "verdict": null,
+   "close_reason": null,
+   "assignee_id": null,
+   "assignee": null,
+   "tags": [],
+   "payload": {
+    "alert_id": "a595165f-7d5d-44d9-b900-ad3d12a457f3",
+    "alert_score": 9.0,
+    "alert_title": "Ransomware behavior detected",
+    "alert_source": "Test Corp",
+    "alert_severity": "critical",
+    "alert_fingerprint": "edr-test-1784031908757",
+    "alert_raw_payload": {
+     "time": 1784031908758,
+     "is_alert": true,
+     "metadata": {
+      "product": {
+       "name": "Mock EDR",
+       "vendor_name": "Test Corp"
+      },
+      "version": "1.8.0",
+      "source_tool_id": "tool_fc00641d65da423c"
+     },
+     "type_uid": 200401,
+     "class_uid": 2004,
+     "resources": [
+      {
+       "ip": "192.0.2.23",
+       "uid": "agent-00289",
+       "type": "Device",
+       "hostname": "DESKTOP-WIN022"
+      }
+     ],
+     "activity_id": 1,
+     "severity_id": 5,
+     "category_uid": 2,
+     "finding_info": {
+      "uid": "edr-test-1784031908757",
+      "desc": "Process encrypting files in bulk from user directory",
+      "title": "Ransomware behavior detected",
+      "attacks": [
+       {
+        "tactic": {
+         "uid": "TA0040",
+         "name": "Impact"
+        },
+        "technique": {
+         "uid": "T1486",
+         "name": "Data Encrypted for Impact"
+        }
+       }
+      ]
+     },
+     "technique_id": "T1486",
+     "detection_rule": {
+      "mitre": [
+       {
+        "technique_id": "T1486"
+       }
+      ]
+     }
+    }
+   },
+   "sla_hold_started_at": null,
+   "sla_total_hold_seconds": 0,
+   "sla_response_breached_at": null,
+   "sla_resolve_breached_at": null,
+   "escalated_to_tier": null,
+   "escalated_at": null,
+   "merged_into_case_id": null,
+   "merged_at": null,
+   "parent_case_id": null,
+   "campaign_id": null,
+   "created_at": "2026-07-14T13:38:05.647756Z",
+   "updated_at": "2026-07-14T13:38:05.647756Z",
+   "events": [
+    {
+     "id": "6b069db0-ad3c-44cd-9381-3d974c49a404",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-14T13:38:08.406768Z"
+    }
+   ],
+   "tasks": [],
+   "attachments": [],
+   "evidence": [],
+   "durations": [],
+   "custom_fields": [],
+   "alerts": [
+    {
+     "id": "a595165f-7d5d-44d9-b900-ad3d12a457f3",
+     "fingerprint": "edr-test-1784031908757",
+     "title": "Ransomware behavior detected",
+     "description": "Process encrypting files in bulk from user directory",
+     "severity": "critical",
+     "source": "Test Corp",
+     "triage_status": "true_positive",
+     "score": 9.0,
+     "confidence": 50,
+     "seen_count": 1,
+     "first_seen_at": "2026-07-14T12:25:08.758000Z",
+     "last_seen_at": "2026-07-14T12:25:08.993351Z",
+     "raw_payload": {
+      "time": 1784031908758,
+      "is_alert": true,
+      "metadata": {
+       "product": {
+        "name": "Mock EDR",
+        "vendor_name": "Test Corp"
+       },
+       "version": "1.8.0",
+       "source_tool_id": "tool_fc00641d65da423c"
+      },
+      "type_uid": 200401,
+      "class_uid": 2004,
+      "resources": [
+       {
+        "ip": "192.0.2.23",
+        "uid": "agent-00289",
+        "type": "Device",
+        "hostname": "DESKTOP-WIN022"
+       }
+      ],
+      "activity_id": 1,
+      "severity_id": 5,
+      "category_uid": 2,
+      "finding_info": {
+       "uid": "edr-test-1784031908757",
+       "desc": "Process encrypting files in bulk from user directory",
+       "title": "Ransomware behavior detected",
+       "attacks": [
+        {
+         "tactic": {
+          "uid": "TA0040",
+          "name": "Impact"
+         },
+         "technique": {
+          "uid": "T1486",
+          "name": "Data Encrypted for Impact"
+         }
+        }
+       ]
+      },
+      "technique_id": "T1486",
+      "detection_rule": {
+       "mitre": [
+        {
+         "technique_id": "T1486"
+        }
+       ]
+      }
+     },
+     "created_at": "2026-07-14T12:25:08.992086Z"
+    }
+   ],
+   "assets": [],
+   "mitre_techniques": [],
+   "relations": [],
+   "parent_case": null,
+   "child_cases": [],
+   "merged_into_case": null,
+   "merged_cases": [],
+   "campaign": null
+  },
+  {
+   "id": "618a367f-6cc2-4542-9d63-b8f10a26d275",
+   "short_id": "CASE-0004",
+   "case_number": 4,
+   "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+   "workspace_name": "Default Workspace",
+   "summary": "  privilige",
+   "description": "qq",
+   "status": "closed",
+   "priority": "medium",
+   "severity": "medium",
+   "verdict": null,
+   "close_reason": null,
+   "assignee_id": null,
+   "assignee": null,
+   "tags": [],
+   "payload": null,
+   "sla_hold_started_at": null,
+   "sla_total_hold_seconds": 0,
+   "sla_response_breached_at": null,
+   "sla_resolve_breached_at": null,
+   "escalated_to_tier": null,
+   "escalated_at": null,
+   "merged_into_case_id": null,
+   "merged_at": null,
+   "parent_case_id": null,
+   "campaign_id": null,
+   "created_at": "2026-07-08T10:43:44.665901Z",
+   "updated_at": "2026-07-15T09:14:59.722241Z",
+   "events": [
+    {
+     "id": "084c5e27-dd55-43d2-a5c3-066d53a868ae",
+     "type": "case_created",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-08T10:43:44.643666Z"
+    },
+    {
+     "id": "cb1b609e-2e69-446c-aede-9a0c4d77f125",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-08T10:43:48.857544Z"
+    },
+    {
+     "id": "605e2639-0b78-4418-af95-721a97c5c677",
+     "type": "task_created",
+     "data": {
+      "title": "Aniqlash",
+      "task_id": "39ad2c3b-7855-45fb-87ad-cf661d9b8056",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-08T10:44:35.049478Z"
+    },
+    {
+     "id": "2ded8405-e4e7-4dd7-bbf5-57e25c6247ca",
+     "type": "assignee_changed",
+     "data": {
+      "new": "ff4bd5f3-a65e-4c63-8334-368a1ec02478",
+      "old": null,
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-08T10:47:09.639641Z"
+    },
+    {
+     "id": "76ed437c-fbb0-48b4-86f9-87d8062c4b84",
+     "type": "case_closed",
+     "data": {
+      "new": "closed",
+      "old": "in_progress",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-08T10:47:37.353751Z"
+    },
+    {
+     "id": "c25237a1-b462-4eac-8fb5-414e56909dd4",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-11T10:38:48.691380Z"
+    },
+    {
+     "id": "d51d322c-56b0-4226-8171-f1c8ed58e235",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-25T08:40:15.040651Z"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "39ad2c3b-7855-45fb-87ad-cf661d9b8056",
+     "title": "Aniqlash",
+     "description": "",
+     "status": "in_progress",
+     "priority": "medium",
+     "assignee_id": null,
+     "workflow_id": null,
+     "created_at": "2026-07-08T10:44:35.049478Z",
+     "updated_at": "2026-07-08T10:44:35.049478Z"
+    }
+   ],
+   "attachments": [],
+   "evidence": [],
+   "durations": [],
+   "custom_fields": [],
+   "alerts": [],
+   "assets": [],
+   "mitre_techniques": [],
+   "relations": [],
+   "parent_case": null,
+   "child_cases": [],
+   "merged_into_case": null,
+   "merged_cases": [],
+   "campaign": null
+  },
+  {
+   "id": "24af9633-f7d3-4541-896d-18ff7beced33",
+   "short_id": "CASE-0003",
+   "case_number": 3,
+   "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+   "workspace_name": "Default Workspace",
+   "summary": "Ransom action",
+   "description": "test",
+   "status": "closed",
+   "priority": "medium",
+   "severity": "critical",
+   "verdict": null,
+   "close_reason": null,
+   "assignee_id": null,
+   "assignee": null,
+   "tags": [],
+   "payload": {
+    "alert_id": "6b48ec8b-4071-4f2d-90a1-aa14521678a8",
+    "alert_source": "Test Corp",
+    "alert_fingerprint": "edr-test-1783502008781"
+   },
+   "sla_hold_started_at": null,
+   "sla_total_hold_seconds": 0,
+   "sla_response_breached_at": null,
+   "sla_resolve_breached_at": null,
+   "escalated_to_tier": null,
+   "escalated_at": null,
+   "merged_into_case_id": null,
+   "merged_at": null,
+   "parent_case_id": null,
+   "campaign_id": null,
+   "created_at": "2026-07-08T09:16:24.000610Z",
+   "updated_at": "2026-07-15T09:15:23.787269Z",
+   "events": [
+    {
+     "id": "f231271d-8cee-4d8b-9322-58acadf356e3",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-08T09:16:41.020004Z"
+    },
+    {
+     "id": "7c09ac64-de78-4846-815d-5ed3bede86dc",
+     "type": "task_created",
+     "data": {
+      "title": "level2 ga ish",
+      "task_id": "4a6239df-3bd7-4e47-bde5-c0e0c13c2eea",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-08T09:18:33.376063Z"
+    },
+    {
+     "id": "a36c6412-0c90-4a93-91ba-5e9413035611",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "9430e0a3-9e2e-4132-9f3d-abee59adb977",
+     "created_at": "2026-07-08T09:18:58.682539Z"
+    },
+    {
+     "id": "430be109-7bf1-43f9-aaac-175835ca75e0",
+     "type": "assignee_changed",
+     "data": {
+      "new": "9430e0a3-9e2e-4132-9f3d-abee59adb977",
+      "old": null,
+      "wf_exec_id": null
+     },
+     "user_id": "9430e0a3-9e2e-4132-9f3d-abee59adb977",
+     "created_at": "2026-07-08T09:19:06.198758Z"
+    },
+    {
+     "id": "8e9af4aa-3057-4b37-83c7-b9ae803a5c05",
+     "type": "attachment_created",
+     "data": {
+      "size": 71078,
+      "file_name": "alerts.csv",
+      "wf_exec_id": null,
+      "content_type": "text/csv",
+      "attachment_id": "9581b8ae-6a3a-4f4d-af40-9ea5eb4f079f"
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-08T09:19:33.350774Z"
+    },
+    {
+     "id": "a3dd64d4-324c-4028-ac2c-d11f2a632891",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "9430e0a3-9e2e-4132-9f3d-abee59adb977",
+     "created_at": "2026-07-08T09:34:58.769849Z"
+    },
+    {
+     "id": "3016165e-fb69-4ff5-b2a6-36fe0b10f362",
+     "type": "comment_created",
+     "data": {
+      "parent_id": null,
+      "comment_id": "491a1d0b-a636-4af9-b8cf-3586fdcf487c",
+      "wf_exec_id": null,
+      "thread_root_id": "491a1d0b-a636-4af9-b8cf-3586fdcf487c"
+     },
+     "user_id": "9430e0a3-9e2e-4132-9f3d-abee59adb977",
+     "created_at": "2026-07-08T09:35:02.892668Z"
+    },
+    {
+     "id": "55b16107-4819-44d6-bfd5-7887d67b5a4f",
+     "type": "comment_created",
+     "data": {
+      "parent_id": null,
+      "comment_id": "3e66a672-6350-4410-bf14-b11412434df1",
+      "wf_exec_id": null,
+      "thread_root_id": "3e66a672-6350-4410-bf14-b11412434df1"
+     },
+     "user_id": "9430e0a3-9e2e-4132-9f3d-abee59adb977",
+     "created_at": "2026-07-08T09:35:09.336851Z"
+    },
+    {
+     "id": "450b495e-4334-448f-82ef-3c2ad2ff5b9b",
+     "type": "case_updated",
+     "data": {
+      "new": "Ransom action",
+      "old": "Ransom action",
+      "field": "summary",
+      "wf_exec_id": null
+     },
+     "user_id": "9430e0a3-9e2e-4132-9f3d-abee59adb977",
+     "created_at": "2026-07-08T09:35:16.060245Z"
+    },
+    {
+     "id": "db325dd9-618e-439c-875e-c7f06f1b9818",
+     "type": "case_closed",
+     "data": {
+      "new": "closed",
+      "old": "new",
+      "wf_exec_id": null
+     },
+     "user_id": "9430e0a3-9e2e-4132-9f3d-abee59adb977",
+     "created_at": "2026-07-08T09:35:35.877230Z"
+    },
+    {
+     "id": "4781d7f3-dca5-4c39-a84f-a57aad5fc90f",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-11T10:38:50.953584Z"
+    },
+    {
+     "id": "08aecd46-a1a5-4ba2-a259-ba65bc46fa4d",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "3ee3e506-ba2a-4888-8d8c-b9c814a3a3a2",
+     "created_at": "2026-07-17T06:19:02.554951Z"
+    },
+    {
+     "id": "74089b6c-fa1a-4dd2-bd1c-0719139fcda3",
+     "type": "case_merged",
+     "data": {
+      "moved": {
+       "tags": 0,
+       "mitre": 0,
+       "tasks": 1,
+       "alerts": 1,
+       "assets": 0,
+       "comments": 1,
+       "evidence": 0,
+       "watchers": 2,
+       "relations": 0,
+       "attachments": 0,
+       "investigations": 0,
+       "response_actions": 0,
+       "correlation_groups": 0
+      },
+      "reason": "this is ",
+      "direction": "from",
+      "wf_exec_id": null,
+      "other_case_id": "b0691b65-c770-4ca0-9843-25b421c5e9d6",
+      "other_case_short_id": "CASE-0009"
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-20T09:20:41.378897Z"
+    },
+    {
+     "id": "65f57351-a404-45bd-a3f8-90b0e44eb893",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-08-20T09:21:42.822597Z"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "4a6239df-3bd7-4e47-bde5-c0e0c13c2eea",
+     "title": "level2 ga ish",
+     "description": "test1 ",
+     "status": "todo",
+     "priority": "medium",
+     "assignee_id": null,
+     "workflow_id": null,
+     "created_at": "2026-07-08T09:18:33.376063Z",
+     "updated_at": "2026-07-08T09:18:33.376063Z"
+    },
+    {
+     "id": "fd0b1a4a-72f9-4b47-a9bf-0d407a58ff63",
+     "title": "Kill proccess",
+     "description": "sakshas",
+     "status": "todo",
+     "priority": "medium",
+     "assignee_id": "e3b2a5ab-d7ff-4a83-b292-71d7ac800437",
+     "workflow_id": "875d45f5-768e-4e47-8599-008ebae00629",
+     "created_at": "2026-07-24T11:32:04.784033Z",
+     "updated_at": "2026-08-20T09:20:41.378897Z"
+    }
+   ],
+   "attachments": [
+    {
+     "id": "9581b8ae-6a3a-4f4d-af40-9ea5eb4f079f",
+     "file_id": "b417515c-a591-4852-9fba-9d24cf622b7d",
+     "name": "alerts.csv",
+     "content_type": "text/csv",
+     "size": 71078,
+     "sha256": "376c089e24e0337ebcaf848b7f13289d18ca632c80e27d557d4d0bdfb1562a78",
+     "creator_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-08T09:19:33.350774Z"
+    }
+   ],
+   "evidence": [],
+   "durations": [],
+   "custom_fields": [],
+   "alerts": [
+    {
+     "id": "6b48ec8b-4071-4f2d-90a1-aa14521678a8",
+     "fingerprint": "edr-test-1783502008781",
+     "title": "Ransomware behavior detected",
+     "description": "Process encrypting files in bulk from user directory",
+     "severity": "critical",
+     "source": "Test Corp",
+     "triage_status": "true_positive",
+     "score": 9.0,
+     "confidence": 50,
+     "seen_count": 1,
+     "first_seen_at": "2026-07-08T09:13:28.781000Z",
+     "last_seen_at": "2026-07-08T09:13:29.425550Z",
+     "raw_payload": {
+      "time": 1783502008781,
+      "is_alert": true,
+      "metadata": {
+       "product": {
+        "name": "Mock EDR",
+        "vendor_name": "Test Corp"
+       },
+       "version": "1.8.0",
+       "source_tool_id": "tool_fc00641d65da423c"
+      },
+      "type_uid": 200401,
+      "class_uid": 2004,
+      "resources": [
+       {
+        "ip": "192.0.2.19",
+        "uid": "agent-002",
+        "type": "Device",
+        "hostname": "DESKTOP-WIN02"
+       }
+      ],
+      "activity_id": 1,
+      "severity_id": 5,
+      "category_uid": 2,
+      "finding_info": {
+       "uid": "edr-test-1783502008781",
+       "desc": "Process encrypting files in bulk from user directory",
+       "title": "Ransomware behavior detected",
+       "attacks": [
+        {
+         "tactic": {
+          "uid": "TA0040",
+          "name": "Impact"
+         },
+         "technique": {
+          "uid": "T1486",
+          "name": "Data Encrypted for Impact"
+         }
+        }
+       ]
+      },
+      "technique_id": "T1486",
+      "detection_rule": {
+       "mitre": [
+        {
+         "technique_id": "T1486"
+        }
+       ]
+      }
+     },
+     "created_at": "2026-07-08T09:13:29.424012Z"
+    },
+    {
+     "id": "e01f9f58-37c9-4d93-983b-d1d7f32f9b8f",
+     "fingerprint": "eac071bd5872b5c0539933d9ef8ec0a2e2c233ab",
+     "title": "Unusual Executable File Creation by a System Critical Process",
+     "description": "Identifies an unexpected executable file being created or modified by a Windows system critical process, which may\nindicate activity related to remote code execution or other forms of exploitation.\n",
+     "severity": "high",
+     "source": "UpdiveEDR",
+     "triage_status": "true_positive",
+     "score": 7.5,
+     "confidence": 50,
+     "seen_count": 1,
+     "first_seen_at": "2026-07-24T11:30:02.737000Z",
+     "last_seen_at": "2026-07-24T11:30:04.396606Z",
+     "raw_payload": {
+      "time": 1784892602737,
+      "is_alert": true,
+      "metadata": {
+       "product": {
+        "name": "UpdiveEDR",
+        "vendor_name": "UpdiveEDR"
+       },
+       "version": "1.8.0",
+       "source_tool_id": "tool_625cd13248c34b46"
+      },
+      "type_uid": 200401,
+      "class_uid": 2004,
+      "resources": [
+       {
+        "ip": "192.0.2.24",
+        "uid": "a323d2ed-0ec7-4c5a-9357-f314283fab1d",
+        "type": "Device",
+        "hostname": "msi"
+       }
+      ],
+      "activity_id": 1,
+      "severity_id": 4,
+      "category_uid": 2,
+      "finding_info": {
+       "uid": "eac071bd5872b5c0539933d9ef8ec0a2e2c233ab",
+       "desc": "Identifies an unexpected executable file being created or modified by a Windows system critical process, which may\nindicate activity related to remote code execution or other forms of exploitation.\n",
+       "title": "Unusual Executable File Creation by a System Critical Process",
+       "attacks": [
+        {
+         "tactic": {
+          "uid": "TA0005",
+          "name": "Defense Evasion"
+         },
+         "technique": {
+          "uid": "T1211",
+          "name": "Exploitation for Defense Evasion"
+         }
+        },
+        {
+         "tactic": {
+          "uid": "TA0002",
+          "name": "Execution"
+         },
+         "technique": {
+          "uid": "T1203",
+          "name": "Exploitation for Client Execution"
+         }
+        },
+        {
+         "tactic": {
+          "uid": "TA0004",
+          "name": "Privilege Escalation"
+         },
+         "technique": {
+          "uid": "T1068",
+          "name": "Exploitation for Privilege Escalation"
+         }
+        }
+       ]
+      },
+      "technique_id": "T1211",
+      "detection_rule": {
+       "mitre": [
+        {
+         "technique_id": "T1211"
+        },
+        {
+         "technique_id": "T1203"
+        },
+        {
+         "technique_id": "T1068"
+        }
+       ]
+      }
+     },
+     "created_at": "2026-07-24T11:30:04.395640Z"
+    }
+   ],
+   "assets": [],
+   "mitre_techniques": [],
+   "relations": [],
+   "parent_case": null,
+   "child_cases": [],
+   "merged_into_case": null,
+   "merged_cases": [
+    {
+     "id": "b0691b65-c770-4ca0-9843-25b421c5e9d6",
+     "short_id": "CASE-0009",
+     "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+     "summary": "Execution",
+     "status": "closed",
+     "severity": "high"
+    }
+   ],
+   "campaign": null
+  },
+  {
+   "id": "e50e8cf6-3a30-48d8-a633-6bf4a1e950bc",
+   "short_id": "CASE-0002",
+   "case_number": 2,
+   "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+   "workspace_name": "Default Workspace",
+   "summary": "khfedhe",
+   "description": "Windows Lateral Movement via Service zanjiri \u2014 1-bosqich (3 dan).\nInbound Network Logon.\n",
+   "status": "closed",
+   "priority": "critical",
+   "severity": "low",
+   "verdict": null,
+   "close_reason": null,
+   "assignee_id": null,
+   "assignee": null,
+   "tags": [],
+   "payload": {
+    "alert_id": "712a6f6b-d858-43d9-8443-61d943304fe5",
+    "alert_source": "updive-siem",
+    "alert_fingerprint": "2888b131-cd0c-413f-9223-10b2e466f4d4"
+   },
+   "sla_hold_started_at": null,
+   "sla_total_hold_seconds": 0,
+   "sla_response_breached_at": null,
+   "sla_resolve_breached_at": null,
+   "escalated_to_tier": null,
+   "escalated_at": null,
+   "merged_into_case_id": null,
+   "merged_at": null,
+   "parent_case_id": null,
+   "campaign_id": null,
+   "created_at": "2026-06-25T11:06:23.922172Z",
+   "updated_at": "2026-07-15T09:15:23.787269Z",
+   "events": [
+    {
+     "id": "648b8c37-81c7-482e-be29-a32cfe42e19d",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-06-25T11:06:30.431695Z"
+    },
+    {
+     "id": "32418185-d299-45d6-ad2e-c71d6f343cba",
+     "type": "assignee_changed",
+     "data": {
+      "new": "29ab002a-87ea-4024-b813-b97a0fd41b06",
+      "old": null,
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-06-25T11:06:38.424774Z"
+    },
+    {
+     "id": "d714569c-aa0c-4113-bd99-cbd28c520ba2",
+     "type": "priority_changed",
+     "data": {
+      "new": "critical",
+      "old": "medium",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-06-25T11:06:48.792020Z"
+    },
+    {
+     "id": "31c3bde7-a209-463f-9686-ea1b2223556e",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-11T10:39:12.931498Z"
+    },
+    {
+     "id": "c7f3f5f0-de60-4f60-97ed-aec19cf1e156",
+     "type": "task_created",
+     "data": {
+      "title": "test",
+      "task_id": "9eb23aed-adfb-4e41-a3bc-d62979559fa5",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-11T10:39:33.447136Z"
+    },
+    {
+     "id": "8d59e197-27d2-429c-ac4a-88e40052db23",
+     "type": "case_closed",
+     "data": {
+      "new": "closed",
+      "old": "new",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-11T10:40:02.009458Z"
+    },
+    {
+     "id": "0b4f39df-5b4c-40ec-b9c0-34bd212c69fb",
+     "type": "assignee_changed",
+     "data": {
+      "new": "9430e0a3-9e2e-4132-9f3d-abee59adb977",
+      "old": "29ab002a-87ea-4024-b813-b97a0fd41b06",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-11T10:40:14.339725Z"
+    },
+    {
+     "id": "1c693a2e-dcc1-4f8b-8c58-ef167afaa03b",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-14T09:12:41.186711Z"
+    },
+    {
+     "id": "707a72f5-e8d0-4609-aa1b-40c258f0af86",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-14T09:38:36.192899Z"
+    },
+    {
+     "id": "65b5a14f-c577-4eb1-8023-6532e3f17f4f",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-14T09:54:53.215472Z"
+    },
+    {
+     "id": "589eaf4a-028f-404a-a531-197083c1c8eb",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-14T13:37:22.937488Z"
+    },
+    {
+     "id": "af5cb81f-a958-41c2-8f36-97f1e44bff4c",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "e3b2a5ab-d7ff-4a83-b292-71d7ac800437",
+     "created_at": "2026-07-15T09:23:16.697246Z"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "9eb23aed-adfb-4e41-a3bc-d62979559fa5",
+     "title": "test",
+     "description": "sasask",
+     "status": "todo",
+     "priority": "medium",
+     "assignee_id": null,
+     "workflow_id": null,
+     "created_at": "2026-07-11T10:39:33.447136Z",
+     "updated_at": "2026-07-11T10:39:33.447136Z"
+    }
+   ],
+   "attachments": [],
+   "evidence": [],
+   "durations": [],
+   "custom_fields": [],
+   "alerts": [
+    {
+     "id": "712a6f6b-d858-43d9-8443-61d943304fe5",
+     "fingerprint": "2888b131-cd0c-413f-9223-10b2e466f4d4",
+     "title": "Chain: Windows Lateral Movement via Service \u2014 Stage 1: Inbound Network Logon",
+     "description": "Windows Lateral Movement via Service zanjiri \u2014 1-bosqich (3 dan).\nInbound Network Logon.\n",
+     "severity": "low",
+     "source": "updive-siem",
+     "triage_status": "true_positive",
+     "score": 2.0,
+     "confidence": 50,
+     "seen_count": 1,
+     "first_seen_at": "2026-06-24T22:48:38Z",
+     "last_seen_at": "2026-06-24T22:48:38Z",
+     "raw_payload": {
+      "host": {
+       "ip": [
+        "192.0.2.5"
+       ],
+       "name": "dc-01.example.org"
+      },
+      "user": {
+       "name": "b.responder",
+       "target": {
+        "name": "b.responder"
+       }
+      },
+      "agent": {
+       "name": "DC-01"
+      },
+      "event": {
+       "action": "Logon"
+      },
+      "source": {
+       "ip": "192.0.2.14"
+      },
+      "siem_id": 1081586,
+      "siem_index": ".ds-logs-winlogbeat-default-2026.06.17-000005",
+      "detected_at": "2026-06-24 22:48:38",
+      "siem_status": "open",
+      "siem_alert_id": "2888b131-cd0c-413f-9223-10b2e466f4d4",
+      "detection_rule": {
+       "id": 861,
+       "name": "Chain: Windows Lateral Movement via Service \u2014 Stage 1: Inbound Network Logon",
+       "type": "esql",
+       "mitre": [
+        {
+         "tactic_id": "TA0008",
+         "tactic_name": "Lateral Movement",
+         "technique_id": "T1021",
+         "technique_name": "Remote Services",
+         "subtechnique_id": "T1021.002",
+         "subtechnique_name": "SMB/Windows Admin Shares"
+        }
+       ],
+       "rule_id": "0b6dc3bc-30db-462f-aa81-a990b6b04402",
+       "description": "Windows Lateral Movement via Service zanjiri \u2014 1-bosqich (3 dan).\nInbound Network Logon.\n"
+      }
+     },
+     "created_at": "2026-06-24T17:52:11.105706Z"
+    }
+   ],
+   "assets": [],
+   "mitre_techniques": [],
+   "relations": [],
+   "parent_case": null,
+   "child_cases": [],
+   "merged_into_case": null,
+   "merged_cases": [],
+   "campaign": null
+  },
+  {
+   "id": "fdce4d6f-a09c-4d96-9472-13c6fe492dc0",
+   "short_id": "CASE-0001",
+   "case_number": 1,
+   "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+   "workspace_name": "Default Workspace",
+   "summary": "Failed Login",
+   "description": "test",
+   "status": "new",
+   "priority": "medium",
+   "severity": "low",
+   "verdict": null,
+   "close_reason": null,
+   "assignee_id": null,
+   "assignee": null,
+   "tags": [],
+   "payload": {
+    "alert_id": "d1273c62-92b2-427e-8909-a15ccddcd3db",
+    "alert_source": "updive-siem",
+    "alert_fingerprint": "d46acd08-f1ca-4fe0-bcd3-b8e4072d6c02"
+   },
+   "sla_hold_started_at": null,
+   "sla_total_hold_seconds": 0,
+   "sla_response_breached_at": null,
+   "sla_resolve_breached_at": null,
+   "escalated_to_tier": null,
+   "escalated_at": null,
+   "merged_into_case_id": null,
+   "merged_at": null,
+   "parent_case_id": null,
+   "campaign_id": null,
+   "created_at": "2026-06-10T04:21:05.649369Z",
+   "updated_at": "2026-07-15T09:15:23.787269Z",
+   "events": [
+    {
+     "id": "ed0ddf83-915e-4722-af64-4d0375e1d5f4",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "bf7eec70-5877-475f-ba3c-c9f22865a214",
+     "created_at": "2026-06-10T04:22:02.184161Z"
+    },
+    {
+     "id": "926ef93d-48f3-490e-8eeb-34cb94328ca7",
+     "type": "comment_created",
+     "data": {
+      "parent_id": null,
+      "comment_id": "b82a7e0c-626d-4a5e-9b95-736159c67afa",
+      "wf_exec_id": null,
+      "thread_root_id": "b82a7e0c-626d-4a5e-9b95-736159c67afa"
+     },
+     "user_id": "bf7eec70-5877-475f-ba3c-c9f22865a214",
+     "created_at": "2026-06-10T04:22:43.305251Z"
+    },
+    {
+     "id": "45b00fc7-11d6-413c-be8b-ac81a0d70f16",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "bf7eec70-5877-475f-ba3c-c9f22865a214",
+     "created_at": "2026-06-10T04:29:06.552108Z"
+    },
+    {
+     "id": "cf134e3b-c089-43ac-b1cf-5de6417a49b4",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "bf7eec70-5877-475f-ba3c-c9f22865a214",
+     "created_at": "2026-06-10T06:09:22.209624Z"
+    },
+    {
+     "id": "30dc2629-2177-48a8-8051-523c75ffe621",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "bf7eec70-5877-475f-ba3c-c9f22865a214",
+     "created_at": "2026-06-10T06:14:55.892664Z"
+    },
+    {
+     "id": "b7bcdc65-454b-4cba-8bf8-f8551273e321",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "bf7eec70-5877-475f-ba3c-c9f22865a214",
+     "created_at": "2026-06-10T08:53:33.461570Z"
+    },
+    {
+     "id": "10961f4b-e296-4d4a-afce-69fa83d9d2ee",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "bf7eec70-5877-475f-ba3c-c9f22865a214",
+     "created_at": "2026-06-10T13:57:19.215434Z"
+    },
+    {
+     "id": "a5db91a9-8ab4-4e1c-998d-b9e95b3302cf",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-06-25T10:56:59.266793Z"
+    },
+    {
+     "id": "add7e5a3-f42b-4971-b0ea-e341c58f0f00",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "6beed1d1-163e-46c2-b95b-d75b09e97e93",
+     "created_at": "2026-06-29T08:52:01.374546Z"
+    },
+    {
+     "id": "d89965d0-b27d-42e9-abfe-c41cf6506f77",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-11T10:43:41.624796Z"
+    },
+    {
+     "id": "fcc8540b-f3e2-4a08-b7d9-8a9f38fdd5c0",
+     "type": "task_created",
+     "data": {
+      "title": "sasas",
+      "task_id": "1d1638b8-40bc-4274-b8f0-db0a1834f5df",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-11T10:44:05.795741Z"
+    },
+    {
+     "id": "b8d7c2e6-9ecf-4912-a10d-53f5eca10e04",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-11T12:49:53.339530Z"
+    },
+    {
+     "id": "3d496c20-4f40-4e08-ba5b-d2aa62ea8d9d",
+     "type": "assignee_changed",
+     "data": {
+      "new": "9430e0a3-9e2e-4132-9f3d-abee59adb977",
+      "old": null,
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-11T12:50:41.676316Z"
+    },
+    {
+     "id": "5b7d4d64-9e94-490c-9e87-6583fbb5220e",
+     "type": "task_created",
+     "data": {
+      "title": "saiousgaiug",
+      "task_id": "46dd3440-ef90-44e7-9103-896d4a50a6d2",
+      "wf_exec_id": null
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-11T12:52:33.010846Z"
+    },
+    {
+     "id": "9a4cafa2-1e51-4cd8-b821-273e23f13dd5",
+     "type": "comment_created",
+     "data": {
+      "parent_id": null,
+      "comment_id": "98b3ed4d-824b-4ce4-b2e9-51322a6c2669",
+      "wf_exec_id": null,
+      "thread_root_id": "98b3ed4d-824b-4ce4-b2e9-51322a6c2669"
+     },
+     "user_id": "86803fb3-9df0-4cbe-b8ec-fd83574f7e56",
+     "created_at": "2026-07-11T12:53:23.391468Z"
+    },
+    {
+     "id": "348f2f4c-f5a9-41a6-80b5-65fe794bb194",
+     "type": "case_viewed",
+     "data": {
+      "wf_exec_id": null
+     },
+     "user_id": "9430e0a3-9e2e-4132-9f3d-abee59adb977",
+     "created_at": "2026-07-11T12:53:33.293291Z"
+    }
+   ],
+   "tasks": [
+    {
+     "id": "1d1638b8-40bc-4274-b8f0-db0a1834f5df",
+     "title": "sasas",
+     "description": "sas",
+     "status": "todo",
+     "priority": "high",
+     "assignee_id": null,
+     "workflow_id": null,
+     "created_at": "2026-07-11T10:44:05.795741Z",
+     "updated_at": "2026-07-11T10:44:05.795741Z"
+    },
+    {
+     "id": "46dd3440-ef90-44e7-9103-896d4a50a6d2",
+     "title": "saiousgaiug",
+     "description": "sihasih",
+     "status": "todo",
+     "priority": "medium",
+     "assignee_id": null,
+     "workflow_id": null,
+     "created_at": "2026-07-11T12:52:33.010846Z",
+     "updated_at": "2026-07-11T12:52:33.010846Z"
+    }
+   ],
+   "attachments": [],
+   "evidence": [],
+   "durations": [],
+   "custom_fields": [],
+   "alerts": [
+    {
+     "id": "d1273c62-92b2-427e-8909-a15ccddcd3db",
+     "fingerprint": "d46acd08-f1ca-4fe0-bcd3-b8e4072d6c02",
+     "title": "Correlation Threshold - Failed Login Burst (Updated)",
+     "description": "test",
+     "severity": "low",
+     "source": "updive-siem",
+     "triage_status": "true_positive",
+     "score": 2.0,
+     "confidence": 50,
+     "seen_count": 4,
+     "first_seen_at": "2026-06-04T06:52:09Z",
+     "last_seen_at": "2026-06-04T06:52:09Z",
+     "raw_payload": {
+      "host": {
+       "name": "dc-01"
+      },
+      "user": {
+       "target": {
+        "name": "c.reviewer"
+       }
+      },
+      "source": {
+       "ip": "192.0.2.9"
+      },
+      "siem_id": 1080903,
+      "siem_index": "logs-winlog*",
+      "aggregation": {
+       "last_seen": "2026-06-02T06:21:27.501Z",
+       "first_seen": "2026-05-20T13:50:23.963Z",
+       "logon_types": "3",
+       "failure_count": 1287
+      },
+      "detected_at": "2026-06-04 06:52:09",
+      "siem_status": "open",
+      "siem_alert_id": "d46acd08-f1ca-4fe0-bcd3-b8e4072d6c02",
+      "detection_rule": {
+       "id": 1,
+       "name": "Correlation Threshold - Failed Login Burst (Updated)",
+       "type": "esql",
+       "rule_id": "25364a9d-243e-490e-8af8-8cfd9eb59ccb",
+       "description": "test"
+      }
+     },
+     "created_at": "2026-06-10T04:19:25.133367Z"
+    }
+   ],
+   "assets": [],
+   "mitre_techniques": [],
+   "relations": [],
+   "parent_case": null,
+   "child_cases": [],
+   "merged_into_case": null,
+   "merged_cases": [],
+   "campaign": null
+  }
+ ],
+ "next_cursor": null,
+ "has_more": false
+}

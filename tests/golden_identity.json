@@ -1,0 +1,241 @@
+{
+  "_keys": {
+    "adapter_names": [
+      "copilot",
+      "copilot-alerts",
+      "copilot-assets",
+      "file-incident",
+      "fortisiem-alerts",
+      "fortisiem-assets",
+      "fortisiem-cases",
+      "fortisoar-alerts",
+      "fortisoar-cases",
+      "siem-alerts",
+      "siem-assets",
+      "soar",
+      "soar-alerts",
+      "thehive-alerts",
+      "thehive-cases",
+      "wazuh-alerts",
+      "wazuh-assets"
+    ],
+    "lastrun": [
+      "copilot-assets:lastrun",
+      "fast-sources:lastrun",
+      "fortisiem-alerts:lastrun",
+      "fortisiem-assets:lastrun",
+      "fortisiem:lastrun",
+      "fortisoar-alerts:lastrun",
+      "fortisoar:lastrun",
+      "siem-alerts:lastrun",
+      "siem-assets:lastrun",
+      "soar-alerts:lastrun",
+      "soar:lastrun",
+      "thehive-alerts:lastrun",
+      "thehive:lastrun",
+      "wazuh-assets:lastrun"
+    ]
+  },
+  "copilot/alerts": {
+    "adapter_name": "copilot-alerts",
+    "finding_type": "alert",
+    "keys": [
+      [
+        "135604",
+        "371cdf092fe26291ee56e743b033af899f0d476d88894428bf833511b9b8f10f"
+      ],
+      [
+        "135603",
+        "4ad98add381786b146352e7a796fac7fea213305269274cf70a1aa2a8a43e99e"
+      ],
+      [
+        "135602",
+        "d01fb7007dcfa81ebab206293f787a3d34aa4234249fd176f51ca44795315da6"
+      ]
+    ]
+  },
+  "copilot/assets": {
+    "adapter_name": "copilot-assets",
+    "finding_type": "asset_inventory",
+    "keys": [
+      [
+        "2026-01-01",
+        "1e302499054daf893cf0f0069a110cd210c36f7421d178c232cd275629f6c39b"
+      ]
+    ],
+    "note": "per (name, org, UTC day); pinned with a fixed day"
+  },
+  "copilot/cases": {
+    "adapter_name": "copilot",
+    "finding_type": "incident_report",
+    "keys": [
+      [
+        "1001",
+        "06a67595c27298d76cd6e5fd3c8723d1d52cd0cad69ef62c9175dd92b5d22d67"
+      ],
+      [
+        "1002",
+        "21031e418e3481db1391bdd85d8f0511320e0df18f1e658ba72d99d0e96ad04e"
+      ],
+      [
+        "1003",
+        "f061b20fe7183236735a04b2f38d92f99a70d34390f4d7ea582c2ff8c55be573"
+      ]
+    ]
+  },
+  "file/incidents": {
+    "adapter_name": "file-incident",
+    "finding_type": "incident_report",
+    "keys": [
+      [
+        "SIEM-2026-000123",
+        "c7cd2bad6f2ce406d56c042a16fffc708199c8eb2f84fa4973a9fe165f868905",
+        "def6f8b2-41a0-530b-9752-f319cc67a9b9"
+      ],
+      [
+        "SIEM-2026-000124",
+        "4fb630cffd28fff5184bac5165c7f7c06c167bb6f77664503aa675a49fdece96",
+        "260cbe0c-126f-511d-aa83-e4ed5452facf"
+      ],
+      [
+        "SIEM-2026-000125",
+        "ebdfa5a69d5c412556df40b96ba5e470d8d8f215b6c733588eef582e543c386d",
+        "45349eb4-05cd-5c47-8953-ef6360061fe6"
+      ]
+    ],
+    "note": "report_id is identity.uzcore_report_id(org, source id) since UzCORE 1.0 (2026-10-08)"
+  },
+  "fortisoar/alerts": {
+    "adapter_name": "fortisoar-alerts",
+    "finding_type": "alert",
+    "keys": [
+      [
+        "1",
+        "4a2b84248f3db1ac1b7e55affead306df59fe07d85bcad5e9994786b78c82a30"
+      ],
+      [
+        "2",
+        "6fcbe39d69aba4378d464a2f208e32c686f111e447d38de560daa39bd3df8332"
+      ],
+      [
+        "3",
+        "5950f0b46c4597c7d6bf3b4832aadd5c023406f9365bf6f1c025fe578f1d15e3"
+      ]
+    ]
+  },
+  "fortisoar/cases": {
+    "adapter_name": "fortisoar-cases",
+    "finding_type": "incident_report",
+    "keys": [
+      [
+        "1",
+        "ae2df8b14700621c283e7a1942d69281aefbe8858e8c994c90214358417db30a"
+      ],
+      [
+        "2",
+        "d15d3b8881b326db4a876ec1eb8b24e4c7f3937c1d98550f91c0009160a28bbb"
+      ]
+    ]
+  },
+  "soar/alerts": {
+    "adapter_name": "soar-alerts",
+    "finding_type": "alert",
+    "keys": [
+      [
+        "feffbf0f-f40c-4d29-be13-89531cff86fe",
+        "82ff1bc7ebcdcaf690f6c7ec51b485058080d1b99a53f87743b941cd0fd1f9da"
+      ],
+      [
+        "f73b0029-76b2-4ac7-8a6e-31e409e8d222",
+        "954dfcb4b679f496464bb3401efbfd5cd2994388de41caf3959104227204d840"
+      ],
+      [
+        "237c0c99-701c-4538-9643-4c4901c3e285",
+        "8a68f704317af8a2000eecb883fabc03be1d755bd0c608ad0182b0248bb03b73"
+      ]
+    ]
+  },
+  "soar/cases": {
+    "adapter_name": "soar",
+    "finding_type": "incident_report",
+    "keys": [
+      [
+        "b0691b65-c770-4ca0-9843-25b421c5e9d6",
+        "3d7673aa25a99f6c482f3d0d58caaaff943d330193c1859b6045166f45ae1dfe"
+      ],
+      [
+        "81d241ad-efc0-4c4c-8bd7-b04f13acbd11",
+        "40e84eac8667f12d6eee0bc3259e2422c40faf23438e2d4d1d6ddae74a5d5c16"
+      ],
+      [
+        "618a367f-6cc2-4542-9d63-b8f10a26d275",
+        "317ada372870745ae75e5c504db10ce7356af0bc1832a155e56dbd8698dec01f"
+      ]
+    ]
+  },
+  "thehive/alerts": {
+    "adapter_name": "thehive-alerts",
+    "finding_type": "alert",
+    "keys": [
+      [
+        "~32776",
+        "364f057819a798f18cb758a69fcc2cb73bcfcc632ee422b856482988c33c6461"
+      ],
+      [
+        "~41062416",
+        "afd35abfd220135c2958a036c5ec8182c92009446d9fdca10c54d435625ec544"
+      ],
+      [
+        "~24816",
+        "43166e048ffa69cfcfdeb962ce7701f185cb1b9b1b4e44772c1c42599d4b0729"
+      ]
+    ]
+  },
+  "thehive/cases": {
+    "adapter_name": "thehive-cases",
+    "finding_type": "incident_report",
+    "keys": [
+      [
+        "~41200",
+        "a1b7ccc77d9857b145652c0b49e3ba02e3f8aa67d44aa81340a2f4b459402588"
+      ],
+      [
+        "~32992",
+        "027a20b5e058eba7c685267dd302250cdedc2e04c9d2bd0c8a4bbfac4facd217"
+      ],
+      [
+        "~41005080",
+        "eaf5baadf06cdeb3702da2bdadd23afd960602254a642aa9f6e6fbf4d56f6d33"
+      ]
+    ]
+  },
+  "wazuh/alerts": {
+    "adapter_name": "wazuh-alerts",
+    "finding_type": "alert",
+    "keys": [
+      [
+        "sample-wazuh-1",
+        "33f462fb779116b2269e92f3eaf34d15ca4f2ea08f0c744a11ae29574f101e5f"
+      ],
+      [
+        "sample-wazuh-2",
+        "1f9c45db80e2afc5d7640c37885ad83705336f080473fc48460133cf001fdf65"
+      ],
+      [
+        "sample-wazuh-3",
+        "f1bbb9fc488e40edbb44fc15bb75857ab5fc09c29354a68aafbba14b33873c08"
+      ]
+    ]
+  },
+  "wazuh/assets": {
+    "adapter_name": "wazuh-assets",
+    "finding_type": "asset_inventory",
+    "keys": [
+      [
+        "2026-01-01",
+        "6b9c44af362868fee61dadec3279cdf6ffd380e2cfa4a8ee13bffa2ee31d2c14"
+      ]
+    ],
+    "note": "per (name, org, UTC day); pinned with a fixed day"
+  }
+}

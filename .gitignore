@@ -1,0 +1,43 @@
+__pycache__/
+*.pyc
+# Local tooling state. Not published, and the rule belongs HERE rather than in
+# a personal ~/.config/git/ignore or .git/info/exclude: those protect one
+# machine and one clone, and neither survives `git init` in a copy. This
+# directory has held real internal addresses, so the protection has to travel
+# with the repository.
+.claude/
+
+# Reference PDFs. The national platform's telemetry specifications are internal
+# documents and are deliberately not published here -- they live on the working
+# branch only. More generally: the pre-publication leak check is `git grep -I`,
+# which SKIPS binary files, so a binary is a file nobody has reviewed. Anything
+# genuinely meant to ship can be force-added with `git add -f`.
+*.pdf
+
+# Build artefacts. These were tracked once; a fresh clone must not pick them up.
+build/
+dist/
+*.egg-info/
+*.db
+*.db-wal
+*.db-shm
+# Backups taken before a schema migration. connector-config.db holds
+# source-tool and platform credentials in cleartext (see invariant #10),
+# so a copy of it is a second copy of every secret.
+*.db.bak-*
+*.bak-*.db
+config.json
+certs
+.idea
+.env
+.venv
+# Frontend build state. node_modules was once tracked on the working branch
+# (2,311 files); a fresh clone runs `npm ci` instead.
+node_modules/
+*.tsbuildinfo
+
+# The integration lab is not published: it records runs against borrowed
+# instances, and a running lab writes credentials next to its scaffolding.
+labs/
+.credentials
+.generated/

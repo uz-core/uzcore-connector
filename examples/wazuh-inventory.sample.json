@@ -1,0 +1,30 @@
+{
+  "collected_at": "2026-07-22T02:00:00+00:00",
+  "agents": [
+    {
+      "agent_id": "001",
+      "hostname": "web01.corp.local",
+      "connection": "active",
+      "date_add": "2024-03-11T09:00:00+00:00",
+      "last_keepalive": "2026-07-22T01:58:00+00:00",
+      "os": {"name": "Ubuntu Server", "version": "22.04", "build": "5.15.0-101"},
+      "hardware": {"serial": "CN-0XYZ12-74180", "manufacturer": "Dell", "model": "PowerEdge R750"},
+      "ips": [{"value": "192.0.2.3", "type": null}, {"value": "45.33.32.156", "type": null}],
+      "macs": ["00:1A:2B:3C:4D:5E"],
+      "packages": [{"name": "apache2", "version": "2.4.58"}, {"name": "openssl", "version": "3.0.2"}],
+      "ports": [80, 443, 22],
+      "vulns": [{"cve": "CVE-2026-12345", "cvss": 9.8, "status": "Package vulnerable"}]
+    },
+    {
+      "agent_id": "002",
+      "hostname": "laptop-42",
+      "connection": "active",
+      "os": {"name": "Windows 10 Pro", "version": "22H2"},
+      "ips": [{"value": "192.0.2.20", "type": null}],
+      "macs": ["00:AA:BB:CC:DD:EE"],
+      "packages": [{"name": "Google Chrome", "version": "126.0"}],
+      "ports": [],
+      "vulns": []
+    }
+  ]
+}

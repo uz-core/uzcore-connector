@@ -1,0 +1,22 @@
+Package: national-cyber-connector
+Version: @VERSION@
+Section: admin
+Priority: optional
+Architecture: @ARCH@
+Maintainer: National Cyber Reporting Connector contributors <noreply@example.org>
+Depends: @PYDEP@, adduser, systemd
+Installed-Size: @SIZE@
+Homepage: https://github.com/
+Description: Reporting connector for the national cybersecurity platform
+ Collects security findings from the tools an organisation already runs --
+ Wazuh, Updive SOAR, SOCFortress CoPilot -- maps them to the national schemas,
+ and delivers them to the national cybersecurity platform.
+ .
+ Outbound-only: the platform never connects in. Delivery is at-least-once from
+ a durable on-disk queue, and the platform dedups on an idempotency key, so a
+ finding survives restarts and outages without being reported twice.
+ .
+ Everything is configured in a local admin UI, on 127.0.0.1:8770 by default and
+ movable with CONNECTOR_UI_HOST / CONNECTOR_UI_PORT. This package installs the
+ service, a dedicated unprivileged account, and a bundled Python environment --
+ it needs no network at install time.

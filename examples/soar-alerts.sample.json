@@ -1,0 +1,224 @@
+[
+  {
+    "id": "feffbf0f-f40c-4d29-be13-89531cff86fe",
+    "fingerprint": "770547dc-f09a-4a7a-9757-7ac3c2cb7dc2",
+    "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+    "workspace_name": "Default Workspace",
+    "title": "dsfsdf",
+    "description": "fsdfds",
+    "severity": "medium",
+    "source": "updive-siem",
+    "triage_status": "pending",
+    "score": 3.0,
+    "confidence": 50,
+    "seen_count": 1,
+    "observable_count": 2,
+    "ioc_hit_count": 0,
+    "case_id": null,
+    "tags": [
+      "updive-siem"
+    ],
+    "raw_payload": {
+      "host": {
+        "ip": [
+          "192.0.2.7",
+          "fe80::20c:29ff:fe4e:4a0a"
+        ],
+        "name": "host-01.example.org"
+      },
+      "agent": {
+        "id": 13,
+        "ip": "192.0.2.7",
+        "mac": "00:0c:29:4e:4a:0a",
+        "port": "7777",
+        "offline": true,
+        "os_type": "linux",
+        "agent_id": "e2cd4d56-b2c1-48ac-dda7-cfec624e4a0a",
+        "metadata": null,
+        "username": "admin",
+        "global_ip": null,
+        "created_at": "2026-06-29 09:42:22",
+        "updated_at": "2026-06-29 09:42:22"
+      },
+      "siem_id": 1353839,
+      "siem_index": ".ds-logs-zimbra.audit-main-2026.06.29-000001",
+      "detected_at": "2026-07-30 11:39:17",
+      "siem_status": "open",
+      "siem_alert_id": "770547dc-f09a-4a7a-9757-7ac3c2cb7dc2",
+      "detection_rule": {
+        "id": 990,
+        "name": "dsfsdf",
+        "type": "esql",
+        "mitre": [
+          {
+            "tactic_id": "TA0011",
+            "tactic_name": "Command and Control",
+            "technique_id": "T1092",
+            "technique_name": "Communication Through Removable Media"
+          }
+        ],
+        "rule_id": "de641e75-2ddb-4e42-97c3-5d7d74c75282",
+        "description": "fsdfds"
+      }
+    },
+    "first_seen_at": "2026-07-30T11:39:17Z",
+    "last_seen_at": "2026-07-30T11:39:17Z",
+    "created_at": "2026-07-30T06:42:12.440454Z",
+    "updated_at": "2026-07-30T06:45:03.031190Z"
+  },
+  {
+    "id": "f73b0029-76b2-4ac7-8a6e-31e409e8d222",
+    "fingerprint": "4a0ab26c7f7c476c28a2971b62f86dacce22342a",
+    "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+    "workspace_name": "Default Workspace",
+    "title": "Unusual Executable File Creation by a System Critical Process",
+    "description": "Identifies an unexpected executable file being created or modified by a Windows system critical process, which may\nindicate activity related to remote code execution or other forms of exploitation.\n",
+    "severity": "high",
+    "source": "UpdiveEDR",
+    "triage_status": "pending",
+    "score": 7.5,
+    "confidence": 50,
+    "seen_count": 1,
+    "observable_count": 1,
+    "ioc_hit_count": 0,
+    "case_id": null,
+    "tags": [],
+    "raw_payload": {
+      "time": 1784971808469,
+      "is_alert": true,
+      "metadata": {
+        "product": {
+          "name": "UpdiveEDR",
+          "vendor_name": "UpdiveEDR"
+        },
+        "version": "1.8.0",
+        "source_tool_id": "tool_625cd13248c34b46"
+      },
+      "type_uid": 200401,
+      "class_uid": 2004,
+      "resources": [
+        {
+          "ip": "192.0.2.25",
+          "uid": "ae0a2f39-a69b-42bb-82c7-51d5807e237e",
+          "type": "Device",
+          "hostname": "DESKTOP-MI1C3RS"
+        }
+      ],
+      "activity_id": 1,
+      "severity_id": 4,
+      "category_uid": 2,
+      "finding_info": {
+        "uid": "4a0ab26c7f7c476c28a2971b62f86dacce22342a",
+        "desc": "Identifies an unexpected executable file being created or modified by a Windows system critical process, which may\nindicate activity related to remote code execution or other forms of exploitation.\n",
+        "title": "Unusual Executable File Creation by a System Critical Process",
+        "attacks": [
+          {
+            "tactic": {
+              "uid": "TA0005",
+              "name": "Defense Evasion"
+            },
+            "technique": {
+              "uid": "T1211",
+              "name": "Exploitation for Defense Evasion"
+            }
+          },
+          {
+            "tactic": {
+              "uid": "TA0002",
+              "name": "Execution"
+            },
+            "technique": {
+              "uid": "T1203",
+              "name": "Exploitation for Client Execution"
+            }
+          }
+        ]
+      },
+      "technique_id": "T1211",
+      "detection_rule": {
+        "mitre": [
+          {
+            "technique_id": "T1211"
+          },
+          {
+            "technique_id": "T1203"
+          },
+          {
+            "technique_id": "T1068"
+          }
+        ]
+      }
+    },
+    "first_seen_at": "2026-07-25T09:30:08.469000Z",
+    "last_seen_at": "2026-07-25T09:30:10.980422Z",
+    "created_at": "2026-07-25T09:30:10.979186Z",
+    "updated_at": "2026-07-25T09:31:11.727436Z"
+  },
+  {
+    "id": "237c0c99-701c-4538-9643-4c4901c3e285",
+    "fingerprint": "a69e3784-7650-4e50-bdad-e685862e7435",
+    "workspace_id": "b3769637-2650-4a99-a49a-12e1df3738e5",
+    "workspace_name": "Default Workspace",
+    "title": "dsfsdf",
+    "description": "fsdfds",
+    "severity": "medium",
+    "source": "updive-siem",
+    "triage_status": "true_positive",
+    "score": 3.0,
+    "confidence": 50,
+    "seen_count": 1,
+    "observable_count": 2,
+    "ioc_hit_count": 0,
+    "case_id": "8dd82edb-7976-4dd2-9c2f-97dbd5be7228",
+    "tags": [
+      "updive-siem"
+    ],
+    "raw_payload": {
+      "host": {
+        "ip": [
+          "192.0.2.7",
+          "fe80::20c:29ff:fe4e:4a0a"
+        ],
+        "name": "host-01.example.org"
+      },
+      "agent": {
+        "id": 13,
+        "ip": "192.0.2.7",
+        "mac": "00:0c:29:4e:4a:0a",
+        "port": "7777",
+        "offline": true,
+        "os_type": "linux",
+        "agent_id": "e2cd4d56-b2c1-48ac-dda7-cfec624e4a0a",
+        "metadata": null,
+        "username": "admin",
+        "global_ip": null,
+        "created_at": "2026-06-29 09:42:22",
+        "updated_at": "2026-06-29 09:42:22"
+      },
+      "siem_id": 1353829,
+      "siem_index": ".ds-logs-zimbra.audit-main-2026.06.29-000001",
+      "detected_at": "2026-07-30 11:39:16",
+      "siem_status": "open",
+      "siem_alert_id": "a69e3784-7650-4e50-bdad-e685862e7435",
+      "detection_rule": {
+        "id": 990,
+        "name": "dsfsdf",
+        "type": "esql",
+        "mitre": [
+          {
+            "tactic_id": "TA0011",
+            "tactic_name": "Command and Control",
+            "technique_id": "T1092",
+            "technique_name": "Communication Through Removable Media"
+          }
+        ],
+        "rule_id": "de641e75-2ddb-4e42-97c3-5d7d74c75282",
+        "description": "fsdfds"
+      }
+    },
+    "first_seen_at": "2026-07-30T11:39:16Z",
+    "last_seen_at": "2026-07-30T11:39:16Z",
+    "created_at": "2026-07-30T06:42:12.440454Z",
+    "updated_at": "2026-08-19T06:07:20.040852Z"
+  }
+]

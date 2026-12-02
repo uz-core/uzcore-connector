@@ -1,0 +1,31 @@
+{
+  "data": [
+    {
+      "id": "acme-1001",
+      "rule_name": "Suspicious PowerShell download cradle",
+      "severity": "high",
+      "host": "WKS-014.corp.example",
+      "detected_at": "2026-08-18T10:14:02Z",
+      "received_at": "2026-08-18T10:14:05Z",
+      "events": [{"pid": 4412}, {"pid": 4418}]
+    },
+    {
+      "id": "acme-1002",
+      "rule_name": "Multiple failed logons from one source",
+      "severity": "medium",
+      "host": "SRV-DC01.corp.example",
+      "detected_at": "2026-08-18T10:31:44Z",
+      "received_at": "2026-08-18T10:31:46Z",
+      "events": [{"user": "svc-backup"}]
+    },
+    {
+      "id": "acme-1003",
+      "rule_name": "Outbound connection to known C2",
+      "severity": "critical",
+      "host": "WKS-014.corp.example",
+      "detected_at": "2026-08-18T11:02:19Z",
+      "received_at": "2026-08-18T11:02:20Z",
+      "events": []
+    }
+  ]
+}

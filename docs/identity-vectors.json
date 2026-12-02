@@ -1,0 +1,331 @@
+{
+  "_about": {
+    "scheme": "nsoc-1",
+    "namespace_uuid": "ab04a112-291a-5161-b72c-2be7366bfc47",
+    "namespace_derivation": "uuid5(uuid.NAMESPACE_URL, \"https://nsoc.csec.uz/ns/nsoc-1\")",
+    "canonical_form": "nsoc-1:<telemetry>:<org_id>:<source_type>:<source_instance>:<source_event_id>",
+    "purpose": "Conformance vectors for the nsoc-1 identity standard. An implementation in any language is conformant if it reproduces every expected value below. See docs/identity-standard.md."
+  },
+  "canonical_string": [
+    {
+      "input": {
+        "telemetry": "incident_report",
+        "org_id": "ORG-001",
+        "source_type": "updive-soar",
+        "source_event_id": "0f8b7d4e-1c2a-4f5b-9a3d-7e6c5b4a3d2f"
+      },
+      "canonical_string": "nsoc-1:incident_report:ORG-001:updive-soar::0f8b7d4e-1c2a-4f5b-9a3d-7e6c5b4a3d2f"
+    },
+    {
+      "input": {
+        "telemetry": "incident_report",
+        "org_id": "ORG-001",
+        "source_type": "updive-soar",
+        "source_event_id": "42",
+        "source_instance": "soar-2"
+      },
+      "canonical_string": "nsoc-1:incident_report:ORG-001:updive-soar:soar-2:42",
+      "note": "a second deployment of the same product at one org"
+    },
+    {
+      "input": {
+        "telemetry": "alert",
+        "org_id": "ORG-001",
+        "source_type": "updive-siem",
+        "source_event_id": "99181"
+      },
+      "canonical_string": "nsoc-1:alert:ORG-001:updive-siem::99181"
+    },
+    {
+      "input": {
+        "telemetry": "asset_inventory",
+        "org_id": "ORG-001",
+        "source_type": "wazuh",
+        "source_event_id": "2026-09-08"
+      },
+      "canonical_string": "nsoc-1:asset_inventory:ORG-001:wazuh::2026-09-08"
+    },
+    {
+      "input": {
+        "telemetry": "incident_report",
+        "org_id": "ORG-001",
+        "source_type": "socfortress-copilot",
+        "source_event_id": "CASE:42"
+      },
+      "canonical_string": "nsoc-1:incident_report:ORG-001:socfortress-copilot::CASE%3A42",
+      "note": "a colon in the source id must survive as %3A"
+    },
+    {
+      "input": {
+        "telemetry": "incident_report",
+        "org_id": "ORG-001",
+        "source_type": "wazuh",
+        "source_event_id": "case-42"
+      },
+      "canonical_string": "nsoc-1:incident_report:ORG-001:wazuh::case-42"
+    },
+    {
+      "input": {
+        "telemetry": "incident_report",
+        "org_id": "ORG-001",
+        "source_type": "wazuh",
+        "source_event_id": "CASE-42"
+      },
+      "canonical_string": "nsoc-1:incident_report:ORG-001:wazuh::CASE-42",
+      "note": "source ids are case-sensitive: this differs from the row above"
+    },
+    {
+      "input": {
+        "telemetry": "incident_report",
+        "org_id": "ORG-001",
+        "source_type": "wazuh",
+        "source_event_id": "  spaced  "
+      },
+      "canonical_string": "nsoc-1:incident_report:ORG-001:wazuh::spaced",
+      "note": "leading/trailing whitespace is trimmed"
+    },
+    {
+      "input": {
+        "telemetry": "incident_report",
+        "org_id": "ORG-001",
+        "source_type": "com.example.product",
+        "source_event_id": "7"
+      },
+      "canonical_string": "nsoc-1:incident_report:ORG-001:com.example.product::7",
+      "note": "unregistered vendor: reverse-DNS identifier"
+    },
+    {
+      "input": {
+        "telemetry": "incident_report",
+        "org_id": "ORG-001",
+        "source_type": "wazuh",
+        "source_event_id": "a!b'c(d)e*f"
+      },
+      "canonical_string": "nsoc-1:incident_report:ORG-001:wazuh::a%21b%27c%28d%29e%2Af",
+      "note": "RFC 3986 unreserved is the ONLY literal set. JavaScript's encodeURIComponent leaves !'()* alone; an implementation that does not encode them is NOT conformant."
+    },
+    {
+      "input": {
+        "telemetry": "incident_report",
+        "org_id": "ORG-001",
+        "source_type": "wazuh",
+        "source_event_id": "a/b?c#d"
+      },
+      "canonical_string": "nsoc-1:incident_report:ORG-001:wazuh::a%2Fb%3Fc%23d",
+      "note": "path, query and fragment delimiters are encoded"
+    },
+    {
+      "input": {
+        "telemetry": "incident_report",
+        "org_id": "ORG-001",
+        "source_type": "wazuh",
+        "source_event_id": "a+b"
+      },
+      "canonical_string": "nsoc-1:incident_report:ORG-001:wazuh::a%2Bb",
+      "note": "'+' is not a space and must not be treated as one"
+    },
+    {
+      "input": {
+        "telemetry": "incident_report",
+        "org_id": "ORG-001",
+        "source_type": "wazuh",
+        "source_event_id": "a%b"
+      },
+      "canonical_string": "nsoc-1:incident_report:ORG-001:wazuh::a%25b",
+      "note": "a literal percent is itself encoded"
+    },
+    {
+      "input": {
+        "telemetry": "incident_report",
+        "org_id": "ORG-001",
+        "source_type": "wazuh",
+        "source_event_id": "a~b.c_d-e"
+      },
+      "canonical_string": "nsoc-1:incident_report:ORG-001:wazuh::a~b.c_d-e",
+      "note": "the unreserved set survives literally"
+    },
+    {
+      "input": {
+        "telemetry": "incident_report",
+        "org_id": "ORG-001",
+        "source_type": "wazuh",
+        "source_event_id": "çĀtŏsh"
+      },
+      "canonical_string": "nsoc-1:incident_report:ORG-001:wazuh::%C3%A7%C4%80t%C5%8Fsh",
+      "note": "multi-byte UTF-8 is encoded per byte"
+    }
+  ],
+  "injectivity": {
+    "note": "Percent-encoding exists so the ':' join is unambiguous. These two MUST differ; with a naive join they are byte-identical.",
+    "a": "nsoc-1:incident_report:ORG-001:wazuh:a%3Ab:c",
+    "b": "nsoc-1:incident_report:ORG-001:wazuh:a:b%3Ac"
+  },
+  "report_id": [
+    {
+      "input": {
+        "org_id": "ORG-001",
+        "source_type": "updive-soar",
+        "source_event_id": "0f8b7d4e-1c2a-4f5b-9a3d-7e6c5b4a3d2f"
+      },
+      "expected": "5ac182cc-8dd7-5add-94af-e9d0a885d628"
+    },
+    {
+      "input": {
+        "org_id": "ORG-001",
+        "source_type": "updive-soar",
+        "source_event_id": "42",
+        "source_instance": "soar-2"
+      },
+      "expected": "97e9e99c-d772-5b31-87ad-3305bb4496d2"
+    },
+    {
+      "input": {
+        "org_id": "ORG-002",
+        "source_type": "updive-soar",
+        "source_event_id": "0f8b7d4e-1c2a-4f5b-9a3d-7e6c5b4a3d2f"
+      },
+      "note": "same source event, different org -> different id (tenant isolation)",
+      "expected": "1e033f18-5037-5d6d-902a-bfbe0662e235"
+    },
+    {
+      "input": {
+        "org_id": "ORG-001",
+        "source_type": "wazuh",
+        "source_event_id": "42"
+      },
+      "note": "WHY source_type names the product, not the category. This and the next row are both 'a SIEM' at one org with event id 42. They MUST NOT collide.",
+      "expected": "3b4a9073-bfde-57c0-aa12-e135c013888b"
+    },
+    {
+      "input": {
+        "org_id": "ORG-001",
+        "source_type": "updive-siem",
+        "source_event_id": "42"
+      },
+      "expected": "9edcd930-2160-512b-8116-41338bd01ec1"
+    }
+  ],
+  "alert_uid": [
+    {
+      "input": {
+        "org_id": "ORG-001",
+        "source_type": "updive-siem",
+        "source_event_id": "99181"
+      },
+      "expected": "1840e9f5-a3b7-5787-a71d-584dcd6ecde9"
+    },
+    {
+      "input": {
+        "org_id": "ORG-001",
+        "source_type": "updive-soar",
+        "source_event_id": "42"
+      },
+      "note": "an alert and an incident sharing a source id are different events",
+      "expected": "04f84d0a-845c-5e3a-821e-00244ce7714c",
+      "must_differ_from": "ab75afe1-704c-590f-b96b-6d399ec21990"
+    }
+  ],
+  "asset_uid": [
+    {
+      "input": {
+        "hostname": "DC-01.example.org"
+      },
+      "expected": "dc-01",
+      "note": "FQDN and short name converge -- this IS the cross-tool join"
+    },
+    {
+      "input": {
+        "hostname": "dc-01"
+      },
+      "expected": "dc-01"
+    },
+    {
+      "input": {
+        "hostname": "  web-01  "
+      },
+      "expected": "web-01"
+    },
+    {
+      "input": {
+        "hostname": "192.0.2.3",
+        "mac": null,
+        "source_type": "wazuh",
+        "source_id": "007"
+      },
+      "expected": "wazuh:007",
+      "note": "an IP is never a hostname (UzCORE §2.4.7) -- it falls through, it does not become '10'"
+    },
+    {
+      "input": {
+        "hostname": "fe80::1%eth0",
+        "mac": "00-1B-44-11-3A-B7"
+      },
+      "expected": "mac:00:1b:44:11:3a:b7",
+      "note": "IPv6 (with zone) is not a hostname either"
+    },
+    {
+      "input": {
+        "hostname": null,
+        "mac": "00-1B-44-11-3A-B7"
+      },
+      "expected": "mac:00:1b:44:11:3a:b7",
+      "note": "fallback 2: normalized MAC"
+    },
+    {
+      "input": {
+        "hostname": null,
+        "mac": "001b:4411:3ab7"
+      },
+      "expected": "mac:00:1b:44:11:3a:b7",
+      "note": "same NIC written differently"
+    },
+    {
+      "input": {
+        "hostname": null,
+        "mac": null,
+        "source_type": "wazuh",
+        "source_id": "001"
+      },
+      "expected": "wazuh:001",
+      "note": "fallback 3: namespaced, and CANNOT join across tools"
+    },
+    {
+      "input": {
+        "hostname": "no asset found",
+        "placeholders": [
+          "no asset found"
+        ]
+      },
+      "expected": null,
+      "note": "null means DO NOT EMIT -- never an empty-string uid shared by every such device"
+    }
+  ],
+  "nfc": {
+    "note": "Unicode normalization is mandatory. U+00F6 and U+006F U+0308 are one name to a human; without NFC they are different bytes and two ids.",
+    "precomposed_expected": "6e643e4e-76ac-53ca-adb1-8b9b3d385f8f",
+    "decomposed_expected": "6e643e4e-76ac-53ca-adb1-8b9b3d385f8f",
+    "must_be_equal": true
+  },
+  "delivery_key": [
+    {
+      "body": {
+        "telemetry_type": "incident_report",
+        "report_id": "x",
+        "severity": "high",
+        "count": 7.0
+      },
+      "canonical_json": "{\"count\":7,\"report_id\":\"x\",\"severity\":\"high\",\"telemetry_type\":\"incident_report\"}",
+      "expected": "dc9c1c8ae154360fd1fe64f14fc29d2df4b1f28dec168086808d453798f4156a"
+    },
+    {
+      "body": {
+        "count": 7,
+        "report_id": "x",
+        "severity": "high",
+        "telemetry_type": "incident_report"
+      },
+      "expected": "dc9c1c8ae154360fd1fe64f14fc29d2df4b1f28dec168086808d453798f4156a",
+      "note": "key order and 7.0 vs 7 must not change the key"
+    }
+  ]
+}

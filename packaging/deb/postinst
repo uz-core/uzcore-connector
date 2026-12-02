@@ -1,0 +1,112 @@
+#!/bin/sh
+# Runs as root on install AND on every upgrade, so everything here is
+# idempotent and nothing here destroys state that already exists.
+set -e
+
+PKG=national-cyber-connector
+SVC_USER=national-cyber-connector
+CONF_DIR=/etc/$PKG
+DATA_DIR=/var/lib/$PKG
+ENV_FILE=$CONF_DIR/connector.env
+EXAMPLE=/usr/share/$PKG/connector.env.example
+VENV_PY=/opt/$PKG/venv/bin/python
+
+case "$1" in
+  configure)
+    # 1. A dedicated unprivileged account. The connector holds source-tool and
+    #    platform credentials; it must never run as root.
+    if ! getent passwd "$SVC_USER" >/dev/null; then
+        adduser --system --group --no-create-home \
+                --home "$DATA_DIR" --shell /usr/sbin/nologin \
+                --quiet "$SVC_USER" || \
+        useradd --system --no-create-home --home-dir "$DATA_DIR" \
+                --shell /usr/sbin/nologin "$SVC_USER"
+    fi
+
+    # 2. The two SQLite databases live here. 0750: the file holds credentials
+    #    in cleartext, so it is not world-readable.
+    mkdir -p "$DATA_DIR"
+    chown "$SVC_USER":"$SVC_USER" "$DATA_DIR"
+    chmod 0750 "$DATA_DIR"
+
+    # 3. Bootstrap env. Created only if ABSENT -- never overwritten, so an
+    #    upgrade keeps the operator's settings. Deliberately not a dpkg
+    #    conffile: it holds a generated secret, and a conffile would make every
+    #    upgrade prompt about a locally-modified file.
+    mkdir -p "$CONF_DIR"
+    chmod 0755 "$CONF_DIR"
+    if [ ! -f "$ENV_FILE" ]; then
+        cp "$EXAMPLE" "$ENV_FILE"
+    fi
+    # Fill the token only if it is still empty. An existing token is what the
+    # operator has in their browser; regenerating it on upgrade would lock them
+    # out of their own UI.
+    if grep -q '^CONNECTOR_UI_TOKEN=[[:space:]]*$' "$ENV_FILE"; then
+        TOKEN=$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')
+        # A temp file beside the target, then mv: never leave a half-written
+        # env file that systemd might read.
+        TMP=$(mktemp "$CONF_DIR/.connector.env.XXXXXX")
+        sed "s|^CONNECTOR_UI_TOKEN=[[:space:]]*$|CONNECTOR_UI_TOKEN=$TOKEN|" \
+            "$ENV_FILE" > "$TMP"
+        mv "$TMP" "$ENV_FILE"
+        GENERATED=yes
+    fi
+    # root:root 0600 -- systemd reads EnvironmentFile as root before dropping
+    # privileges, so the service account never needs to read it.
+    chown root:root "$ENV_FILE"
+    chmod 0600 "$ENV_FILE"
+
+    # 4. Prove the bundled virtualenv runs on THIS host before declaring
+    #    success. It is built against the packaging host's Python; if the two
+    #    differ incompatibly, failing here with a clear message beats a service
+    #    that crash-loops with an ImportError nobody reads.
+    if ! "$VENV_PY" -c 'import connector, jsonschema, requests' >/dev/null 2>&1; then
+        echo "ERROR: the bundled Python environment does not run on this host." >&2
+        echo "       It was built for $(cat /opt/$PKG/PYTHON_VERSION 2>/dev/null || echo 'another Python')." >&2
+        echo "       Rebuild the package on this machine with: make deb" >&2
+        exit 1
+    fi
+
+    # 5. systemd. Guarded so this is a no-op in a container or chroot build.
+    if [ -d /run/systemd/system ]; then
+        systemctl daemon-reload || true
+        systemctl enable "$PKG.service" >/dev/null 2>&1 || true
+        systemctl restart "$PKG.service" || true
+    fi
+
+    if [ "${GENERATED:-}" = yes ]; then
+        # Report where it ACTUALLY listens. Grepped rather than sourced: this
+        # file holds the token, and `.` would pull it into this shell.
+        UI_HOST=$(sed -n 's/^CONNECTOR_UI_HOST=[[:space:]]*\(.*\)$/\1/p' "$ENV_FILE" | tail -n1)
+        UI_PORT=$(sed -n 's/^CONNECTOR_UI_PORT=[[:space:]]*\(.*\)$/\1/p' "$ENV_FILE" | tail -n1)
+        : "${UI_HOST:=127.0.0.1}"
+        : "${UI_PORT:=8770}"
+        echo ""
+        echo "  $PKG is installed and running."
+        echo ""
+        echo "  Admin UI:  http://$UI_HOST:$UI_PORT/"
+        echo "  Token:     sudo grep CONNECTOR_UI_TOKEN $ENV_FILE"
+        echo ""
+        case "$UI_HOST" in
+          127.0.0.1|localhost|::1)
+            echo "  The UI listens on loopback only. For a remote host, tunnel it:"
+            echo "      ssh -L $UI_PORT:127.0.0.1:$UI_PORT <this-host>"
+            echo ""
+            echo "  To move it: set CONNECTOR_UI_HOST / CONNECTOR_UI_PORT in"
+            echo "      $ENV_FILE"
+            echo "  then: systemctl restart $PKG"
+            ;;
+          *)
+            echo "  WARNING: the UI is bound to $UI_HOST, not loopback. It serves"
+            echo "  stored credentials over plain HTTP behind a static token."
+            echo "  Put a TLS reverse proxy in front of it, or revert to 127.0.0.1."
+            ;;
+        esac
+        echo ""
+    fi
+    ;;
+  abort-upgrade|abort-remove|abort-deconfigure)
+    ;;
+esac
+
+exit 0

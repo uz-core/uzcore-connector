@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+PKG=national-cyber-connector
+
+case "$1" in
+  remove|deconfigure)
+    # Stop before the files go. The collector finishes its cycle and persists
+    # its watermark on SIGTERM, so this is a clean stop rather than a kill.
+    if [ -d /run/systemd/system ]; then
+        systemctl stop "$PKG.service" >/dev/null 2>&1 || true
+        systemctl disable "$PKG.service" >/dev/null 2>&1 || true
+    fi
+    ;;
+  upgrade|failed-upgrade)
+    # Left running; postinst restarts it into the new version.
+    ;;
+esac
+
+exit 0
